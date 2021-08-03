@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="ISO-8859-1">
+		<title>Work Form</title>
+  		<link href="assets/demo/demo.css" rel="stylesheet" ></link>
+  		<link rel="icon" type="image/png" th:href="@{/dist/img/RUCHA-LOGO.png}"></link>
+  	<style>
+  .switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 25px;
+}
+
+.switch input { 
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 4px;
+  bottom: 2px;
+  background-color: white;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: #2196F3;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #2196F3;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(20px);
+  -ms-transform: translateX(20px);
+  transform: translateX(20px);
+}
+  </style>
+  	</head>
+	<div th:insert="/links/style.html :: cssMainDiv"> </div>
+  	<div th:insert="/links/siderBar.html :: sideBarFragment"> </div>
+	<body class="hold-transition sidebar-mini layout-fixed" style="font-family:'exo';" onload=" ">  
+		<div class="content-wrapper">
+		 <div class="row">
+				 <div class="col-12">
+            					<div class="callout callout-info">
+                          			<div class="user-panel mt-3 pb-3 mb-3 d-flex">
+        								<div class="col-sm-3">
+          		  							<img src="./dist/img/RUCHA-LOGO.png"  style="width:50%" alt="User Image">
+        								</div>
+        								<div class="col-sm-6" style="text-align: center;">
+          									<h2 style="color: #3482AE; font-family: exo;font-size: 40px;">RUCHA ENGINEERS PVT LIMITED</h2>
+        									 <h4>EHS MANAGEMENT SYSTEM</h4>
+        										<h4>Plant Engineering Department</h4>
+        										<h4>Work Permit Details</h4>
+        								</div>
+      								</div>
+                     
+			<form method="post" role="form" enctype="multipart/form-data" action="" id="paymentRequest" onsubmit="return false">
+            	<section class="content">
+                    <div class="wrapper" style="background-color:white;">
+                        <div class="container-fluid">
+							<div class="card">
+							<div class="card-body">
+											<div class="table-responsive mailbox-messages">
+												<table id="" class="table table-bordered table-striped">
+												
+													<tbody>
+														</tr>
+															<td>Document Ref.No. :</td>	
+															<td><input type="text" name="txt_docRef_no" id="txt_docRef_no" value="REPL/EHS/F/11" class="form-control" readonly/></td>
+															<td>Effective Date :</td>	
+															<td><input type="text" name="txt_effe_date" id="txt_effe_date" value="01/04/2019" class="form-control" readonly/></td>
+														</tr>
+														<tr>
+															<td>Revision No. :</td>	
+															<td><input type="text" name="txt_rev_no" id="txt_rev_no" value="01" class="form-control" readonly/></td>
+															<td>Ref. No. :</td>	
+															<td><input type="text" name="txt_ref_no" id="txt_ref_no" value="REPL/EHS/P/06" class="form-control" readonly/></td>						
+														</tr>
+														<tr>
+															<td>Frequency :</td>
+															<td><input type="text" name="txt_freq" id="txt_freq" value="As required" class="form-control" readonly/></td>
+															<td colspan="2"></td>
+														</tr>
+													</tbody>
+												</table>
+											</div>	
+							</div>
+							<div class="card-body">
+											<div class="table-responsive mailbox-messages">
+												<table id="" class="table table-bordered table-striped">
+												
+													<tbody>
+														<tr> 	<td style="width:30%">1. Nature of Work :<td colspan="2" style="width:60%;"><textarea class="form-control"  rows="1" name="EduMark_remark" readonly>Fix or replace faulty electrical switches, outlets, and circuit breakers</textarea></td></tr>	
+														<tr>	<td style="width:30%">2. Location :<td colspan="2" style="width:60%;"><input type="text" name="txt_location" id="txt_location"  value="Plant 4"  class="form-control" onChange="" style="width: 100%;" readonly />
+											                    	<!--  <option value="plant 1">plant 1</option>
+											                    	<option value="plant 2">plant 2</option>
+											                    	<option value="plant 3">plant 3</option>
+											                    	<option value="plant 4">plant 4</option>
+											                    	<option value="plant 5">plant 5</option>
+											                    	<option value="plant 6">plant 6</option>
+											                     	<option value="plant 7">plant 7</option>
+											                    	<option value="plant 8">plant 8</option>
+											                     	<option value="plant 9">plant 9</option>
+											                     	<option value="plant 10">plant 10</option>
+								                 					</select> --></td>	</tr>
+														<tr>	<td style="width:30%">3. Date & Time of Start :<td style="width:35%;"><input type="text" name="txt_startDate" id="txt_startDate" value="1/08/2021" class="form-control" readonly/></td><td style="width:35%;"><input type="text" name="txt_startTime" id="txt_startTime" value="10:23 AM" class="form-control " readonly/></td></tr>
+														<tr>	<td style="width:30%">4. Expected date of Completion :<td style="width:35%;"><input type="text" name="txt_ExptDate" id="txt_ExptDate"  value="1/08/2021" class="form-control" readonly/></td><td style="width:35%;"></td> </tr>
+														<tr>	<td style="width:30%">5. Contractor Name : <td colspan="2" style="width:70%;"><input type="text" name="txt_Cname" id="txt_Cname" value="Raju Shinde" class="form-control" readonly /></td></tr>
+														<tr>	<td style="width:30%">6. Contractor Contact no. :<td colspan="2" style="width:70%;"><input type="text" name="txt_Ccontact_no" id="txt_Ccontact_no" value="6783423421" class="form-control" readonly /></td></td></tr>
+														
+														</tr>
+													</tbody>
+												</table>
+											</div>	
+							</div>
+										<div class="card-header with-border">
+											<h6><b>Common To All:</b></h6>
+											<p>All the concerned personnel instructed about the nature of work.<br>
+											Proper supervision has been provided.<br>
+											Area is Cordoned off.</p>
+											<div class="card-tools">
+												<button type="button" class="btn btn-tool" data-card-widget="collapse" data-toggle="tooltip" title="Collapse">
+													<i class="fas fa-minus"></i></button>													
+											</div>
+										</div>
+										<div class="card-body">
+											<div class="table-responsive mailbox-messages" style="">
+												<table id="" class="table table-bordered table-striped">
+													<thead>
+														<tr class="tblth">   
+															<th>HOTWORK</th>
+															<th>ELECTRICAL</th>
+															<th>WORKING AT HEIGHT</th>
+															<th>CONSTRUCTION</th>
+														</tr>
+													</thead>
+													<tbody>
+														</tr>
+															<td>Flammable materials are isolated.</td>	
+															<td>Electrical supply is isolated/locked</td>	
+															<td>Proper access is being provided</td>	
+															<td>Crowbars are properly insulated</td>								
+														</tr>
+														<tr>
+															<td>Cylinders are kept vertical</td>
+															<td>Ear thing is provided</td>
+															<td>Ladder is checked for any defect</td>
+															<td>Provision of adequate shoring</td>
+														</tr>
+														<tr>
+															<td>Flash bacl arrestor is provided</td>
+															<td>Cautionary boards are displayed</td>
+															<td>Ladder attendant is provided</td>
+															<td>Electrical supervision for excavation</td>
+														</tr>
+														<tr>
+															<td>fire extinguishers are provided</td>
+															<td>Proper plug top is provided</td>
+															<td>Safety belts & helmets are provided</td>
+															<td>Confined space is free of any toxic gases</td>
+														</tr>
+														<tr>
+															<td>Cable are checked for any defect</td>
+															<td>Circuit is checked as per diagram</td>
+															<td>Proper anchoring arrangement for belts is provided</td>
+															<td>Excavation earth to be dumbed 1.5M away</td>
+														</tr>
+														<tr>
+															<td>Fuse rating of welding m/c is checked</td>
+															<td>Proper P.P.E Provided</td>
+															<td>Proper stable platform is provided</td>
+															<td>Scaffolding is stable & free of any defects</td>
+														</tr>
+													</tbody>
+												</table>
+												</div><br>
+												<div class="row">
+													<div class="col-sm-6" id="triangle" style="width:100%">
+			                                       		<div class="form-group">
+															<label>Additional Safety Precautions: </label><span style="color:red;font-size:18px"><b>* </b></span>
+															<td style="width:50%;"><textarea class="form-control" rows="3" name="txt_precaution" readonly>1. Avoid water at all times when working with electricity. Never touch or try repairing any electrical equipment or circuits with wet hands. It increases the conductivity of the electric current.															</textarea></td>
+														</div>
+													</div>
+													<div class="col-sm-6" id="triangle" style="width:100%">
+			                                       		<div class="form-group">
+															<label>Personal Protective Equipment: </label><span style="color:red;font-size:18px"><b>* </b></span>
+															<td style="width:50%;"><textarea class="form-control" rows="3" name="txt_equip" readonly>1.Always use appropriate insulated rubber gloves and goggles while working on any branch circuit or any other electrical circuit.</textarea></td>
+														</div>
+													</div>
+												</div>
+											
+														<h4><b>Initiator's Copy-white, Security Copy-Pink,Safety Officer's Copy-Green,Book Copy-Blue</b></h4><br>
+														<label style="color:red; font-size: 20px;">Note:</label>
+														<p>1) Work Permite shall be valid for a period of sunrise to sun set only. After sunset work permit shall not be valid and no work shall be carried out.<br>
+														2) Security Guard shall ensure fulfillment of all work permit requirements. no permit shall be issued if any of the requirements is not fulfilled.<br>
+														3) Plant HR for normal working shall not approve work permit and exceptional cases like working after sundet or on weekly off days, Plant Head shall approved it.<br>
+														4) PF & ESIC details of all workmen shall be ensured while issuing work permit. Work permit shall not be issued if PF ESIC details of workmen are not available.<br>
+														5) Work Permit shall be displayed atthe place of work till the work is completed.<br></p>
+														
+														<h4><b>NAME OF WORKMEN CARRYING OUT THE JOB:</b></h4><!-- <input type="text" name="txt_freq" id="txt_freq" value="Ravi Jadhav" class="form-control" readonly/> --><br>
+												<div class="table-responsive mailbox-messages" style="">
+												<table id="" class="table table-bordered table-striped">
+													<thead>
+														<tr class="tblth">   
+															<th rowspan="2">Sr.No</th>
+															<th rowspan="2">Name</th>
+															<th rowspan="2">Insurance No.</th>
+															<th colspan="7" >Present / Absent</th></tr>
+															<tr ><th>1</th><th>2 </th><th>3</th><th>4</th><th>5</th> <th>6</th><th>7</th></tr>
+												
+														</tr>
+													</thead>
+													<tbody>
+														<tr >
+															<td>1. </td>
+															<td style="width:70%;"><textarea class="form-control" rows="1" name="EduMark_remark" readonly>Omkar Amle</textarea></td>
+															<td style="width:30%;"><textarea class="form-control" rows="1" name="EduMark_remark" readonly>35435435</textarea></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="1"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="2"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="3"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="4"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="5"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="4"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="5"><span class="slider"></span></label></td>
+														</tr>
+														</tr>
+															<td>2. </td>
+															<td style="width:70%;"><textarea class="form-control" rows="1" name="EduMark_remark" readonly>Sachine kale</textarea></td>
+															<td style="width:30%;"><textarea class="form-control" rows="1" name="EduMark_remark" readonly>12345323</textarea></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="1"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="2"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="3"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="4"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="5"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="4"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="5"><span class="slider"></span></label></td>
+														</tr>
+														<tr>
+															<td>3.</td>
+															<td style="width:70%;"><textarea class="form-control" rows="1" name="EduMark_remark" readonly></textarea></td>
+															<td style="width:30%;"><textarea class="form-control" rows="1" name="EduMark_remark" readonly></textarea></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="1"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="2"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="3"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="4"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="5"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="4"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="5"><span class="slider"></span></label></td>
+														</tr>
+														<tr>
+															<td>4.</td>
+															<td style="width:70%;"><textarea class="form-control" rows="1" name="EduMark_remark" readonly></textarea></td>
+															<td style="width:30%;"><textarea class="form-control" rows="1" name="EduMark_remark" readonly></textarea></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="1"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="2"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="3"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="4"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="5"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="4"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="5"><span class="slider"></span></label></td>
+														</tr>
+														<tr>
+															<td>5.</td>
+															<td style="width:70%;"><textarea class="form-control" rows="1" name="EduMark_remark" readonly></textarea></td>
+															<td style="width:30%;"><textarea class="form-control" rows="1" name="EduMark_remark" readonly></textarea></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="1"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="2"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="3"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="4"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="5"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="4"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="5"><span class="slider"></span></label></td>
+														</tr>
+														<tr>
+															<td>6.</td>
+															<td style="width:70%;"><textarea class="form-control" rows="1" name="EduMark_remark" readonly></textarea></td>
+															<td style="width:30%;"><textarea class="form-control" rows="1" name="EduMark_remark" readonly></textarea></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="1"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="2"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="3"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="4"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="5"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="4"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="5"><span class="slider"></span></label></td>
+														</tr>
+														<tr>
+															<td>7.</td>
+															<td style="width:70%;"><textarea class="form-control" rows="1" name="EduMark_remark" readonly></textarea></td>
+															<td style="width:30%;"><textarea class="form-control" rows="1" name="EduMark_remark" readonly></textarea></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="1"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="2"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="3"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="4"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="5"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="4"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="5"><span class="slider"></span></label></td>
+														</tr>
+													</tbody>
+												</table>
+												</div>
+														
+														
+													<label>Declaration by contractor: </label><br><br>
+													<p>I M/S  ..............Ramesh Amle........................................................................................... Is aware of the nature of hazards associated and risks involved with the job that i am going to carry out. Necessary safety measures required for carrying out the job are explained to me & have understood the same and will ensure implementation of safety measures while executing the work.</p><br><br>
+												<h4><b>Signature of Contractor</b></h4>
+													<h4><b>Date :01/08/2021 </b></h4>
+											</div>
+											</div>	
+									</div>     
+							
+						</div>
+					  </div>
+					</div>
+				</section>
+			</form>
+		</div>
+	
+	</body>
+	<head th:insert="/links/script.html :: script"> </head>
+	<head th:insert="/login_check.html :: loginCheck"> </head>	
+
+</html>
