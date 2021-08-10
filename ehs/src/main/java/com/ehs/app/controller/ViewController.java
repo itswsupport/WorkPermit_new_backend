@@ -61,4 +61,22 @@ public class ViewController {
 			{
 				return "ehs_userRejectedReqTbl";
 			}
+			//WorkPermit view
+			@RequestMapping(value= EhsConstants.IURLConstants.WORKPERMITPENDINGVIEW)
+			public String workPermitPendingView()
+			{
+					return "workPermitPendingView";
+			}
+			//WorkPermit view
+			@RequestMapping(value= EhsConstants.IURLConstants.WORKPERMITPRINTVIEW)
+			public String workPermitPrintView()
+			{
+				return "workPermitPrintView";
+			}
+			//plant HEAD Dashboard 
+			@RequestMapping(value= EhsConstants.IURLConstants.PLANTHEAD)
+			public String plantHead_Dashboard()
+			{
+				return "plantHead_Dashboard";
+			}
 }

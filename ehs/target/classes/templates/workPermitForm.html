@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org">
 	<head>
 		<meta charset="ISO-8859-1">
-		<title>Work Form</title>
+		<title>Work Permit Form</title>
   		<link href="assets/demo/demo.css" rel="stylesheet" ></link>
   		<link rel="icon" type="image/png" th:href="@{/dist/img/RUCHA-LOGO.png}"></link>
   	<style>
@@ -71,9 +71,9 @@ input:checked + .slider:before {
         								</div>
         								<div class="col-sm-6" style="text-align: center;">
           									<h2 style="color: #3482AE; font-family: exo;font-size: 40px;">RUCHA ENGINEERS PVT LIMITED</h2>
-        									 <h4>EHS MANAGEMENT SYSTEM</h4>
-        										<h4>Plant Engineering Department</h4>
-        										<h4>Work Permit Details</h4>
+        									<!--  <h4>EHS MANAGEMENT SYSTEM</h4>
+        										<h4>Plant Engineering Department</h4> -->
+        										<br><h4>Work Permit Form</h4>
         								</div>
       								</div>
                      
@@ -129,9 +129,8 @@ input:checked + .slider:before {
 														<tr>	<td style="width:30%">3. Date & Time of Start :<td style="width:35%;"><input type="date" name="txt_startDate" id="txt_startDate" class="form-control" /></td><td style="width:35%;"><input type="time" name="txt_startTime" id="txt_startTime" class="form-control " /></td></tr>
 														<tr>	<td style="width:30%">4. Expected date of Completion :<td style="width:35%;"><input type="date" name="txt_ExptDate" id="txt_ExptDate" class="form-control" /></td><td style="width:35%;"></td> </tr>
 														<tr>	<td style="width:30%">5. Contractor Name : <td colspan="2" style="width:70%;"><input type="text" name="txt_Cname" id="txt_Cname" class="form-control" /></td></tr>
-														<tr>	<td style="width:30%">6. Contractor Contact no. :<td colspan="2" style="width:70%;"><input type="text" name="txt_Ccontact_no" id="txt_Ccontact_no" class="form-control" /></td></td></tr>
-														
-														</tr>
+														<tr>	<td style="width:30%">6. Contractor Contact no./Email Id :<td style="width:35%;"><input type="text" name="txt_Ccontact_no" id="txt_Ccontact_no" placeholder="Enter Contact Number" class="form-control" /></td><td style="width:35%;"><input type="text" name="txt_CEmail" id="txt_CEmail" placeholder="Enter contractor Email id" class="form-control " /></td></tr>			
+												
 													</tbody>
 												</table>
 											</div>	
@@ -214,14 +213,14 @@ input:checked + .slider:before {
 											
 														<h4><b>Initiator's Copy-white, Security Copy-Pink,Safety Officer's Copy-Green,Book Copy-Blue</b></h4><br>
 														<label style="color:red; font-size: 20px;">Note:</label>
-														<p>1) Work Permite shall be valid for a period of sunrise to sun set only. After sunset work permit shall not be valid and no work shall be carried out.<br>
+														<p>1) Work Permit shall be valid for a period of sunrise to sun set only. After sunset work permit shall not be valid and no work shall be carried out.<br>
 														2) Security Guard shall ensure fulfillment of all work permit requirements. no permit shall be issued if any of the requirements is not fulfilled.<br>
-														3) Plant HR for normal working shall not approve work permit and exceptional cases like working after sundet or on weekly off days, Plant Head shall approved it.<br>
+														3) Plant HR for normal working shall not approve work permit and exceptional cases like working after sun set or on weekly off days, Plant Head shall approved it.<br>
 														4) PF & ESIC details of all workmen shall be ensured while issuing work permit. Work permit shall not be issued if PF ESIC details of workmen are not available.<br>
-														5) Work Permit shall be displayed atthe place of work till the work is completed.<br></p>
+														5) Work Permit shall be displayed at the place of work till the work is completed.<br></p>
 														
 														<h4><b>NAME OF WORKMEN CARRYING OUT THE JOB:</b></h4><!--  <input type="text" name="txt_freq" id="txt_freq" value="Ravi " class="form-control"/>--><br>
-												<div class="table-responsive mailbox-messages" style="">
+												<div class="table-responsive mailbox-messages">
 												<table id="" class="table table-bordered table-striped">
 													<thead>
 														<tr class="tblth">   
@@ -231,7 +230,6 @@ input:checked + .slider:before {
 															<th colspan="7" >Present / Absent</th></tr>
 															<tr ><th>1</th><th>2 </th><th>3</th><th>4</th><th>5</th> <th>6</th><th>7</th></tr>
 												
-														</tr>
 													</thead>
 													<tbody>
 														<tr >
@@ -246,7 +244,7 @@ input:checked + .slider:before {
 																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="4"><span class="slider"></span></label></td>
 																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="5"><span class="slider"></span></label></td>
 														</tr>
-														</tr>
+														<tr>
 															<td>2. </td>
 															<td style="width:70%;"><textarea class="form-control" rows="1" name="EduMark_remark"></textarea></td>
 															<td style="width:30%;"><textarea class="form-control" rows="1" name="EduMark_remark"></textarea></td>
@@ -318,6 +316,18 @@ input:checked + .slider:before {
 																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="4"><span class="slider"></span></label></td>
 																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="5"><span class="slider"></span></label></td>
 														</tr>
+														<tr>
+															<td>8.</td>
+															<td style="width:70%;"><textarea class="form-control" rows="1" name="EduMark_remark"></textarea></td>
+															<td style="width:30%;"><textarea class="form-control" rows="1" name="EduMark_remark"></textarea></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="1"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="2"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="3"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="4"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="5"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="4"><span class="slider"></span></label></td>
+																<td><label class="switch"><input type="checkbox" id="ques_six" name="ques_six" value="5"><span class="slider"></span></label></td>
+														</tr>
 													</tbody>
 												</table>
 												</div>
@@ -334,13 +344,11 @@ input:checked + .slider:before {
                             	<div class="col-sm-12">	
                                 	<center>
                                    		<button type="button" name="save" onclick="" class="btn" style="background-color:#3482AE;color:white;font-family:'exo';text-transform: uppercase;text-decoration:none;">Submit</button>					
-                                       	<a href="#" class="btn" style="background-color:#3482AE;color:white;font-family:'exo';text-transform:uppercase;text-decoration:none;">Cancel</a>
+                                       	<a href="ehs_UserDashboard" class="btn" style="background-color:#3482AE;color:white;font-family:'exo';text-transform:uppercase;text-decoration:none;">Cancel</a>
                                     </center><br>
                                 </div>
                             </div>
 						</div>
-					  </div>
-					</div>
 				</section>
 			</form>
 		</div>

@@ -22,5 +22,9 @@ public interface EhsConstants {
 		String USERPENDINGREQTBL = "/ehs_userPendingReqTbl"; 
 		String USERAPPROVEREQTBL = "/ehs_userApproveReqTbl";
 		String USERREJECTEDREQTBL = "/ehs_userRejectedReqTbl";
+		
+		String WORKPERMITPENDINGVIEW = "/workPermitPendingView";
+		String WORKPERMITPRINTVIEW = "/workPermitPrintView";
+		String PLANTHEAD = "/plantHead_Dashboard";
 	}
 }
