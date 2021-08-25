@@ -14,6 +14,7 @@ public interface EhsConstants {
 	
 	public interface IURLConstants{
 		public String HOME = "/home";
+		String LOGIN_CHECK = "/login_check";
 		String WORKPERMITFORM = "/workPermitForm";
 		String WORKPERMITVIEW = "/workPermitView";
 		String PLANTHR = "/plantHR_Dashboard";
@@ -26,5 +27,31 @@ public interface EhsConstants {
 		String WORKPERMITPENDINGVIEW = "/workPermitPendingView";
 		String WORKPERMITPRINTVIEW = "/workPermitPrintView";
 		String PLANTHEAD = "/plantHead_Dashboard";
+		String SETTING = "/workPermitSetting";
+	}
+	public interface IMappingConstants
+	{
+		String LOGIN = "/login";
+		String LOGOUT = "/logout";
+		public String SAVE = "/save";
+		public String LIST = "/list";
+		String PLANT = "/plant";
+		String EMPLOYEE = "/employee";
+		String UPDATE = "/update";
+		String DELETE = "/delete";
+		String ROLE = "/role";
+		String WORKPERMIT = "/workpermit";
+		String ATTENDENCE = "/attendence";
+		String SETTING = "/setting";
+		String DEPT = "/dept";
+		String REPORTING_LEVEL = "/reporting_level";
+		
+	}
+	public interface ISecurityConstants{
+		Object PASSWORD = "Test@1234";
+	}
+	public interface IRequestParamConstants{
+		 public String PAGE = "page";
+		 public String LIMIT = "limit";	
 	}
 }

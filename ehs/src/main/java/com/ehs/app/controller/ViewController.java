@@ -13,6 +13,10 @@ public class ViewController {
 		return "home";
 	}
 
+	@RequestMapping(value = EhsConstants.IURLConstants.LOGIN_CHECK)
+	public String viewloginCheck() {
+		return "login_check";
+	}
 	//User 
 			@RequestMapping(value= EhsConstants.IURLConstants.WORKPERMITFORM)
 			public String workPermitForm()
@@ -74,9 +78,15 @@ public class ViewController {
 				return "workPermitPrintView";
 			}
 			//plant HEAD Dashboard 
-			@RequestMapping(value= EhsConstants.IURLConstants.PLANTHEAD)
+			@RequestMapping(value= EhsConstants.IURLConstants.PLANTHEAD)  
 			public String plantHead_Dashboard()
 			{
 				return "plantHead_Dashboard";
+			}
+			//WorkPermit view
+			@RequestMapping(value= EhsConstants.IURLConstants.SETTING)
+			public String workPermitSetting()
+			{
+				return "workPermitSetting";
 			}
 }

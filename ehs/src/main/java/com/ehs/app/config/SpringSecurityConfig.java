@@ -18,23 +18,24 @@ public class SpringSecurityConfig extends WebSecurityConfigurerAdapter {
         this.accessDeniedHandler = accessDeniedHandler;     
     }
 /**
- * Configuratioun
+ * Configuration
  */
     @Override
     protected void configure(HttpSecurity http) throws Exception {
     	http.cors().and().csrf().disable().authorizeRequests()		
 		.antMatchers("/ehs")
 		.permitAll()
-       .and();
-//        .formLogin().loginProcessingUrl("/login/{emp_code}/{emp_pass}")
-//        .permitAll()
-//        .and()
-//        .logout().logoutUrl("logout")
-//        .permitAll()
-//        .and()
-//        .exceptionHandling().accessDeniedHandler(accessDeniedHandler)
-//        // Fix for H2 console
-//        .and().headers().frameOptions().disable();
+       .and()
+        .formLogin().loginProcessingUrl("/login/{emp_code}")
+       // .formLogin().loginProcessingUrl("/login/{emp_code}/{emp_pass}")
+        .permitAll()
+        .and()
+        .logout().logoutUrl("logout")
+        .permitAll()
+        .and()
+        .exceptionHandling().accessDeniedHandler(accessDeniedHandler)
+        // Fix for H2 console
+        .and().headers().frameOptions().disable();
     }
 
     
