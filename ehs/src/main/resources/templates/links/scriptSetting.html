@@ -186,7 +186,7 @@ function getReportingLevelById(employee_id)
 				$('#edit_dept').val(response.response.dept);
 				$('#edit_sel_plant').val(response.response.plant);
 	            $('#edit_empName').val(response.response.employeeModel.empId);
-	            $('#edit_authName').val(response.response.authCode);
+	            $('#edit_authName').val(response.response.authId);
 	            $('#edit_authLevel').val(response.response.authLevel);
 	           // $('#edit_status').val(response.response.status);
 
@@ -215,7 +215,7 @@ function updateReportingLevelDetails()
 						plant : plantsel,
 						dept : deptsel,
 						empId :empName,
-						authCode : authName,
+						authId : authName,
 						authLevel : authLevel,
 						//regBy : emp_code 	
 						
