@@ -95,7 +95,7 @@ public class SettingServicetImpl extends BaseService implements ISettingService
 		existwork.setPlant(setting.getPlant());
 		existwork.setDept(setting.getDept());
 		existwork.setEmpId(setting.getEmpId());
-		existwork.setAuthCode(setting.getAuthCode());
+		existwork.setAuthId(setting.getAuthId());
 		existwork.setAuthLevel(setting.getAuthLevel());
 		settingRepository.save(existwork);
 	}

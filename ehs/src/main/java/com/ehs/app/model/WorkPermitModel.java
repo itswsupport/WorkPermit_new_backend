@@ -1,14 +1,19 @@
 package com.ehs.app.model;
 
+
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Table;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 
 @Entity
-@Table(name="workPermit_mst")
+@Table(name="ehs_workPermit_mst")
+
 public class WorkPermitModel 
 {
 	@Id
@@ -18,6 +23,60 @@ public class WorkPermitModel
 	
 	@Column(name = "ehs_document_ref_no",length = 100)
 	private String docRefNo;
+
+	@Column(name = "ehs_revision_no",length = 100)
+	private String revisionNo;
+	
+	@Column(name = "ehs_Frequency",length = 100)
+	private String frequency;
+	
+	@Column(name = "ehs_ref_no",length = 100)
+	private String refNo;
+	
+	@Column(name = "ehs_effective_date",length = 100)
+	private String effDate;
+	
+	@Column(name = "ehs_nature_of_work",length = 100)
+	private String natureOfWork;
+	
+	@Column(name = "plant_id",length = 10)
+	private long plantId;
+	
+	@Column(name = "start_date",length = 100)
+	private String startDate;
+	
+	@Column(name = "start_time",length = 100)
+	private String startTime;
+	
+	@Column(name = "Expected_date_completion",length = 100)
+	private String complectionDate;
+	
+	@Column(name = "contractor_name",length = 50)
+	private String contractorName;
+	
+	@Column(name = "contractor_contact_no",length = 50)
+	private String contactNo;
+	
+	@Column(name = "contractor_email",length = 50)
+	private String contractorEmail;
+	
+	@Column(name = "safety_Precautions",length = 50)
+	private String safetyPrecaution;
+	
+	@Column(name = "protective_Equipment",length = 50)
+	private String ProactiveEque;
+	
+	@Column(name = "work_permit_status",length = 50)
+	private String workPermitStatus;
+	
+	@Column(name = "ehs_reg_date",length = 50)
+	private String regDate;
+	
+	@Column(name = "ehs_reg_time",length = 50)
+	private String regTime;
+	
+	@Column(name = "ehs_reg_by",length = 50)
+	private String regBy;
 
 	public long getId() {
 		return id;
@@ -73,14 +132,6 @@ public class WorkPermitModel
 
 	public void setNatureOfWork(String natureOfWork) {
 		this.natureOfWork = natureOfWork;
-	}
-
-	public String getPlantCode() {
-		return plantCode;
-	}
-
-	public void setPlantCode(String plantCode) {
-		this.plantCode = plantCode;
 	}
 
 	public String getStartDate() {
@@ -178,62 +229,13 @@ public class WorkPermitModel
 	public void setRegBy(String regBy) {
 		this.regBy = regBy;
 	}
+	public long getPlantId() {
+		return plantId;
+	}
 
-	@Column(name = "ehs_revision_no",length = 100)
-	private String revisionNo;
-	
-	@Column(name = "ehs_Frequency",length = 100)
-	private String frequency;
-	
-	@Column(name = "ehs_ref_no",length = 100)
-	private String refNo;
-	
-	@Column(name = "ehs_effective_date",length = 100)
-	private String effDate;
-	
-	@Column(name = "ehs_nature_of_work",length = 100)
-	private String natureOfWork;
-	
-	@Column(name = "plant_code",length = 100)
-	private String plantCode;
-	
-	@Column(name = "start_date",length = 100)
-	private String startDate;
-	
-	@Column(name = "start_time",length = 100)
-	private String startTime;
-	
-	@Column(name = "Expected_date_completion",length = 100)
-	private String complectionDate;
-	
-	@Column(name = "contractor_name",length = 50)
-	private String contractorName;
-	
-	@Column(name = "contractor_contact_no",length = 50)
-	private String contactNo;
-	
-	@Column(name = "contractor_email",length = 50)
-	private String contractorEmail;
-	
-	@Column(name = "safety_Precautions",length = 50)
-	private String safetyPrecaution;
-	
-	@Column(name = "protective_Equipment",length = 50)
-	private String ProactiveEque;
-	
-	@Column(name = "work_permit_status",length = 50)
-	private String workPermitStatus;
-	
-	@Column(name = "ehs_reg_date",length = 50)
-	private String regDate;
-	
-	@Column(name = "ehs_reg_time",length = 50)
-	private String regTime;
-	
-	@Column(name = "ehs_reg_by",length = 50)
-	private String regBy;
-
-	
+	public void setPlantId(long plantId) {
+		this.plantId = plantId;
+	}
 
 	
 }

@@ -39,7 +39,6 @@ public interface EhsConstants {
 		String EMPLOYEE = "/employee";
 		String UPDATE = "/update";
 		String DELETE = "/delete";
-		String ROLE = "/role";
 		String WORKPERMIT = "/workpermit";
 		String ATTENDENCE = "/attendence";
 		String SETTING = "/setting";

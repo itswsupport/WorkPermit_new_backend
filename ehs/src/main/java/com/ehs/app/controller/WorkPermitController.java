@@ -30,12 +30,10 @@ public class WorkPermitController extends BaseController
 	 * @return
 	 */
 	@PostMapping(value = EhsConstants.IMappingConstants.WORKPERMIT + EhsConstants.IMappingConstants.SAVE)
-	public ResponseEntity<BaseResponseBO> insertWorkPermit(@ModelAttribute("workpermitRequest") WorkPermitModel workPermit,
-	@RequestParam("workmenName") int workmenName,
-	@RequestParam("workmenInsuranceNo") long workmenInsuranceNo)
+	public ResponseEntity<BaseResponseBO> insertWorkPermit(@ModelAttribute("workpermitRequest") WorkPermitModel workPermit)
 	 { 
 		try {
-			workPermitservice.insertWorkDetails(workPermit,workmenName,workmenInsuranceNo);
+			workPermitservice.insertWorkDetails(workPermit);
 				return getResponseModel(null, IResponseCode.SUCCESS, IResponseMessage.INSERT_ADD_SUCCESSFULLY,null);	   
 			} 
 		catch (ApplicationException e) {
@@ -47,42 +45,5 @@ public class WorkPermitController extends BaseController
 			return getResponseModel(null, IResponseCode.SERVER_ERROR, IResponseMessage.SERVER_ERROR, null);
 		}		
 	}
-	
-	/**
-	 * 
-	 * @param Update Work details
-	 * @return
-	 */
-//	@PutMapping(value = EhsConstants.IMappingConstants.WORKPERMIT + EhsConstants.IMappingConstants.UPDATE)
-//	public ResponseEntity<BaseResponseBO> updateWork(@ModelAttribute("workPermitfetch") WorkPermitModel workPermit) {
-//		try {
-//			workPermitservice.updateWorkDetails(workPermit);
-//			return getResponseModel(null, IResponseCode.SUCCESS, IResponseMessage.WORKDETAILS_UPDATED_SUCCESSFULLY, null);
-//		} catch (ApplicationException e) {
-//			e.printStackTrace();
-//			return getResponseModel(null, e.getCode(), e.getMessage(), null);
-//		} catch (Exception e) {
-//			e.printStackTrace();
-//			return getResponseModel(null, IResponseCode.SERVER_ERROR, IResponseMessage.SERVER_ERROR, null);
-//		}
-//	}
-//	/**
-//	 * List Contractor Details
-//	 * @return
-//	 */
-//	@GetMapping(value = PtsConstants.IMappingConstants.WORKPERMIT)
-//	public ResponseEntity<BaseResponseBO>fetchworkDetails(@RequestParam("work_id") long id) {
-//		WorkPermitModel workPermit = null;	
-//		try {
-//			workPermit = workPermitservice.getWorkPermitDetails(id);	          
-//			return getResponseModel(workPermit, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
-//		
-//		} catch (ApplicationException e) {
-//			e.printStackTrace();
-//			return getResponseModel(null, e.getCode(), e.getMessage(), null);
-//		} catch (Exception e) {
-//			e.printStackTrace();
-//			return getResponseModel(null, IResponseCode.SERVER_ERROR, IResponseMessage.SERVER_ERROR, null);
-//		}
-//	}
+
 }

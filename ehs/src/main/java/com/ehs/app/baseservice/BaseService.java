@@ -3,8 +3,7 @@ package com.ehs.app.baseservice;
 import java.util.List;
 
 import com.ehs.app.bo.ResponseBO;
-import com.ehs.app.util.Utils;
-
+import com.ehs.app.utils.Utils;
 
 
 /**

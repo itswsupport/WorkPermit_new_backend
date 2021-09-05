@@ -69,8 +69,10 @@ public class SettingModel
 		this.employeeModel = employeeModel;
 	}
 
-	@Column(name = "rep_auth_code",length = 100)
-	private long authCode;
+
+	@Column(name = "rep_auth_id",length = 100)
+	private int authId;
+
 	
 	@Column(name = "auth_level",length = 100)
 	private int authLevel;
@@ -84,6 +86,13 @@ public class SettingModel
 	@Column(name = "reg_by",length = 100)
 	private String regBy;
 
+	public int getAuthId() {
+		return authId;
+	}
+
+	public void setAuthId(int authId) {
+		this.authId = authId;
+	}
 	public long getId() {
 		return id;
 	}
@@ -106,18 +115,6 @@ public class SettingModel
 
 	public void setPlant(int plant) {
 		this.plant = plant;
-	}
-
-	public void setAuthCode(long authCode) {
-		this.authCode = authCode;
-	}
-
-	public long getAuthCode() {
-		return authCode;
-	}
-
-	public void setAuthCode(int authCode) {
-		this.authCode = authCode;
 	}
 
 	public int getAuthLevel() {
