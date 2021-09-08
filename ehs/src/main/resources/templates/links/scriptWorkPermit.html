@@ -250,14 +250,18 @@ function fetchworkDetails(workId)
 	
 	function fetchBasicDetail(){
 	
-		alert("loaded ");
+		
 		$.ajax({
 			url : "basicdetail/list",
 			dataType: 'json',
 			success : function(response) {
 				console.log(response); 
-				alert( response.response.id)
-				document.getElementById('txt_docRef_no').value = response.response.id;
+				
+				document.getElementById('txt_docRef_no').value = response.response.docRefNo;
+				document.getElementById('txt_effe_date').value = response.response.effDate;
+				document.getElementById('txt_rev_no').value = response.response.revisionNo;
+				document.getElementById('txt_ref_no').value = response.response.refNo;
+				document.getElementById('txt_freq').value = response.response.frequency;
 		    
 			},
 			error : function(request, status, error) {
@@ -269,6 +273,19 @@ function fetchworkDetails(workId)
 	}
 	
 	
+function getCurrentDate(){
+	
+	var today = new Date();
+	var RegDate = moment().format("YYYY-MM-DD");
+	var RegTime = moment().format("hh:mm A");
+	
+	var dateTime = RegDate +' Time : '+RegTime;
+	
+	 document.getElementById("txtcurrentDate").innerHTML=dateTime;
+	
+	
+	}	
+
 	
 </script>
 </head>

@@ -60,7 +60,7 @@ input:checked + .slider:before {
   	</head>
 	<div th:insert="/links/style.html :: cssMainDiv"> </div>
   	<div th:insert="/links/siderBar.html :: sideBarFragment"> </div>
-	<body class="hold-transition sidebar-mini layout-fixed" style="font-family:'exo';" onload="plantDropDownList();fetchBasicDetail(); ">  
+	<body class="hold-transition sidebar-mini layout-fixed" style="font-family:'exo';" onload="plantDropDownList();fetchBasicDetail();getCurrentDate(); ">  
 		<div class="content-wrapper">
 		 <div class="row">
 				 <div class="col-12">
@@ -91,17 +91,17 @@ input:checked + .slider:before {
 															<td>Document Ref.No. :</td>	
 															<td><input type="text" name="txt_docRef_no" id="txt_docRef_no"  class="form-control" readonly/></td>
 															<td>Effective Date :</td>	
-															<td><input type="text" name="txt_effe_date" id="txt_effe_date" value="01/04/2019" class="form-control" readonly/></td>
+															<td><input type="text" name="txt_effe_date" id="txt_effe_date"  class="form-control" readonly/></td>
 														</tr>
 														<tr>
 															<td>Revision No. :</td>	
-															<td><input type="text" name="txt_rev_no" id="txt_rev_no" value="01" class="form-control" readonly/></td>
+															<td><input type="text" name="txt_rev_no" id="txt_rev_no"  class="form-control" readonly/></td>
 															<td>Ref. No. :</td>	
-															<td><input type="text" name="txt_ref_no" id="txt_ref_no" value="REPL/EHS/P/06" class="form-control" readonly/></td>						
+															<td><input type="text" name="txt_ref_no" id="txt_ref_no"  class="form-control" readonly/></td>						
 														</tr>
 														<tr>
 															<td>Frequency :</td>
-															<td><input type="text" name="txt_freq" id="txt_freq" value="As required" class="form-control" readonly/></td>
+															<td><input type="text" name="txt_freq" id="txt_freq"  class="form-control" readonly/></td>
 															<td colspan="2"></td>
 														</tr>
 													</tbody>
@@ -327,7 +327,7 @@ input:checked + .slider:before {
 													<label>Declaration by contractor: </label><br><br>
 													<p>I M/S   &nbsp;&nbsp;&nbsp;<span id="declareContractorName"><b> </b></span>  &nbsp;&nbsp;&nbsp;Is aware of the nature of hazards associated and risks involved with the job that i am going to carry out. Necessary safety measures required for carrying out the job are explained to me & have understood the same and will ensure implementation of safety measures while executing the work.</p><br><br>
 												<h4><b>Signature of Contractor</b></h4>
-													<h4><b>Date: &nbsp;&nbsp;<span id="completionDate"> </span></b></h4>
+													<h4><b>Date: &nbsp;&nbsp;<span id="txtcurrentDate" > </span></b></h4>
 											</div>
 											</div>	
 									</div>     
