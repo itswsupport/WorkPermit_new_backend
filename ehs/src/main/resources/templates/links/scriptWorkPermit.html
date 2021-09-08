@@ -104,7 +104,7 @@ $.ajax({
         //var html1 = '';
         html += '<option value="0"> Select Plant </option>';
 		for(i=0; i < response.response.length; i++){
-			html += '<option value="' + response.response[i].id + '">' + response.response[i].plantCode + '</option>';
+			html += '<option value="' + response.response[i].id + '">' + response.response[i].plantCode + '( '+response.response[i].plantName+')</option>';
 			//html1 += '<option value="' + response.response[i].id + '">' + response.response[i].plantCode + '</option>';
 			}
 			$('#txt_location').html(html);
@@ -245,5 +245,30 @@ function fetchworkDetails(workId)
 		});
 		
 	}
+	
+	// Basic Deatails Fetch
+	
+	function fetchBasicDetail(){
+	
+		alert("loaded ");
+		$.ajax({
+			url : "basicdetail/list",
+			dataType: 'json',
+			success : function(response) {
+				console.log(response); 
+				alert( response.response.id)
+				document.getElementById('txt_docRef_no').value = response.response.id;
+		    
+			},
+			error : function(request, status, error) {
+				 console.log(error + request.responseText);
+			}
+		});
+	
+	
+	}
+	
+	
+	
 </script>
 </head>

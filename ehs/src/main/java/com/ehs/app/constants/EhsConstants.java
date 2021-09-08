@@ -44,6 +44,7 @@ public interface EhsConstants {
 		String SETTING = "/setting";
 		String DEPT = "/dept";
 		String REPORTING_LEVEL = "/reporting_level";
+		String BASICDETAIL = "/basicdetail";
 		
 	}
 	public interface ISecurityConstants{

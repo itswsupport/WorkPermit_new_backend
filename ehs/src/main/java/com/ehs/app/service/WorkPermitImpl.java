@@ -1,13 +1,17 @@
 package com.ehs.app.service;
 
 
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.ehs.app.baseservice.BaseService;
 import com.ehs.app.exception.ApplicationException;
+import com.ehs.app.model.BasicDetailModel;
 import com.ehs.app.model.WorkPermitModel;
+import com.ehs.app.repository.BasicDetailsRepository;
 import com.ehs.app.repository.PlantModelRepository;
 import com.ehs.app.repository.WorkMenRepository;
 import com.ehs.app.repository.WorkPermitRepository;
@@ -23,7 +27,8 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 	PlantModelRepository plantRepository;
 	@Autowired
 	WorkMenRepository workMenRepository;
-
+	@Autowired
+	BasicDetailsRepository basicDetailsRepository;
 	@Override
 
 	public void insertWorkDetails(WorkPermitModel workPermit) throws ApplicationException, Exception
@@ -44,6 +49,18 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 			return plantList;
 		}
 		return null;
+	}
+	/**
+	 * fetch basic details
+	 */
+	@Override
+	public BasicDetailModel getBasicDetails() throws ApplicationException, Exception {
+		// TODO Auto-generated method stub
+		
+		Optional<BasicDetailModel> basicDetailList = basicDetailsRepository.findByBasicdetailsts(1);
+		return basicDetailList.get();
+		
+				
 	}
 
 }
