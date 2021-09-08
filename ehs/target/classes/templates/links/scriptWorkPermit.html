@@ -5,7 +5,7 @@ function currentDate()
 	
 	}
 function validateWorkPermitForm(){
-	//alert("valid");
+	
 	 var natureWork = document.forms["workpermitRequest"]["txt_work"].value;
 	 var sel_location = document.forms["workpermitRequest"]["txt_location"].value;
 	 var startDate = document.forms["workpermitRequest"]["txt_startDate"].value;
@@ -38,9 +38,11 @@ function validateWorkPermitForm(){
 }
 
 function insertWorkDetails(natureWork,sel_location,startDate,startTime,expDate,Ccontact_no,Cname,Cemail,txtPrecaution,txtEquip,workstatus){
-	//var workstatus = 1;
-	//alert(Cname+"  "+txtMenName+" "+txtInsNo);
-	alert(Cname+" "+Ccontact_no );
+	var today = new Date();
+	var RegDate = moment().format("YYYY-MM-DD");
+	var RegTime = moment().format("hh:mm A");
+	var emp_code = "100782"; // data stored in reg_by col
+	
 	$.ajax({
 		url : "workpermit/save",
 		type : "post",
@@ -56,8 +58,9 @@ function insertWorkDetails(natureWork,sel_location,startDate,startTime,expDate,C
 			contractorEmail	: Cemail,
 			safetyPrecaution : txtPrecaution,
 			ProactiveEque : txtEquip,
-// 			workmenName : txtMenName,
-// 			workmenInsuranceNo : txtInsNo,
+			regDate : RegDate,
+			regTime : RegTime,
+			regBy :emp_code,
 			workPermitStatus : workstatus,
 			
 		},
@@ -103,7 +106,9 @@ $.ajax({
         //var html1 = '';
         html += '<option value="0"> Select Plant </option>';
 		for(i=0; i < response.response.length; i++){
-			html += '<option value="' + response.response[i].plantId + '">' + response.response[i].plantCode + '</option>';
+
+			html += '<option value="' + response.response[i].id + '">' + response.response[i].plantCode + '( '+response.response[i].plantName+')</option>';
+
 			//html1 += '<option value="' + response.response[i].id + '">' + response.response[i].plantCode + '</option>';
 			}
 			$('#txt_location').html(html);
@@ -244,5 +249,47 @@ function fetchworkDetails(workId)
 		});
 		
 	}
+	
+	// Basic Deatails Fetch
+	
+	function fetchBasicDetail(){
+	
+		
+		$.ajax({
+			url : "basicdetail/list",
+			dataType: 'json',
+			success : function(response) {
+				console.log(response); 
+				
+				document.getElementById('txt_docRef_no').value = response.response.docRefNo;
+				document.getElementById('txt_effe_date').value = response.response.effDate;
+				document.getElementById('txt_rev_no').value = response.response.revisionNo;
+				document.getElementById('txt_ref_no').value = response.response.refNo;
+				document.getElementById('txt_freq').value = response.response.frequency;
+		    
+			},
+			error : function(request, status, error) {
+				 console.log(error + request.responseText);
+			}
+		});
+	
+	
+	}
+	
+	
+function getCurrentDate(){
+	
+	var today = new Date();
+	var RegDate = moment().format("YYYY-MM-DD");
+	var RegTime = moment().format("hh:mm A");
+	
+	var dateTime = RegDate +' Time : '+RegTime;
+	
+	 document.getElementById("txtcurrentDate").innerHTML=dateTime;
+	
+	
+	}	
+
+	
 </script>
 </head>
