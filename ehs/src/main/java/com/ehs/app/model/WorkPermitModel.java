@@ -20,22 +20,7 @@ public class WorkPermitModel
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name="ehs_workPermit_id")
 	private long id;
-	
-	@Column(name = "ehs_document_ref_no",length = 100)
-	private String docRefNo;
 
-	@Column(name = "ehs_revision_no",length = 100)
-	private String revisionNo;
-	
-	@Column(name = "ehs_Frequency",length = 100)
-	private String frequency;
-	
-	@Column(name = "ehs_ref_no",length = 100)
-	private String refNo;
-	
-	@Column(name = "ehs_effective_date",length = 100)
-	private String effDate;
-	
 	@Column(name = "ehs_nature_of_work",length = 100)
 	private String natureOfWork;
 	
@@ -51,14 +36,7 @@ public class WorkPermitModel
 	@Column(name = "Expected_date_completion",length = 100)
 	private String complectionDate;
 	
-	@Column(name = "contractor_name",length = 50)
-	private String contractorName;
 	
-	@Column(name = "contractor_contact_no",length = 50)
-	private String contactNo;
-	
-	@Column(name = "contractor_email",length = 50)
-	private String contractorEmail;
 	
 	@Column(name = "safety_Precautions",length = 50)
 	private String safetyPrecaution;
@@ -86,45 +64,7 @@ public class WorkPermitModel
 		this.id = id;
 	}
 
-	public String getDocRefNo() {
-		return docRefNo;
-	}
-
-	public void setDocRefNo(String docRefNo) {
-		this.docRefNo = docRefNo;
-	}
-
-	public String getRevisionNo() {
-		return revisionNo;
-	}
-
-	public void setRevisionNo(String revisionNo) {
-		this.revisionNo = revisionNo;
-	}
-
-	public String getFrequency() {
-		return frequency;
-	}
-
-	public void setFrequency(String frequency) {
-		this.frequency = frequency;
-	}
-
-	public String getRefNo() {
-		return refNo;
-	}
-
-	public void setRefNo(String refNo) {
-		this.refNo = refNo;
-	}
-
-	public String getEffDate() {
-		return effDate;
-	}
-
-	public void setEffDate(String effDate) {
-		this.effDate = effDate;
-	}
+	
 
 	public String getNatureOfWork() {
 		return natureOfWork;
@@ -158,29 +98,6 @@ public class WorkPermitModel
 		this.complectionDate = complectionDate;
 	}
 
-	public String getContractorName() {
-		return contractorName;
-	}
-
-	public void setContractorName(String contractorName) {
-		this.contractorName = contractorName;
-	}
-
-	public String getContactNo() {
-		return contactNo;
-	}
-
-	public void setContactNo(String contactNo) {
-		this.contactNo = contactNo;
-	}
-
-	public String getContractorEmail() {
-		return contractorEmail;
-	}
-
-	public void setContractorEmail(String contractorEmail) {
-		this.contractorEmail = contractorEmail;
-	}
 
 	public String getSafetyPrecaution() {
 		return safetyPrecaution;

@@ -1,4 +1,4 @@
-package com.ehs.app.model;
+package com.ehs.app.login.model;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;

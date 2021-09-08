@@ -10,6 +10,12 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 
+import org.springframework.beans.factory.annotation.Autowired;
+
+import com.ehs.app.login.model.Department;
+import com.ehs.app.login.model.EmployeeModel;
+import com.ehs.app.login.model.Plant;
+
 @Entity
 @Table(name="ehs_reporting_grid_mst")
 public class SettingModel 
@@ -21,15 +27,16 @@ public class SettingModel
 	
 	@Column(name = "dept_id",length = 100)
 	private int dept;
+	@Autowired
 	@ManyToOne(cascade = CascadeType.DETACH)
 	@JoinColumn(name = "dept_id", referencedColumnName = "dept_id" ,insertable = false, updatable = false )
-	DeptModel deptModel;
+	Department deptModel;
 	
-	public DeptModel getDeptModel() {
+	public Department getDeptModel() {
 		return deptModel;
 	}
 
-	public void setDeptModel(DeptModel deptModel) {
+	public void setDeptModel(Department deptModel) {
 		this.deptModel = deptModel;
 	}
 
@@ -37,13 +44,13 @@ public class SettingModel
 	private int plant;
 	@ManyToOne(cascade = CascadeType.ALL)
 	@JoinColumn(name = "plant_id", referencedColumnName = "plant_id" ,insertable = false, updatable = false )
-	PlantModel plantModel;
+	Plant plantModel;
 	
-	public PlantModel getPlantModel() {
+	public Plant getPlantModel() {
 		return plantModel;
 	}
 
-	public void setPlantModel(PlantModel plantModel) {
+	public void setPlantModel(Plant plantModel) {
 		this.plantModel = plantModel;
 	}
 
