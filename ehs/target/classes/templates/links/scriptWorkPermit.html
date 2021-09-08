@@ -32,7 +32,6 @@ function validateWorkPermitForm(){
 			alert("Please Fill Contractor Email ID ");
 	    }
 	    else{
-	    	//document.getElementById('submitTrainingRequest').disabled=true;
 	    	insertWorkDetails(natureWork,sel_location,startDate,startTime,expDate,Cname,Ccontact_no,Cemail,txtPrecaution,txtEquip,workstatus);
 	    	//insertWorkDetails(natureWork,sel_location,startDate,startTime,expDate,Cname,Ccontact_no,Cemail,txtPrecaution,txtEquip,txtMenName,txtInsNo,workstatus);
 	    }
@@ -48,7 +47,7 @@ function insertWorkDetails(natureWork,sel_location,startDate,startTime,expDate,C
 		data : {
 			
 			natureOfWork : natureWork,
-			plantCode : sel_location,
+			plantId : sel_location,
 			startDate : startDate,
 			startTime : startTime,
 			complectionDate : expDate,
@@ -104,7 +103,7 @@ $.ajax({
         //var html1 = '';
         html += '<option value="0"> Select Plant </option>';
 		for(i=0; i < response.response.length; i++){
-			html += '<option value="' + response.response[i].id + '">' + response.response[i].plantCode + '</option>';
+			html += '<option value="' + response.response[i].plantId + '">' + response.response[i].plantCode + '</option>';
 			//html1 += '<option value="' + response.response[i].id + '">' + response.response[i].plantCode + '</option>';
 			}
 			$('#txt_location').html(html);
