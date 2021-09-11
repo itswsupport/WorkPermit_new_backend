@@ -86,7 +86,7 @@
 						<div class="container-fluid">
 							<div class="row">
           						<div class="col-md-12">
-          							<form method="post" role="form" action="" id="employeeInsert"  onsubmit="return false" autocomplete="off">
+          							<form method="post" role="form" action="" id="workpermitRequest"  onsubmit="return false" autocomplete="off">
 	            						<div class="card">
 	              							<div class="card-body">
 	              								<div class="row">
@@ -183,24 +183,34 @@
 			                  								</div>
 			                 							</div>
 			                 						</div>
-			                 						<div class="col-md-4">
+			                 						<div class="col-md-2">
 			                							<div class="form-group">
 			                  								<div class="input-group">
-			                  									<input type="date" name="txt_startDate" id="txt_startDate" class="form-control" />
+			                  									<input type="text" placeholder="yyyy-mm-dd" name="txt_startDate" id="txt_startDate" class="form-control" />
 			                  								</div>
 			                 							</div>
 			                 						</div>
 			                 						<div class="col-md-2">
 			                							<div class="form-group">
+			                  								<div class="input-group date" id="timepicker" data-target-input="nearest">
+																<input type="text" id="txt_startTime" name="txt_startTime" class="form-control datetimepicker-input" data-target="#timepicker"/>
+																<div class="input-group-append" data-target="#timepicker" data-toggle="datetimepicker">
+																	<div class="input-group-text"><i class="far fa-clock"></i></div>
+																</div>
+															</div>
+			                 							</div>
+			                 						</div>
+			                 						<div class="col-md-2">
+			                							<div class="form-group">
 			                  								<div class="input-group">
-			                  									<label>Expected Date Time of Completion :</label>
+			                  									<label>Expected Date of Completion :</label>
 			                  								</div>
 			                 							</div>
 			                 						</div>
 			                 						<div class="col-md-4">
 			                							<div class="form-group">
 			                  								<div class="input-group">
-			                  									<input type="date" name="txt_ExptDate" id="txt_ExptDate" class="form-control" />
+			                  									<input type="text" placeholder="yyyy-mm-dd" name="txt_ExptDate" id="txt_ExptDate" class="form-control" />
 			                  								</div>
 			                 							</div>
 			                 						</div>
@@ -583,7 +593,8 @@
 	          										<div class="col-md-12">
 		          										<div class="form-group">
 			          										<center>
-						                                   		<button type="button" name="save" onclick="validateWorkPermitForm();" class="btn" style="background-color:#3482AE;color:white;font-family:'exo';text-transform: uppercase;text-decoration:none;">Submit</button>					
+<!-- 						                                   		<button type="button" name="save" onclick="validateWorkPermitForm();" class="btn" style="background-color:#3482AE;color:white;font-family:'exo';text-transform: uppercase;text-decoration:none;">Submit</button>	 -->
+						                                   		<a href="ehs_userPendingReqTbl" class="btn" style="background-color:#3482AE;color:white;font-family:'exo';text-transform:uppercase;text-decoration:none;">Submit</a>				
 						                                       	<a href="ehs_UserDashboard" class="btn" style="background-color:#3482AE;color:white;font-family:'exo';text-transform:uppercase;text-decoration:none;">Cancel</a>
 						                                    </center>
 		          										</div>
@@ -600,6 +611,6 @@
 		</div>
 	</body>
 	<head th:insert="/links/script.html :: script"> </head>
-	<head th:insert="/login_check.html :: loginCheck"> </head>	
+<!-- 	<head th:insert="/login_check.html :: loginCheck"> </head>	 -->
 	<head th:insert="/links/scriptWorkPermit.html :: scriptWorkPermit"> </head>
 </html>
