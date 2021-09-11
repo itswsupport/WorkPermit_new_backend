@@ -22,7 +22,7 @@ public class Plant implements Serializable{
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name="plant_id")
-	private long id;
+	private long plantId;;
 	
 	@Column(name="plant_name")
 	String plantName;
@@ -36,17 +36,12 @@ public class Plant implements Serializable{
 	@Column(name="status")
 	int plantStatus;
 
-	public Plant() {
-	
+	public long getPlantId() {
+		return plantId;
 	}
 
-
-	public long getId() {
-		return id;
-	}
-
-	public void setId(long id) {
-		this.id = id;
+	public void setPlantId(long plantId) {
+		this.plantId = plantId;
 	}
 
 	public String getPlantName() {
