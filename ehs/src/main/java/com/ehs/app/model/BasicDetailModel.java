@@ -31,6 +31,17 @@ public class BasicDetailModel {
 	
 	@Column(name = "ehs_ref_no",length = 20)
 	private String refNo;
+	
+	@Column(name = "basicdetailsts",length = 10)
+	private long basicdetailsts;
+
+	public long getBasicdetailsts() {
+		return basicdetailsts;
+	}
+
+	public void setBasicdetailsts(long basicdetailsts) {
+		this.basicdetailsts = basicdetailsts;
+	}
 
 	public long getId() {
 		return id;

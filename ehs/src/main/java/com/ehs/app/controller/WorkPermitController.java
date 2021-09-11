@@ -1,20 +1,17 @@
 package com.ehs.app.controller;
-
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-
 import com.ehs.app.basecontroller.BaseController;
 import com.ehs.app.bo.BaseResponseBO;
 import com.ehs.app.constants.EhsConstants;
 import com.ehs.app.exception.ApplicationException;
 import com.ehs.app.message.IResponseCode;
 import com.ehs.app.message.IResponseMessage;
+import com.ehs.app.model.BasicDetailModel;
 import com.ehs.app.model.WorkPermitModel;
 import com.ehs.app.service.IWorkPermitService;
 
@@ -45,5 +42,25 @@ public class WorkPermitController extends BaseController
 			return getResponseModel(null, IResponseCode.SERVER_ERROR, IResponseMessage.SERVER_ERROR, null);
 		}		
 	}
+	
+	/**
+	 * 
+	 * 
+	 */
+			@GetMapping(value = EhsConstants.IMappingConstants.BASICDETAIL + EhsConstants.IMappingConstants.LIST)
+			public ResponseEntity<BaseResponseBO> basicDetailList() {
+				BasicDetailModel basicDetailList = null;	
+				try {
+					basicDetailList = workPermitservice.getBasicDetails();          
+					return getResponseModel(basicDetailList, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
+				
+				} catch (ApplicationException e) {
+					e.printStackTrace();
+					return getResponseModel(null, e.getCode(), e.getMessage(), null);
+				} catch (Exception e) {
+					e.printStackTrace();
+					return getResponseModel(null, IResponseCode.SERVER_ERROR, IResponseMessage.SERVER_ERROR, null);
+				}
+			}
 
 }

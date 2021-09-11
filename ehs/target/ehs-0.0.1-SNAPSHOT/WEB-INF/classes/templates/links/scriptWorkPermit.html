@@ -1,0 +1,294 @@
+<head th:fragment="scriptWorkPermit">
+<Script>
+function currentDate()
+{
+	
+	}
+function validateWorkPermitForm(){
+	
+	 var natureWork = document.forms["workpermitRequest"]["txt_work"].value;
+	 var sel_location = document.forms["workpermitRequest"]["txt_location"].value;
+	 var startDate = document.forms["workpermitRequest"]["txt_startDate"].value;
+// 	 var startTime = document.forms["workpermitRequest"]["txt_startTime"].value;
+	 var expDate = document.forms["workpermitRequest"]["txt_ExptDate"].value;
+	 var Cname = document.forms["workpermitRequest"]["txt_Cname"].value;
+	 var Ccontact_no = document.forms["workpermitRequest"]["txt_Ccontact_no"].value;
+	 var Cemail = document.forms["workpermitRequest"]["txt_CEmail"].value;
+	 var txtPrecaution = document.forms["workpermitRequest"]["txt_precaution"].value;
+	 var txtEquip = document.forms["workpermitRequest"]["txt_equip"].value;
+	// var txtMenName = document.forms["workpermitRequest"]["txt_menName1"].value;
+	// var txtInsNo = document.forms["workpermitRequest"]["txt_insNo1"].value;
+	 var workstatus = 1;
+	
+	 if (Cname == null || Cname=="" && Ccontact_no == "" && Cemail== "") {
+	      alert("Please Fill All Required Field");
+	     // document.getElementById("submitTrainingRequest").disabled=false;
+	      return false;
+	    }
+	 else if(Ccontact_no == null || Ccontact_no == ""){
+			alert("Please Fill Contractor Contact Number ");
+	    }
+	 else if(Cemail == null || Cemail == ""){
+			alert("Please Fill Contractor Email ID ");
+	    }
+	    else{
+	    	insertWorkDetails(natureWork,sel_location,startDate,expDate,Cname,Ccontact_no,Cemail,txtPrecaution,txtEquip,workstatus);
+	    	//insertWorkDetails(natureWork,sel_location,startDate,startTime,expDate,Cname,Ccontact_no,Cemail,txtPrecaution,txtEquip,txtMenName,txtInsNo,workstatus);
+	    }
+}
+
+function insertWorkDetails(natureWork,sel_location,startDate,expDate,Ccontact_no,Cname,Cemail,txtPrecaution,txtEquip,workstatus){
+	var today = new Date();
+	var RegDate = moment().format("YYYY-MM-DD");
+	var RegTime = moment().format("hh:mm A");
+	var emp_code = "100782"; // data stored in reg_by col
+	
+	$.ajax({
+		url : "workpermit/save",
+		type : "post",
+		data : {
+			
+			natureOfWork : natureWork,
+			plantId : sel_location,
+			startDate : startDate,
+			complectionDate : expDate,
+			ContactNo : Ccontact_no,
+			contractorName : Cname,
+			contractorEmail	: Cemail,
+			safetyPrecaution : txtPrecaution,
+			ProactiveEque : txtEquip,
+			regDate : RegDate,
+			regTime : RegTime,
+			regBy :emp_code,
+			workPermitStatus : workstatus,
+			
+		},
+		success : function(response) {
+			if(response.status_code == 200){
+				swal({						
+				     title: response.message,
+					 text:  response.status_code,
+					 type: "success",
+					 timer: 5000,
+					 showConfirmButton: true
+					}, 
+					function(){
+					 	window.location="ehs_UserDashboard";
+					});
+			}else{
+				swal({					
+				     title: response.message,
+					 text:  response.status_code,
+					 type: "error",
+					 timer: 5000,
+					 showConfirmButton: true
+					}, 
+					function(){
+					 	window.location="ehs_UserDashboard";
+					});
+			}
+		},
+		error : function(request, status, error) {
+			alert(error);
+		}
+	});
+}
+//fetch plant list from plant_master
+function plantDropDownList(){
+	//alert("loaded plant");
+$.ajax({
+	url : "plant/list",
+	dataType: 'json',
+	success : function(response) {
+		console.log(response); 
+        var html = '';
+        //var html1 = '';
+        html += '<option value="0"> Select Plant </option>';
+		for(i=0; i < response.response.length; i++){
+
+			html += '<option value="' + response.response[i].id + '">' + response.response[i].plantCode + '( '+response.response[i].plantName+')</option>';
+
+			//html1 += '<option value="' + response.response[i].id + '">' + response.response[i].plantCode + '</option>';
+			}
+			$('#txt_location').html(html);
+			//$('#edit_plant_code').html(html1);
+	},
+	error : function(request, status, error) {
+		 console.log(error + request.responseText);
+	}
+});
+}
+
+//update work Details Script
+function updateWorkDetails()
+{
+	var work_id=document.getElementById('txt_work_id').value;
+	var Cname = document.forms["workPermitfetch"]["txt_Cname"].value;
+	 var Ccontact_no = document.forms["workPermitfetch"]["txt_Ccontact_no"].value;
+	alert("update"+ work_id);
+		$.ajax({
+			url : "workPermit/update",
+			type : "PUT",
+			data : { id: work_id,
+				contractorName:Cname,
+				ContactNo:Ccontact_no},
+			dataType: 'json',
+			success : function(response) 
+			{
+				if(response.status_code == 200){
+					swal({						
+					     title: response.message,
+						 text:  response.status_code,
+						 type: "success",
+						 timer: 5000,
+						 showConfirmButton: true
+						}, 
+						function(){
+						 	window.location="workPermitPendingView";
+						});
+				}else{
+					swal({					
+					     title: response.message,
+						 text:  response.status_code,
+						 type: "error",
+						 timer: 5000,
+						 showConfirmButton: true
+						}, 
+						function(){
+						 	window.location="workPermitPendingView";
+						});
+				}
+			},
+			error : function(request, status, error) {
+				 console.log(error + request.responseText);
+			}
+		});
+	}
+//Get By Id workpermit list Script
+function fetchworkDetails(workId)
+{
+	//alert("fetch");
+		$.ajax({
+			url : "workPermit",
+			type : "GET",
+			data : { work_id: workId },
+			dataType: 'json',
+			success : function(response) {
+				console.log(response);
+				//alert(response);
+				document.getElementById('txt_work_id').value = response.response.id;
+				document.getElementById('txt_Cname').value = response.response.contractorName;
+				document.getElementById('txt_Ccontact_no').value = response.response.contactNo;
+			},
+			error : function(request, status, error) {
+				 console.log(error + request.responseText);
+			}
+		});
+	}
+	//add attendence
+	function addAttendance(){
+	
+	//var feedback_training_id = window.localStorage.getItem("feedback_training_id");
+	var quesOne = document.forms["workpermitRequest"]["ques_one"].value;
+	var quesTwo = document.forms["workpermitRequest"]["ques_two"].value;
+	var quesThree = document.forms["workpermitRequest"]["ques_three"].value;
+	var quesFour = document.forms["workpermitRequest"]["ques_four"].value;
+	var quesFive = document.forms["workpermitRequest"]["ques_five"].value;
+	var quesSix = document.forms["workpermitRequest"]["ques_six"].value;
+	var quesSeven = document.forms["workpermitRequest"]["ques_seven"].value;
+	var txtExperience = document.forms["workpermitRequest"]["txt_experience"].value;
+// 	alert(window.localStorage.getItem("feedback_training_id")+" "+window.localStorage.getItem("global_emp_code"));
+//if(window.localStorage.getItem('global_authority') == "TRAINING_OFFICER"){
+		$.ajax({
+			url : "attendence/save",
+			type : "post",
+			data :  {
+				 // trainingId : feedback_training_id,
+				  participantEmpCode : feedback_emp_code,
+				  quesOne  : quesOne,
+				  quesTwo  : quesTwo,
+				  quesThree  : quesThree,
+				  quesFour  : quesFour,
+				  quesFive  : quesFive,
+				  quesSix  : quesSix,
+				  quesSeven  : quesSeven,
+				  trainingExperience  : txtExperience,
+				  feedbackStatus : 0
+			},
+			dataType : "text",
+			success : function(response) {
+				var obj = JSON.parse(response);
+				if(obj.status_code == 200){
+					swal({						
+					     title: obj.message,
+						 text:  obj.status_code,
+						 type: "success",
+						 timer: 10000,
+						 showConfirmButton: true
+						}, 
+						function(){
+						 	window.location="trainingAttendanceDetail";
+						});
+				}else{
+					swal({					
+					     title: obj.message,
+						 text:  obj.status_code,
+						 type: "error",
+						 timer: 10000,
+						 showConfirmButton: true
+						}, 
+						function(){
+						 	window.location="trainingAttendanceDetail";
+						});
+				}
+			},
+			error : function(request, status, error) {
+				alert(error);
+			}
+		});
+		
+	}
+	
+	// Basic Deatails Fetch
+	
+	function fetchBasicDetail(){
+	
+		
+		$.ajax({
+			url : "basicdetail/list",
+			dataType: 'json',
+			success : function(response) {
+				console.log(response); 
+				
+				document.getElementById('txt_docRef_no').value = response.response.docRefNo;
+				document.getElementById('txt_effe_date').value = response.response.effDate;
+				document.getElementById('txt_rev_no').value = response.response.revisionNo;
+				document.getElementById('txt_ref_no').value = response.response.refNo;
+				document.getElementById('txt_freq').value = response.response.frequency;
+		    
+			},
+			error : function(request, status, error) {
+				 console.log(error + request.responseText);
+			}
+		});
+	
+	
+	}
+	
+	
+function getCurrentDate(){
+	
+	var today = new Date();
+	var RegDate = moment().format("YYYY-MM-DD");
+	var RegTime = moment().format("hh:mm A");
+	
+	var dateTime = RegDate +' Time : '+RegTime;
+	
+	 document.getElementById("txtcurrentDate").innerHTML=dateTime;
+	
+	
+	}	
+
+	
+</script>
+</head>

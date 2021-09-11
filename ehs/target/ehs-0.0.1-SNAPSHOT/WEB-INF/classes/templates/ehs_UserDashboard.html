@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="ISO-8859-1">
+		<script src="//netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
+		<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+		<title>User Dashboard</title>
+ 		<link href="assets/css/material-dashboard.css?v=2.1.2" rel="stylesheet" ></link>
+  		<link href="assets/demo/demo.css" rel="stylesheet" ></link>
+  		<link rel="icon" type="image/png" th:href="@{/dist/img/RUCHA-LOGO.png}"></link>
+  		<script src="plugins/chart.js/Chart.min.js"></script>
+  	</head>
+	<div th:insert="/links/style.html :: cssMainDiv"> </div>
+  	<div th:insert="/links/siderBar.html :: sideBarFragment"> </div>
+	<body class="hold-transition sidebar-mini layout-fixed" style="font-family:'exo';" onload="loginData();">  
+		<div class="content-wrapper"  style="background-color:white;">
+			<section class="content-header">
+				<div class="container-fluid">
+					<div class="row mb-1">
+						<div class="col-sm-6">
+							<h3>User Dashboard</h3>
+						</div>
+						<div class="col-sm-6">
+							<ol class="breadcrumb float-sm-right">
+								<li class="breadcrumb-item"><a href="">Home</a></li>
+								<li class="breadcrumb-item active">User Dashboard</li>
+							</ol>
+						</div>
+					</div>
+				</div>
+			</section>
+
+    <!-- Main content -->
+    <section class="content">
+      <div class="container-fluid">
+      <div class="row">
+		          <div class="col-lg-3 col-6">
+		            <div class="small-box bg-info">
+		              <div class="inner">
+		                <h3>3</h3>
+		                <p style="font-size: 18px">Add Request</p>
+		              </div>
+		              <div class="icon">
+		                <i class="fa fa-plus"></i>
+		              </div>
+		              <a href="workPermitForm" class="small-box-footer">View Details <i class="fas fa-arrow-circle-right"></i></a>
+		            </div>
+		          </div>
+          <div class="col-lg-3 col-6">
+            <!-- small box -->
+            <div class="small-box bg-warning">
+              <div class="inner">
+                <h3>3</h3>
+                <p style="font-size: 18px">Pending Request</p>
+              </div>
+              <div class="icon">
+                <i class="fas fa-layer-group"></i>
+              </div>
+              <a href="ehs_userPendingReqTbl" class="small-box-footer">View Details<i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+          </div>
+           <div class="col-lg-3 col-6">
+		            <div class="small-box bg-success">
+		              <div class="inner">
+			                <h3>5</h3>
+							<p style="font-size: 18px">Approved Request</p>
+		              </div>
+		              <div class="icon">
+		                <i class="ion ion-stats-bars"></i>
+		              </div>
+		              <a href="ehs_userApproveReqTbl" class="small-box-footer">View Details <i class="fas fa-arrow-circle-right"></i></a>
+		            </div>
+		          </div>
+          <div class="col-lg-3 col-6">
+            <div class="small-box bg-danger">
+              <div class="inner">
+                <h3>2</h3>
+                <p style="font-size: 18px">Rejected Request</p>
+              </div>
+              <div class="icon">
+                <i class="ion ion-bag"></i>
+              </div>
+              <a href="ehs_userRejectedReqTbl" class="small-box-footer">View Details <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+          </div>
+        </div>
+         <div class="row">
+					          <div class="col-md-6" >
+								      <div class="card">
+              			    <div class="card-header border-0">
+                          <h4 class="card-title" style="color:#3482AE;font-weight:bold;"><i class="fas fa-clipboard-list"></i>&nbsp; Work Permit Requests</h4>
+
+                        </div>
+                        <div class="card-body table-responsive p-0" style="height: 320px;">
+                          <table class="table table-head-fixed text-nowrap">
+                            <thead>
+                              <tr>
+                                <th>Title</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                              </tr>
+                            </thead>
+                            <tbody class="">
+                            	<tr>
+                            		<td>Battery backup Issue</td>
+                            		<td>28/07/2021</td>
+                            		<td>Pending</td>
+                            	</tr>
+                            	<tr>
+                            		<td>AC Issue</td>
+                            		<td>29/07/2021</td>
+                            		<td>Pending</td>
+                            	</tr>
+                            </tbody>
+                          </table>
+                          
+                          <div class="card-footer clearfix">
+                <ul class="pagination pagination-sm m-0 float-right createPages">
+                  
+                </ul>
+              </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+            <div class="col-md-6">
+            <div class="card card-danger">
+              <div class="card-header" style="background-color:#3482AE; color:white">
+                <h3 class="card-title" style="color:white;">Work Permit status </h3>
+
+                <div class="card-tools">
+                  <button type="button" class="btn btn-tool" data-card-widget="collapse"><i class="fas fa-minus"></i>
+                  </button>
+                  <button type="button" class="btn btn-tool" data-card-widget="remove"><i class="fas fa-times"></i></button>
+                </div>
+              </div>
+              <div class="card-body" style="height: 320px;">
+              <div class="chart">
+                    <canvas id="pieChart" style="height:230px; min-height:230px"></canvas>
+                </div>
+              </div>
+            </div>
+           
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <head th:insert="/links/script.html :: script"> </head>
+<script>
+  $(function () {
+    var donutChartCanvas = $('#pieChart').get(0).getContext('2d')
+    var donutData        = {
+      labels: [
+          'Pending', 
+          'Approve',
+          'Reject', 
+           
+      ],
+      datasets: [
+        {
+          data: [700,500,400],
+          backgroundColor : ['#f39c12', '#00a65a','#f56954'],
+        }
+      ]
+    }
+    var donutOptions     = {
+      maintainAspectRatio : false,
+      responsive : true,
+    }
+    
+	var pieChartCanvas = $('#pieChart').get(0).getContext('2d')
+    var pieData        = donutData;
+    var pieOptions     = {
+      maintainAspectRatio : false,
+      responsive : true,
+    }
+    var pieChart = new Chart(pieChartCanvas, {
+      type: 'pie',
+      data: pieData,
+      options: pieOptions      
+    })
+	
+  })
+</script>
+</body>
+</html>
