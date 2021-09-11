@@ -9,7 +9,7 @@ function validateWorkPermitForm(){
 	 var natureWork = document.forms["workpermitRequest"]["txt_work"].value;
 	 var sel_location = document.forms["workpermitRequest"]["txt_location"].value;
 	 var startDate = document.forms["workpermitRequest"]["txt_startDate"].value;
-	 var startTime = document.forms["workpermitRequest"]["txt_startTime"].value;
+// 	 var startTime = document.forms["workpermitRequest"]["txt_startTime"].value;
 	 var expDate = document.forms["workpermitRequest"]["txt_ExptDate"].value;
 	 var Cname = document.forms["workpermitRequest"]["txt_Cname"].value;
 	 var Ccontact_no = document.forms["workpermitRequest"]["txt_Ccontact_no"].value;
@@ -32,12 +32,12 @@ function validateWorkPermitForm(){
 			alert("Please Fill Contractor Email ID ");
 	    }
 	    else{
-	    	insertWorkDetails(natureWork,sel_location,startDate,startTime,expDate,Cname,Ccontact_no,Cemail,txtPrecaution,txtEquip,workstatus);
+	    	insertWorkDetails(natureWork,sel_location,startDate,expDate,Cname,Ccontact_no,Cemail,txtPrecaution,txtEquip,workstatus);
 	    	//insertWorkDetails(natureWork,sel_location,startDate,startTime,expDate,Cname,Ccontact_no,Cemail,txtPrecaution,txtEquip,txtMenName,txtInsNo,workstatus);
 	    }
 }
 
-function insertWorkDetails(natureWork,sel_location,startDate,startTime,expDate,Ccontact_no,Cname,Cemail,txtPrecaution,txtEquip,workstatus){
+function insertWorkDetails(natureWork,sel_location,startDate,expDate,Ccontact_no,Cname,Cemail,txtPrecaution,txtEquip,workstatus){
 	var today = new Date();
 	var RegDate = moment().format("YYYY-MM-DD");
 	var RegTime = moment().format("hh:mm A");
@@ -51,7 +51,6 @@ function insertWorkDetails(natureWork,sel_location,startDate,startTime,expDate,C
 			natureOfWork : natureWork,
 			plantId : sel_location,
 			startDate : startDate,
-			startTime : startTime,
 			complectionDate : expDate,
 			ContactNo : Ccontact_no,
 			contractorName : Cname,

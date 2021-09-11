@@ -28,6 +28,8 @@ public interface EhsConstants {
 		String WORKPERMITPRINTVIEW = "/workPermitPrintView";
 		String PLANTHEAD = "/plantHead_Dashboard";
 		String SETTING = "/workPermitSetting";
+		public String PLANTHEADPENDINGVIEW = "plantHeadPendingView";
+		public String ADMINDASHBOARD = "adminDashboard";
 	}
 	public interface IMappingConstants
 	{
