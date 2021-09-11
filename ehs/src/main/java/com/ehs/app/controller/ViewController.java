@@ -89,4 +89,10 @@ public class ViewController {
 			{
 				return "workPermitSetting";
 			}
+			
+			@RequestMapping(value= EhsConstants.IURLConstants.WORKPERMITREPORT)
+			public String workPermitReport()
+			{
+				return "workPermitReport";
+			}
 }

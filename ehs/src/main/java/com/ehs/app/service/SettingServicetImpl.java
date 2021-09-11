@@ -91,7 +91,7 @@ public class SettingServicetImpl extends BaseService implements ISettingService
 	@Override
 	public void updateReportingLevelDetails(SettingModel setting) throws ApplicationException, Exception {
 		// TODO Auto-generated method stub
-		SettingModel existwork = settingRepository.findById(setting.getId()).get();
+		SettingModel existwork = settingRepository.findById(setting.getReportingId()).get();
 		existwork.setPlant(setting.getPlant());
 		existwork.setDept(setting.getDept());
 		existwork.setEmpId(setting.getEmpId());
@@ -101,7 +101,7 @@ public class SettingServicetImpl extends BaseService implements ISettingService
 	}
 	@Override
 	public void deleteReportingLevelById(long id) throws ApplicationException, Exception {
-		settingRepository.deleteById(id);
+		settingRepository.deleteByReportingId(id);
 	}
 	
 	

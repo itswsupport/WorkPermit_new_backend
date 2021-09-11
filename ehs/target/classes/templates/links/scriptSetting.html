@@ -9,7 +9,7 @@
        var employeeName = document.forms["addSetting"]["sel_empName"].value;
        var authName = document.forms["addSetting"]["sel_authName"].value;
        var level = document.forms["addSetting"]["sel_authLevel"].value;
-		alert(selplant+"  "+seldept +""+employeeName);
+		//alert(selplant+"  "+seldept +""+employeeName);
 		
 		$.ajax({
 			url : "setting/save",
@@ -18,7 +18,7 @@
 				plant : selplant,
 				dept : seldept,
 				empId : employeeName,
-				authCode : authName,
+				authId : authName,
 				authLevel : level,
 				
 			},
@@ -69,14 +69,14 @@
 	            var html = '';
 				for(i=0; i < response.response.length; i++){
 					html += '<tr>';	
-					html += '<td><a href="#"  onclick="return getReportingLevelById('+ response.response[i].id +')"  class="" ><i class="fas fa-edit"></i>&nbsp;&nbsp;'+response.response[i].id+'</a> </td>';
+					html += '<td><a href="#"  onclick="return getReportingLevelById('+ response.response[i].reportingId +')"  class="" ><i class="fas fa-edit"></i>&nbsp;&nbsp;'+response.response[i].reportingId+'</a> </td>';
 					html += '<td>'+response.response[i].employeeModel.empName+'</td>'; 
 					html += '<td>'+response.response[i].deptModel.deptName+'</td>';
 					html += '<td>'+response.response[i].plantModel.plantCode+' </td>';
 					html += '<td>'+response.response[i].authLevel+'</td>';
 					//html += '<td>'+response.response[i].action+'</td>';
 					//html += '<td>'+response.response.list[i].regDate+'</td>';
-			      	html += '<td ><a href="#" onclick="return deleteReportingLevelById('+ response.response[i].id +')" class="fa fa-trash" style="color:red;"></a></td>';
+			      	html += '<td ><a href="#" onclick="return deleteReportingLevelById('+ response.response[i].reportingId +')" class="fa fa-trash" style="color:red;"></a></td>';
 	                html += '</tr>';
 					}
 				$('.ehs_allEmpDetails').html(html);
@@ -195,7 +195,7 @@ function getReportingLevelById(employee_id)
 			 console.log(error + request.responseText);
 		}
 	});
-	
+
 }
 function updateReportingLevelDetails()
 {
@@ -206,7 +206,7 @@ function updateReportingLevelDetails()
 	var authName = document.forms["updateSetting"]["edit_authName"].value;
  	var authLevel = document.forms["updateSetting"]["edit_authLevel"].value;
 	// var emp_code =  window.localStorage.getItem('global_emp_code');
-	alert("update..."+ employee_id);
+	//alert("update..."+ employee_id);
 		 $.ajax({
 				url : "setting/update",
 				type : "put",
@@ -266,7 +266,7 @@ swal({
 	  closeOnCancel: false
 	},
 	function(isConfirm) {
-		//alert("loaded" + employee_id);
+		alert("loaded" + employee_id);
 	  if (isConfirm) {
 		  $.ajax({
 				url:"setting/delete",
@@ -293,7 +293,6 @@ swal({
 	    swal("Cancelled", "Your Reporting level is safe :)", "error");
 	  }
 	});
-
 }
 
 	

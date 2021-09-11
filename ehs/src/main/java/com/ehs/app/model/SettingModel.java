@@ -23,7 +23,7 @@ public class SettingModel
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "ehs_rep_levl_id")  
-	private long id;
+	private long reportingId;
 	
 	@Column(name = "dept_id",length = 100)
 	private int dept;
@@ -100,12 +100,13 @@ public class SettingModel
 	public void setAuthId(int authId) {
 		this.authId = authId;
 	}
-	public long getId() {
-		return id;
+	
+	public long getReportingId() {
+		return reportingId;
 	}
 
-	public void setId(long id) {
-		this.id = id;
+	public void setReportingId(long reportingId) {
+		this.reportingId = reportingId;
 	}
 
 	public int getDept() {
@@ -154,6 +155,28 @@ public class SettingModel
 
 	public void setRegBy(String regBy) {
 		this.regBy = regBy;
+	}
+	
+	@Column(name = "contractor_id",length = 100)
+	private int contractorId ;
+	@ManyToOne(cascade = CascadeType.ALL)
+	@JoinColumn(name = "contractor_id", referencedColumnName = "ehs_contractor_id" ,insertable = false, updatable = false )
+	ContractorModel contractorModel;
+
+	public int getContractorId() {
+		return contractorId;
+	}
+
+	public void setContractorId(int contractorId) {
+		this.contractorId = contractorId;
+	}
+
+	public ContractorModel getContractorModel() {
+		return contractorModel;
+	}
+
+	public void setContractorModel(ContractorModel contractorModel) {
+		this.contractorModel = contractorModel;
 	}
 
 }

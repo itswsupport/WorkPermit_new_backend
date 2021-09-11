@@ -16,7 +16,7 @@ public class ContractorModel {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name="ehs_contractor_id")
-	private long id;
+	private long contractorId;
 	
 	
 	@Column(name = "contractor_name",length = 50)
@@ -36,13 +36,13 @@ public class ContractorModel {
 	
 	@Column(name = "contractor_reg_by",length = 15)
 	private String regBy;
-
-	public long getId() {
-		return id;
+	
+	public long getContractorId() {
+		return contractorId;
 	}
 
-	public void setId(long id) {
-		this.id = id;
+	public void setContractorId(long contractorId) {
+		this.contractorId = contractorId;
 	}
 
 	public String getContractorName() {
@@ -92,5 +92,6 @@ public class ContractorModel {
 	public void setRegBy(String regBy) {
 		this.regBy = regBy;
 	}
+
 	
 }
