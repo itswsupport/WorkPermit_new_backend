@@ -4,6 +4,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import com.ehs.app.basecontroller.BaseController;
 import com.ehs.app.bo.BaseResponseBO;
@@ -27,10 +28,14 @@ public class WorkPermitController extends BaseController
 	 * @return
 	 */
 	@PostMapping(value = EhsConstants.IMappingConstants.WORKPERMIT + EhsConstants.IMappingConstants.SAVE)
-	public ResponseEntity<BaseResponseBO> insertWorkPermit(@ModelAttribute("workpermitRequest") WorkPermitModel workPermit)
+	public ResponseEntity<BaseResponseBO> insertWorkPermit(@ModelAttribute("workpermitRequest") WorkPermitModel workPermit,
+			@RequestParam("ContactNo") String ContactNo,
+			@RequestParam("contractorName") String contractorName,
+			@RequestParam("contractorEmail") String contractorEmail )
+	
 	 { 
 		try {
-			workPermitservice.insertWorkDetails(workPermit);
+			workPermitservice.insertWorkDetails(workPermit,ContactNo,contractorName,contractorEmail);
 				return getResponseModel(null, IResponseCode.SUCCESS, IResponseMessage.INSERT_ADD_SUCCESSFULLY,null);	   
 			} 
 		catch (ApplicationException e) {
@@ -53,6 +58,40 @@ public class WorkPermitController extends BaseController
 				try {
 					basicDetailList = workPermitservice.getBasicDetails();          
 					return getResponseModel(basicDetailList, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
+				
+				} catch (ApplicationException e) {
+					e.printStackTrace();
+					return getResponseModel(null, e.getCode(), e.getMessage(), null);
+				} catch (Exception e) {
+					e.printStackTrace();
+					return getResponseModel(null, IResponseCode.SERVER_ERROR, IResponseMessage.SERVER_ERROR, null);
+				}
+			}
+			
+			//fetch the list of plant
+			@GetMapping(value = EhsConstants.IMappingConstants.PLANT + EhsConstants.IMappingConstants.LIST)
+			public ResponseEntity<BaseResponseBO> plantList() {
+				Object plantList = null;	
+				try {
+					plantList = workPermitservice.getPlantList();	          
+					return getResponseModel(plantList, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
+				
+				} catch (ApplicationException e) {
+					e.printStackTrace();
+					return getResponseModel(null, e.getCode(), e.getMessage(), null);
+				} catch (Exception e) {
+					e.printStackTrace();
+					return getResponseModel(null, IResponseCode.SERVER_ERROR, IResponseMessage.SERVER_ERROR, null);
+				}
+			}
+			
+			//Fetch work details
+			@GetMapping(value = EhsConstants.IMappingConstants.WORKPERMITDETAILS)
+			public ResponseEntity<BaseResponseBO> fetchworkDetails(@RequestParam("work_id") long work_id) {
+				WorkPermitModel fetchWorkDetailList = null;	
+				try {
+					fetchWorkDetailList = workPermitservice.fetchworkDetails(work_id);          
+					return getResponseModel(fetchWorkDetailList, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
 				
 				} catch (ApplicationException e) {
 					e.printStackTrace();

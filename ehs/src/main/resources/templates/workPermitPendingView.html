@@ -69,7 +69,7 @@
   	</head>
 	<div th:insert="/links/style.html :: cssMainDiv"> </div>
   	<div th:insert="/links/siderBar.html :: sideBarFragment"> </div>
-	<body class="hold-transition sidebar-mini layout-fixed" style="font-family:'exo';" onload="getCurrentDate();plantDropDownList();fetchBasicDetail(); ">  
+	<body class="hold-transition sidebar-mini layout-fixed" style="font-family:'exo';" onload="getCurrentDate();plantDropDownList();fetchBasicDetail();fetchworkDetails(2); ">  
 		<div class="content-wrapper">
 			<section class="content" style="background-color:white;">
 			      	<div class="content">
@@ -173,7 +173,7 @@
 			                 						<div class="col-md-10">
 			                							<div class="form-group">
 			                  								<div class="input-group">
-			                  									<span class="" style="background-color:#E6F2FF; padding:8px; border:none;" id="txt_work">Fix or replace faulty electrical switches, outlets, and circuit breakers</span>
+			                  									<span class="" style="background-color:#E6F2FF; padding:8px; border:none;" id="txt_work"></span>
 			                  								</div>
 			                 							</div>
 			                 						</div>
@@ -187,14 +187,14 @@
 			                 						<div class="col-md-2">
 			                							<div class="form-group">
 			                  								<div class="input-group">
-			                  									<span class="form-control" style="background-color:#E6F2FF; padding:8px; border:none;" id="txt_start_Date">2021-09-09</span>
+			                  									<span class="form-control" style="background-color:#E6F2FF; padding:8px; border:none;" id="txt_start_Date"></span>
 			                  								</div>
 			                 							</div>
 			                 						</div>
 			                 						<div class="col-md-2">
 			                							<div class="form-group">
 			                  								<div class="input-group">
-																<span class="form-control" style="background-color:#E6F2FF; padding:8px; border:none;" id="txt_start_Time">11:00 AM</span>
+																<span class="form-control" style="background-color:#E6F2FF; padding:8px; border:none;" id="txt_start_Time"></span>
 															</div>
 			                 							</div>
 			                 						</div>
@@ -208,7 +208,7 @@
 			                 						<div class="col-md-4">
 			                							<div class="form-group">
 			                  								<div class="input-group">
-			                  									<span class="form-control" style="background-color:#E6F2FF; padding:8px; border:none;" id="txt_expt_date">2021-09-11</span>
+			                  									<span class="form-control" style="background-color:#E6F2FF; padding:8px; border:none;" id="txt_expt_date"></span>
 			                  								</div>
 			                 							</div>
 			                 						</div>
@@ -222,7 +222,7 @@
 			                 						<div class="col-md-4">
 			                							<div class="form-group">
 			                  								<div class="input-group">
-			                  									<span class="form-control" style="background-color:#E6F2FF; padding:8px; border:none;" id="txt_plant">Plant 1</span>
+			                  									<span class="form-control" style="background-color:#E6F2FF; padding:8px; border:none;" id="txt_plant"></span>
 			                  								</div>
 			                 							</div>
 			                 						</div>
@@ -236,7 +236,7 @@
 			                 						<div class="col-md-4">
 			                							<div class="form-group">
 			                  								<div class="input-group">
-			                  									<span class="form-control" style="background-color:#E6F2FF; padding:8px; border:none;" id="txt_Cname">RAJESH PRASADH</span>
+			                  									<span class="form-control" style="background-color:#E6F2FF; padding:8px; border:none;" id="txt_Cname"></span>
 			                  								</div>
 			                 							</div>
 			                 						</div>
@@ -250,7 +250,7 @@
 			                 						<div class="col-md-4">
 			                							<div class="form-group">
 			                  								<div class="input-group">
-			                  									<span class="form-control" style="background-color:#E6F2FF; padding:8px; border:none;" id="txt_Ccontact_no">+919112224867</span>
+			                  									<span class="form-control" style="background-color:#E6F2FF; padding:8px; border:none;" id="txt_Ccontact_no"></span>
 			                  								</div>
 			                 							</div>
 			                 						</div>
@@ -264,7 +264,7 @@
 			                 						<div class="col-md-4">
 			                							<div class="form-group">
 			                  								<div class="input-group">
-			                  									<span class="form-control" style="background-color:#E6F2FF; padding:8px; border:none;" id="txt_CEmail">rajeshprasadh@gmail.com</span>
+			                  									<span class="form-control" style="background-color:#E6F2FF; padding:8px; border:none;" id="txt_CEmail"></span>
 			                  								</div>
 			                 							</div>
 			                 						</div>
@@ -367,7 +367,7 @@
 			                 						<div class="col-md-4">
 			                							<div class="form-group">
 			                  								<div class="input-group">
-			                  									<span style="background-color:#E6F2FF; padding:8px; border:none;" id="txt_precaution">1. Avoid water at all times when working with electricity. Never touch or try repairing any electrical equipment or circuits with wet hands. It increases the conductivity of the electric current.</span>
+			                  									<span style="background-color:#E6F2FF; padding:8px; border:none;" id="txt_precaution"></span>
 			                  								</div>
 			                 							</div>
 			                 						</div>
@@ -381,7 +381,7 @@
 			                 						<div class="col-md-4">
 			                							<div class="form-group">
 			                  								<div class="input-group">
-			                  									<span class="" style="background-color:#E6F2FF; padding:8px; border:none;" id="txt_equip">1.Always use appropriate insulated rubber gloves and goggles while working on any branch circuit or any other electrical circuit.</span>
+			                  									<span style="background-color:#E6F2FF; padding:8px; border:none;" id="txt_equip"></span>
 			                  								</div>
 			                 							</div>
 			                 						</div>
@@ -530,7 +530,7 @@
 			                 						<div class="col-md-12">
 			                							<div class="form-group">
 			                  								<div class="input-group">
-			                  									<p>I M/S   &nbsp;&nbsp;&nbsp;<b><span id="declareContractorName">ABC PQR</span> </b> &nbsp;&nbsp;&nbsp;Is aware of the nature of hazards associated and risks involved with the job that i am going to carry out. Necessary safety measures required for carrying out the job are explained to me & have understood the same and will ensure implementation of safety measures while executing the work.</p>
+			                  									<p>I M/S   &nbsp;&nbsp;&nbsp;<b><span id="txt_DeclareContractor"></span> </b> &nbsp;&nbsp;&nbsp;Is aware of the nature of hazards associated and risks involved with the job that i am going to carry out. Necessary safety measures required for carrying out the job are explained to me & have understood the same and will ensure implementation of safety measures while executing the work.</p>
 			                  								</div>
 			                 							</div>
 			                 						</div>

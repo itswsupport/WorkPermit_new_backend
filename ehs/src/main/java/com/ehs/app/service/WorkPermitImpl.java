@@ -10,8 +10,10 @@ import org.springframework.transaction.annotation.Transactional;
 import com.ehs.app.baseservice.BaseService;
 import com.ehs.app.exception.ApplicationException;
 import com.ehs.app.model.BasicDetailModel;
+import com.ehs.app.model.ContractorModel;
 import com.ehs.app.model.WorkPermitModel;
 import com.ehs.app.repository.BasicDetailsRepository;
+import com.ehs.app.repository.ContractorDetailsRepository;
 import com.ehs.app.repository.PlantModelRepository;
 import com.ehs.app.repository.WorkMenRepository;
 import com.ehs.app.repository.WorkPermitRepository;
@@ -26,15 +28,25 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 	@Autowired
 	PlantModelRepository plantRepository;
 	@Autowired
-	WorkMenRepository workMenRepository;
-	@Autowired
 	BasicDetailsRepository basicDetailsRepository;
+	@Autowired
+	ContractorDetailsRepository contractorDetailsRepository;
+	
 	@Override
-
-	public void insertWorkDetails(WorkPermitModel workPermit) throws ApplicationException, Exception
+	public void insertWorkDetails(WorkPermitModel workPermit, String contactNo, String contractorName, String contractorEmail) throws ApplicationException, Exception
 	{
-		// TODO Auto-generated method stub
-		workRepository.save(workPermit);
+		WorkPermitModel workPer = workRepository.save(workPermit);
+		
+		
+		ContractorModel contractorModel = new ContractorModel();
+		contractorModel.setContactNo(contactNo);
+		contractorModel.setContractorEmail(contractorEmail);
+		contractorModel.setContractorName(contractorName);
+		contractorModel.setRegBy(workPermit.getRegBy());
+		contractorModel.setRegDate(workPermit.getRegDate());
+		contractorModel.setRegTime(workPermit.getRegTime());
+		contractorModel.setWorkPermitId(workPer.getId());
+		contractorDetailsRepository.save(contractorModel);
 	}
 	/**
 	 * fetch all plant list
@@ -61,6 +73,12 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 		return basicDetailList.get();
 		
 				
+	}
+	@Override
+	public WorkPermitModel fetchworkDetails(long work_id) throws ApplicationException, Exception {
+		// TODO Auto-generated method stub
+		Optional<WorkPermitModel> fetchWorkDetailList = workRepository.findById(work_id);
+		return fetchWorkDetailList.get();
 	}
 
 }

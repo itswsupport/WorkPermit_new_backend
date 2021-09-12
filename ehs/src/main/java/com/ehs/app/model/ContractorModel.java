@@ -1,5 +1,7 @@
 package com.ehs.app.model;
 
+import java.io.Serializable;
+
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
@@ -11,13 +13,16 @@ import javax.persistence.Table;
 
 @Entity
 @Table(name="ehs_Contractor_mst")
-public class ContractorModel {
+public class ContractorModel implements Serializable
+{
 	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name="ehs_contractor_id")
 	private long contractorId;
 	
+	@Column(name = "ehs_workPermit_id")
+	private long workPermitId;
 	
 	@Column(name = "contractor_name",length = 50)
 	private String contractorName;
@@ -91,6 +96,14 @@ public class ContractorModel {
 
 	public void setRegBy(String regBy) {
 		this.regBy = regBy;
+	}
+
+	public long getWorkPermitId() {
+		return workPermitId;
+	}
+
+	public void setWorkPermitId(long workPermitId) {
+		this.workPermitId = workPermitId;
 	}
 
 	

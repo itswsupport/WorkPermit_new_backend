@@ -9,7 +9,7 @@ function validateWorkPermitForm(){
 	 var natureWork = document.forms["workpermitRequest"]["txt_work"].value;
 	 var sel_location = document.forms["workpermitRequest"]["txt_location"].value;
 	 var startDate = document.forms["workpermitRequest"]["txt_startDate"].value;
-// 	 var startTime = document.forms["workpermitRequest"]["txt_startTime"].value;
+ 	 var startTime = document.forms["workpermitRequest"]["txt_startTime"].value;
 	 var expDate = document.forms["workpermitRequest"]["txt_ExptDate"].value;
 	 var Cname = document.forms["workpermitRequest"]["txt_Cname"].value;
 	 var Ccontact_no = document.forms["workpermitRequest"]["txt_Ccontact_no"].value;
@@ -32,12 +32,13 @@ function validateWorkPermitForm(){
 			alert("Please Fill Contractor Email ID ");
 	    }
 	    else{
-	    	insertWorkDetails(natureWork,sel_location,startDate,expDate,Cname,Ccontact_no,Cemail,txtPrecaution,txtEquip,workstatus);
+	    	//alert("name"+Cname +"number"+Ccontact_no);
+	    	insertWorkDetails(natureWork,sel_location,startDate,startTime,expDate,Cname,Ccontact_no,Cemail,txtPrecaution,txtEquip,workstatus);
 	    	//insertWorkDetails(natureWork,sel_location,startDate,startTime,expDate,Cname,Ccontact_no,Cemail,txtPrecaution,txtEquip,txtMenName,txtInsNo,workstatus);
 	    }
 }
 
-function insertWorkDetails(natureWork,sel_location,startDate,expDate,Ccontact_no,Cname,Cemail,txtPrecaution,txtEquip,workstatus){
+function insertWorkDetails(natureWork,sel_location,startDate,startTime,expDate,Cname,Ccontact_no,Cemail,txtPrecaution,txtEquip,workstatus){
 	var today = new Date();
 	var RegDate = moment().format("YYYY-MM-DD");
 	var RegTime = moment().format("hh:mm A");
@@ -93,6 +94,8 @@ function insertWorkDetails(natureWork,sel_location,startDate,expDate,Ccontact_no
 		}
 	});
 }
+
+
 //fetch plant list from plant_master
 function plantDropDownList(){
 	//alert("loaded plant");
@@ -106,7 +109,7 @@ $.ajax({
         html += '<option value="0"> Select Plant </option>';
 		for(i=0; i < response.response.length; i++){
 
-			html += '<option value="' + response.response[i].id + '">' + response.response[i].plantCode + '( '+response.response[i].plantName+')</option>';
+			html += '<option value="' + response.response[i].plantId + '">' + response.response[i].plantCode + '( '+response.response[i].plantName+')</option>';
 
 			//html1 += '<option value="' + response.response[i].id + '">' + response.response[i].plantCode + '</option>';
 			}
@@ -169,16 +172,25 @@ function fetchworkDetails(workId)
 {
 	//alert("fetch");
 		$.ajax({
-			url : "workPermit",
+			url : "workPermitDetails",
 			type : "GET",
 			data : { work_id: workId },
 			dataType: 'json',
 			success : function(response) {
 				console.log(response);
-				//alert(response);
-				document.getElementById('txt_work_id').value = response.response.id;
-				document.getElementById('txt_Cname').value = response.response.contractorName;
-				document.getElementById('txt_Ccontact_no').value = response.response.contactNo;
+				//alert(response.response.id);
+				//document.getElementById('txt_work_id').innerHTML = response.response.id;
+				document.getElementById('txt_work').innerHTML = response.response.natureOfWork;
+				document.getElementById('txt_plant').innerHTML = response.response.plantId;
+				document.getElementById('txt_start_Date').innerHTML = response.response.startDate;
+				document.getElementById('txt_start_Time').innerHTML = response.response.startTime;
+				document.getElementById('txt_expt_date').innerHTML = response.response.complectionDate;
+				document.getElementById('txt_precaution').innerHTML = response.response.safetyPrecaution;
+				document.getElementById('txt_equip').innerHTML = response.response.proactiveEque;
+				document.getElementById('txt_Cname').innerHTML = response.response.contract.contractorName;
+				document.getElementById('txt_Ccontact_no').innerHTML = response.response.contract.contactNo;
+				document.getElementById('txt_CEmail').innerHTML = response.response.contract.contractorEmail;
+				document.getElementById('txt_DeclareContractor').innerHTML = response.response.contract.contractorName;
 			},
 			error : function(request, status, error) {
 				 console.log(error + request.responseText);
