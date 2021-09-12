@@ -1,6 +1,8 @@
 package com.ehs.app.model;
 
 
+import java.io.Serializable;
+
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -8,18 +10,32 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Table;
+
+import com.ehs.app.login.model.Plant;
+
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 
 @Entity
 @Table(name="ehs_workPermit_mst")
 
-public class WorkPermitModel 
+public class WorkPermitModel implements Serializable
 {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name="ehs_workPermit_id")
 	private long id;
+	@ManyToOne(cascade = CascadeType.ALL)
+	@JoinColumn(name = "ehs_workPermit_id", referencedColumnName = "ehs_workPermit_id" ,insertable = false, updatable = false )
+	private ContractorModel Contract;
+
+	public ContractorModel getContract() {
+		return Contract;
+	}
+
+	public void setContract(ContractorModel contract) {
+		Contract = contract;
+	}
 
 	@Column(name = "ehs_nature_of_work",length = 100)
 	private String natureOfWork;
@@ -35,8 +51,6 @@ public class WorkPermitModel
 	
 	@Column(name = "Expected_date_completion",length = 100)
 	private String complectionDate;
-	
-	
 	
 	@Column(name = "safety_Precautions",length = 50)
 	private String safetyPrecaution;
