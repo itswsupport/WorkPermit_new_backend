@@ -15,6 +15,7 @@ import com.ehs.app.model.WorkPermitModel;
 import com.ehs.app.repository.BasicDetailsRepository;
 import com.ehs.app.repository.ContractorDetailsRepository;
 import com.ehs.app.repository.PlantModelRepository;
+import com.ehs.app.repository.WorkActionRepository;
 import com.ehs.app.repository.WorkMenRepository;
 import com.ehs.app.repository.WorkPermitRepository;
 
@@ -31,6 +32,8 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 	BasicDetailsRepository basicDetailsRepository;
 	@Autowired
 	ContractorDetailsRepository contractorDetailsRepository;
+	@Autowired
+	WorkActionRepository workActionRepository;
 	
 	@Override
 	public void insertWorkDetails(WorkPermitModel workPermit, String contactNo, String contractorName, String contractorEmail) throws ApplicationException, Exception
