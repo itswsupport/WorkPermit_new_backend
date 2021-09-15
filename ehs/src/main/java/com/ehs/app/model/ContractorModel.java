@@ -2,12 +2,17 @@ package com.ehs.app.model;
 
 import java.io.Serializable;
 
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.OneToOne;
 import javax.persistence.Table;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 
 
@@ -23,6 +28,10 @@ public class ContractorModel implements Serializable
 	
 	@Column(name = "ehs_workPermit_id")
 	private long workPermitId;
+	@OneToOne(cascade = CascadeType.ALL)
+	@JoinColumn(name = "ehs_workPermit_id", referencedColumnName = "ehs_workPermit_id" ,insertable = false, updatable = false )
+	@JsonIgnore
+	WorkPermitModel workPermitModel;
 	
 	@Column(name = "contractor_name",length = 50)
 	private String contractorName;
@@ -40,7 +49,7 @@ public class ContractorModel implements Serializable
 	private String regTime;
 	
 	@Column(name = "contractor_reg_by",length = 15)
-	private String regBy;
+	private String regBy;  
 	
 	public long getContractorId() {
 		return contractorId;
