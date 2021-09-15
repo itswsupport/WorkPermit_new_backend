@@ -11,10 +11,12 @@ import com.ehs.app.baseservice.BaseService;
 import com.ehs.app.exception.ApplicationException;
 import com.ehs.app.model.BasicDetailModel;
 import com.ehs.app.model.ContractorModel;
+import com.ehs.app.model.WorkPermitAction;
 import com.ehs.app.model.WorkPermitModel;
 import com.ehs.app.repository.BasicDetailsRepository;
 import com.ehs.app.repository.ContractorDetailsRepository;
 import com.ehs.app.repository.PlantModelRepository;
+import com.ehs.app.repository.WorkActionRepository;
 import com.ehs.app.repository.WorkMenRepository;
 import com.ehs.app.repository.WorkPermitRepository;
 
@@ -31,6 +33,8 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 	BasicDetailsRepository basicDetailsRepository;
 	@Autowired
 	ContractorDetailsRepository contractorDetailsRepository;
+	@Autowired
+	WorkActionRepository workActionRepository;
 	
 	@Override
 	public void insertWorkDetails(WorkPermitModel workPermit, String contactNo, String contractorName, String contractorEmail) throws ApplicationException, Exception
@@ -42,11 +46,22 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 		contractorModel.setContactNo(contactNo);
 		contractorModel.setContractorEmail(contractorEmail);
 		contractorModel.setContractorName(contractorName);
-		contractorModel.setRegBy(workPermit.getRegBy());
+		//contractorModel.setRegBy(workPermit.getRegBy());
 		contractorModel.setRegDate(workPermit.getRegDate());
 		contractorModel.setRegTime(workPermit.getRegTime());
 		contractorModel.setWorkPermitId(workPer.getId());
 		contractorDetailsRepository.save(contractorModel);
+		
+		WorkPermitAction action = new WorkPermitAction();
+		action.setEhsId(workPer.getId());
+		action.setEmpCode(workPer.getRegBy());
+		
+		action.setEhsActionAuthoId(1);
+		action.setEhsAction(0);
+		action.setEhsActionDate(workPer.getRegDate());
+		action.setEhsActionTime(workPer.getRegTime());
+		workActionRepository.save(action);		
+		
 	}
 	/**
 	 * fetch all plant list

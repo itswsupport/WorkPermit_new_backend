@@ -30,7 +30,6 @@ public class WorkPermitModel implements Serializable
 	@OneToOne(mappedBy = "workPermitModel")
 	ContractorModel contractorModel;  
 
-	
 	@Column(name = "ehs_nature_of_work",length = 100)
 	private String natureOfWork;
 	
@@ -62,7 +61,7 @@ public class WorkPermitModel implements Serializable
 	private String regTime;
 	
 	@Column(name = "ehs_reg_by",length = 50)
-	private String regBy;
+	private long regBy;
 
 	public long getId() {
 		return id;
@@ -147,11 +146,11 @@ public class WorkPermitModel implements Serializable
 		this.regTime = regTime;
 	}
 
-	public String getRegBy() {
+	public long getRegBy() {
 		return regBy;
 	}
 
-	public void setRegBy(String regBy) {
+	public void setRegBy(long regBy) {
 		this.regBy = regBy;
 	}
 	public long getPlantId() {
