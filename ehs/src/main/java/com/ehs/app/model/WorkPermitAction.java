@@ -26,7 +26,7 @@ public class WorkPermitAction {
 	@Column(name = "ehs_work_permit_id")
 	private long ehsId;
 	@ManyToOne(cascade = CascadeType.ALL)
-	@JoinColumn(name = "ehs_work_permit_id" , referencedColumnName = "ehs_work_permit_id" ,nullable=false,insertable = false,updatable = false)
+	@JoinColumn(name = "ehs_work_permit_id" , referencedColumnName = "ehs_workPermit_id" ,nullable=false,insertable = false,updatable = false)
 	@JsonIgnore
 	WorkPermitModel workPermitModel; 
 	

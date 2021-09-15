@@ -2,11 +2,14 @@ package com.ehs.app.model;
 
 import java.io.Serializable;
 
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.OneToOne;
 import javax.persistence.Table;
 
 
@@ -23,6 +26,9 @@ public class ContractorModel implements Serializable
 	
 	@Column(name = "ehs_workPermit_id")
 	private long workPermitId;
+	@OneToOne(cascade = CascadeType.ALL)
+	@JoinColumn(name = "ehs_workPermit_id", referencedColumnName = "ehs_workPermit_id" ,insertable = false, updatable = false )
+	
 	
 	@Column(name = "contractor_name",length = 50)
 	private String contractorName;

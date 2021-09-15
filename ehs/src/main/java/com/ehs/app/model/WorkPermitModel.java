@@ -15,6 +15,7 @@ import com.ehs.app.login.model.Plant;
 
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
+import javax.persistence.OneToOne;
 
 @Entity
 @Table(name="ehs_workPermit_mst")
@@ -25,17 +26,9 @@ public class WorkPermitModel implements Serializable
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name="ehs_workPermit_id")
 	private long id;
-	@ManyToOne(cascade = CascadeType.ALL)
-	@JoinColumn(name = "ehs_workPermit_id", referencedColumnName = "ehs_workPermit_id" ,insertable = false, updatable = false )
-	private ContractorModel Contract;
-
-	public ContractorModel getContract() {
-		return Contract;
-	}
-
-	public void setContract(ContractorModel contract) {
-		Contract = contract;
-	}
+	
+	
+	
 
 	@Column(name = "ehs_nature_of_work",length = 100)
 	private String natureOfWork;
@@ -68,7 +61,7 @@ public class WorkPermitModel implements Serializable
 	private String regTime;
 	
 	@Column(name = "ehs_reg_by",length = 50)
-	private String regBy;
+	private long regBy;
 
 	public long getId() {
 		return id;
@@ -153,11 +146,11 @@ public class WorkPermitModel implements Serializable
 		this.regTime = regTime;
 	}
 
-	public String getRegBy() {
+	public long getRegBy() {
 		return regBy;
 	}
 
-	public void setRegBy(String regBy) {
+	public void setRegBy(long regBy) {
 		this.regBy = regBy;
 	}
 	public long getPlantId() {

@@ -11,6 +11,7 @@ import com.ehs.app.baseservice.BaseService;
 import com.ehs.app.exception.ApplicationException;
 import com.ehs.app.model.BasicDetailModel;
 import com.ehs.app.model.ContractorModel;
+import com.ehs.app.model.WorkPermitAction;
 import com.ehs.app.model.WorkPermitModel;
 import com.ehs.app.repository.BasicDetailsRepository;
 import com.ehs.app.repository.ContractorDetailsRepository;
@@ -45,11 +46,22 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 		contractorModel.setContactNo(contactNo);
 		contractorModel.setContractorEmail(contractorEmail);
 		contractorModel.setContractorName(contractorName);
-		contractorModel.setRegBy(workPermit.getRegBy());
+		//contractorModel.setRegBy(workPermit.getRegBy());
 		contractorModel.setRegDate(workPermit.getRegDate());
 		contractorModel.setRegTime(workPermit.getRegTime());
 		contractorModel.setWorkPermitId(workPer.getId());
 		contractorDetailsRepository.save(contractorModel);
+		
+		WorkPermitAction action = new WorkPermitAction();
+		action.setEhsId(workPer.getId());
+		action.setEmpCode(workPer.getRegBy());
+		
+		action.setEhsActionAuthoId(1);
+		action.setEhsAction(0);
+		action.setEhsActionDate(workPer.getRegDate());
+		action.setEhsActionTime(workPer.getRegTime());
+		workActionRepository.save(action);		
+		
 	}
 	/**
 	 * fetch all plant list
