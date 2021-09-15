@@ -187,10 +187,10 @@ function fetchworkDetails(workId)
 				document.getElementById('txt_expt_date').innerHTML = response.response.complectionDate;
 				document.getElementById('txt_precaution').innerHTML = response.response.safetyPrecaution;
 				document.getElementById('txt_equip').innerHTML = response.response.proactiveEque;
-				document.getElementById('txt_Cname').innerHTML = response.response.contract.contractorName;
-				document.getElementById('txt_Ccontact_no').innerHTML = response.response.contract.contactNo;
-				document.getElementById('txt_CEmail').innerHTML = response.response.contract.contractorEmail;
-				document.getElementById('txt_DeclareContractor').innerHTML = response.response.contract.contractorName;
+				document.getElementById('txt_Cname').innerHTML = response.response.contractorModel.contractorName;
+				document.getElementById('txt_Ccontact_no').innerHTML = response.response.contractorModel.contactNo;
+				document.getElementById('txt_CEmail').innerHTML = response.response.contractorModel.contractorEmail;
+				document.getElementById('txt_DeclareContractor').innerHTML = response.response.contractorModel.contractorName;
 			},
 			error : function(request, status, error) {
 				 console.log(error + request.responseText);

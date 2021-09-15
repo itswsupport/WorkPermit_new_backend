@@ -23,7 +23,7 @@ public class WorkPermitController extends BaseController
 	IWorkPermitService  workPermitservice;
 	
 	/**
-	 * 
+	 * Vaishali Magar
 	 * @param Insert work details 
 	 * @return
 	 */
@@ -86,6 +86,7 @@ public class WorkPermitController extends BaseController
 			}
 			
 			//Fetch work details
+			//Vaishali Magar 12/09/2021
 			@GetMapping(value = EhsConstants.IMappingConstants.WORKPERMITDETAILS)
 			public ResponseEntity<BaseResponseBO> fetchworkDetails(@RequestParam("work_id") long work_id) {
 				WorkPermitModel fetchWorkDetailList = null;	
