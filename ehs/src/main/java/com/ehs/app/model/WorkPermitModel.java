@@ -51,16 +51,16 @@ public class WorkPermitModel implements Serializable
 	@Column(name = "protective_Equipment",length = 50)
 	private String ProactiveEque;
 	
-	@Column(name = "work_permit_status",length = 50)
+	@Column(name = "work_permit_status",length = 15)
 	private String workPermitStatus;
 	
-	@Column(name = "ehs_reg_date",length = 50)
+	@Column(name = "ehs_reg_date",length = 20)
 	private String regDate;
 	
-	@Column(name = "ehs_reg_time",length = 50)
+	@Column(name = "ehs_reg_time",length = 20)
 	private String regTime;
 	
-	@Column(name = "ehs_reg_by",length = 50)
+	@Column(name = "ehs_reg_by",length = 15)
 	private long regBy;
 
 	public long getId() {

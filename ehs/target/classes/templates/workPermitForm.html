@@ -5,6 +5,7 @@
 		<title>Work Permit Form</title>
   		<link href="assets/demo/demo.css" rel="stylesheet" ></link>
   		<link rel="icon" type="image/png" th:href="@{/dist/img/RUCHA-LOGO.png}"></link>
+  		<link rel="stylesheet" href="plugins/toastr/toastr.min.css">
   		<style>  
 	  		.switch {
 		  		position: relative;
@@ -165,7 +166,7 @@
 	          										<div class="col-md-2">
 			                							<div class="form-group">
 			                  								<div class="input-group">
-																<label>Nature of Work</label>
+																<label>Nature of Work</label><span style="color:red;font-size:18px"><b>* </b></span>
 			                  								</div>
 			                 							</div>
 			                 						</div>
@@ -179,7 +180,7 @@
 			                 						<div class="col-md-2">
 			                							<div class="form-group">
 			                  								<div class="input-group">
-			                  									<label>Start Date & Time :</label>
+			                  									<label>Start Date & Time </label> <span style="color:red;font-size:18px"><b>* </b></span>
 			                  								</div>
 			                 							</div>
 			                 						</div>
@@ -203,7 +204,7 @@
 			                 						<div class="col-md-2">
 			                							<div class="form-group">
 			                  								<div class="input-group">
-			                  									<label>Expected Date of Completion :</label>
+			                  									<label>Expected Date of Completion </label> <span style="color:red;font-size:18px"><b>* </b></span>
 			                  								</div>
 			                 							</div>
 			                 						</div>
@@ -217,7 +218,7 @@
 			                 						<div class="col-md-2">
 			                							<div class="form-group">
 			                  								<div class="input-group">
-			                  									<label>Location :</label>
+			                  									<label>Location </label> <span style="color:red;font-size:18px"><b>* </b></span>
 			                  								</div>
 			                 							</div>
 			                 						</div>
@@ -231,7 +232,7 @@
 			                 						<div class="col-md-2">
 			                							<div class="form-group">
 			                  								<div class="input-group">
-			                  									<label>Contractor Name :</label>
+			                  									<label>Contractor Name </label> <span style="color:red;font-size:18px"><b>* </b></span>
 			                  								</div>
 			                 							</div>
 			                 						</div>
@@ -244,8 +245,8 @@
 			                 						</div>
 			                 						<div class="col-md-2">
 			                							<div class="form-group">
-			                  								<div class="input-group">
-			                  									<label>Contractor Contact No. :</label>
+			                  								<div class="input-group"> 
+			                  									<label>Contractor Contact No</label> <span style="color:red;font-size:18px"><b>* </b></span>
 			                  								</div>
 			                 							</div>
 			                 						</div>
@@ -259,14 +260,14 @@
 			                 						<div class="col-md-2">
 			                							<div class="form-group">
 			                  								<div class="input-group">
-																<label>Contractor Email Id</label>
+																<label>Contractor Email Id</label> <span style="color:red;font-size:18px"><b>* </b></span>
 			                  								</div>
 			                 							</div>
 			                 						</div>
 			                 						<div class="col-md-4">
 			                							<div class="form-group">
 			                  								<div class="input-group">
-			                  									<input type="text" name="txt_CEmail" id="txt_CEmail" placeholder="Enter contractor Email id" class="form-control " />
+			                  									<input type="email" name="txt_CEmail" id="txt_CEmail" placeholder="Enter contractor Email id" class="form-control " />
 			                  								</div>
 			                 							</div>
 			                 						</div>
@@ -362,7 +363,7 @@
 	              									<div class="col-md-2">
 			                							<div class="form-group">
 			                  								<div class="input-group">
-			                  									<label>Additional Safety Precautions:</label>
+			                  									<label>Additional Safety Precautions<span style="color:red;font-size:18px"><b>* </b></span></label> 
 			                  								</div>
 			                 							</div>
 			                 						</div>
@@ -376,7 +377,7 @@
 			                 						<div class="col-md-2">
 			                							<div class="form-group">
 			                  								<div class="input-group">
-			                  									<label>Personal Protective Equipment:</label>
+			                  									<label>Personal Protective Equipment<span style="color:red;font-size:18px"><b>* </b></span> </label>
 			                  								</div>
 			                 							</div>
 			                 						</div>
