@@ -9,13 +9,14 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.ehs.app.baseservice.BaseService;
 import com.ehs.app.exception.ApplicationException;
+import com.ehs.app.login.repository.PlantRepository;
+import com.ehs.app.model.AllHeadPlantMaster;
 import com.ehs.app.model.BasicDetailModel;
 import com.ehs.app.model.ContractorModel;
 import com.ehs.app.model.WorkPermitAction;
 import com.ehs.app.model.WorkPermitModel;
 import com.ehs.app.repository.BasicDetailsRepository;
 import com.ehs.app.repository.ContractorDetailsRepository;
-import com.ehs.app.repository.PlantModelRepository;
 import com.ehs.app.repository.WorkActionRepository;
 import com.ehs.app.repository.WorkMenRepository;
 import com.ehs.app.repository.WorkPermitRepository;
@@ -28,13 +29,16 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 	@Autowired
 	WorkPermitRepository workRepository;
 	@Autowired
-	PlantModelRepository plantRepository;
+	PlantRepository plantRepository;
 	@Autowired
 	BasicDetailsRepository basicDetailsRepository;
 	@Autowired
 	ContractorDetailsRepository contractorDetailsRepository;
 	@Autowired
 	WorkActionRepository workActionRepository;
+	
+	@Autowired
+	
 	
 	@Override
 	public void insertWorkDetails(WorkPermitModel workPermit, String contactNo, String contractorName, String contractorEmail) throws ApplicationException, Exception
@@ -55,6 +59,8 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 		WorkPermitAction action = new WorkPermitAction();
 		action.setEhsId(workPer.getId());
 		action.setEmpCode(workPer.getRegBy());
+		
+//		AllHeadPlantMaster allHeadPlantMaster = 
 		
 		action.setEhsActionAuthoId(1);
 		action.setEhsAction(0);
