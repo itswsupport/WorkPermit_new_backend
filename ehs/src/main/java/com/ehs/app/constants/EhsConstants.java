@@ -14,7 +14,7 @@ public interface EhsConstants {
 	
 	public interface IURLConstants{
 		public String HOME = "/home";
-		String LOGIN_CHECK = "/login_check";
+		String LOGIN_CHECK = "/ehs_login_check";
 		String WORKPERMITFORM = "/workPermitForm";
 		String WORKPERMITVIEW = "/workPermitView";
 		String PLANTHR = "/plantHR_Dashboard";

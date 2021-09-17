@@ -19,10 +19,16 @@ public class Plant implements Serializable{
 	/**
 	 * 
 	 */
+	private static final long serialVersionUID = 1L;
+
+	/**
+	 * 
+	 */
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name="plant_id")
-	private long plantId;;
+	private long plantId;
+	
 	
 	@Column(name="plant_name")
 	String plantName;

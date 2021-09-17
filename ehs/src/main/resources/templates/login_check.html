@@ -23,9 +23,9 @@ function checkLogin(){
     	success: function (response) {
     		console.log(response);
     		if(response.status_code == 200){
-//     		global_emp_code=response.response.username; 
+    		global_emp_code=response.response.username; 
     		global_authority =response.response.authorities[0].authority;
-    		
+    		alert(global_emp_code);
 //     		window.localStorage.setItem("global_emp_code", global_emp_code); 
 //     		window.localStorage.setItem("global_authority", response.response.authorities[0].authority); 
 //     		window.localStorage.setItem("global_user_dept", response.response.department.deptName);
