@@ -9,12 +9,12 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.ehs.app.baseservice.BaseService;
 import com.ehs.app.exception.ApplicationException;
+import com.ehs.app.login.repository.PlantRepository;
 import com.ehs.app.model.BasicDetailModel;
 import com.ehs.app.model.ContractorModel;
 import com.ehs.app.model.WorkPermitModel;
 import com.ehs.app.repository.BasicDetailsRepository;
 import com.ehs.app.repository.ContractorDetailsRepository;
-import com.ehs.app.repository.PlantModelRepository;
 import com.ehs.app.repository.WorkMenRepository;
 import com.ehs.app.repository.WorkPermitRepository;
 
@@ -26,7 +26,7 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 	@Autowired
 	WorkPermitRepository workRepository;
 	@Autowired
-	PlantModelRepository plantRepository;
+	PlantRepository plantRepository;
 	@Autowired
 	BasicDetailsRepository basicDetailsRepository;
 	@Autowired
