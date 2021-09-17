@@ -7,7 +7,10 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.OneToOne;
 import javax.persistence.Table;
+
+import com.ehs.app.model.AllHeadPlantMaster;
 /**
  * Plant master entity
  * @author Vishnu
@@ -29,7 +32,17 @@ public class Plant implements Serializable{
 	@Column(name="plant_id")
 	private long plantId;
 	
+	@OneToOne(mappedBy="plant")
+	AllHeadPlantMaster allHeadPlantMaster;
 	
+	public AllHeadPlantMaster getAllHeadPlantMaster() {
+		return allHeadPlantMaster;
+	}
+
+	public void setAllHeadPlantMaster(AllHeadPlantMaster allHeadPlantMaster) {
+		this.allHeadPlantMaster = allHeadPlantMaster;
+	}
+
 	@Column(name="plant_name")
 	String plantName;
 	

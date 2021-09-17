@@ -24,10 +24,10 @@ public class AllHeadPlantMaster {
 	private int id;
 	
 	@Column(name="plant_id")
-	private int plant_Id;
+	private int plantId;
 	@OneToOne(cascade = CascadeType.ALL)
 	@JoinColumn(name = "plant_id", referencedColumnName = "plant_id" ,insertable = false, updatable = false )
-	Plant plantId; 
+	Plant plant; 
 	
 	@Column(name="plant_head_id")
 	private int plantHeadId;
