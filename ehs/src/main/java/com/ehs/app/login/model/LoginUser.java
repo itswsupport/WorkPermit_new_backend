@@ -6,6 +6,8 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
+import com.ehs.app.model.AllHeadPlantMaster;
+
 /**
  * Logged in user bean/model class
  * @author Vishnu
@@ -29,11 +31,12 @@ public final class LoginUser implements UserDetails {
 	private Designation designation;
 	private Department department;
 	private Plant plant;
-	 private int authorityLevel;
-	 private long category_id;
-	 private boolean isReportingAuthority;	 
-	 private int authorityStatus;
+	private int authorityLevel;
+	private long category_id;
+	private boolean isReportingAuthority;	 
+	private int authorityStatus;
 	private Collection<? extends GrantedAuthority> authority;
+	private AllHeadPlantMaster allHeadPlantMaster;
 
 	public LoginUser() {
 
@@ -193,5 +196,15 @@ public final class LoginUser implements UserDetails {
 		// TODO Auto-generated method stub
 		return false;
 	}
+
+	public AllHeadPlantMaster getAllHeadPlantMaster() {
+		return allHeadPlantMaster;
+	}
+
+	public void setAllHeadPlantMaster(AllHeadPlantMaster allHeadPlantMaster) {
+		this.allHeadPlantMaster = allHeadPlantMaster;
+	}
+	
+	
 
 }
