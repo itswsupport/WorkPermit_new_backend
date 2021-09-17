@@ -1,5 +1,4 @@
 package com.ehs.app.login.controller;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -30,8 +29,6 @@ public class LoginController extends BaseController{
 	  @Autowired
 	  LoginUser loginUser;
 	  
-	  org.slf4j.Logger logger = LoggerFactory.getLogger(LoginController.class);
-	  
 	  /**
 	   * login API
 	   * @param emp_code
@@ -55,7 +52,6 @@ public class LoginController extends BaseController{
 
 			} catch (Exception e) {
 				e.printStackTrace();
-				logger.error(e.toString());
 				return getResponseModel(null, IResponseCode.UNAUTHORIZED, IResponseMessage.UNAUTHORIZED_USER,null);
 			}
 	    }		
