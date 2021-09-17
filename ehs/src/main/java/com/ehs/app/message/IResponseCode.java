@@ -27,6 +27,7 @@ public interface IResponseCode {
 	int INVALID_DEVICEID = 1012;
 	int EXCEED_BUDGET_LIMIT_CODE = 1013;
 	int SET_REPORTING_LEVEL_CORRECTLY = 1014;
+	int PLANT_HEAD_NOT_SET = 1015;
 
 	
 

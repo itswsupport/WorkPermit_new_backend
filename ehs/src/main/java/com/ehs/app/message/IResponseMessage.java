@@ -29,6 +29,7 @@ public interface IResponseMessage {
 	String WORKDETAILS_UPDATED_SUCCESSFULLY = "Work Permit Details Updated Successfully";
 	String INSERT_SUCCESSFULLY = "Repoting level added successfully";
 	String REPORTINGlEVEL_UPDATED_SUCCESSFULLY = "reporting level updated successfully";
+	String PLANT_HEAD_NOT_SET = "Plant Head Not Set, Contact To IT Support.";
 
 
 }

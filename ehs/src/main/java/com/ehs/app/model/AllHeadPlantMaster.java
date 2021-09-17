@@ -32,4 +32,28 @@ public class AllHeadPlantMaster {
 	@Column(name="plant_head_id")
 	private int plantHeadId;
 
+	public int getId() {
+		return id;
+	}
+
+	public void setId(int id) {
+		this.id = id;
+	}
+
+	public int getPlantId() {
+		return plantId;
+	}
+
+	public void setPlantId(int plantId) {
+		this.plantId = plantId;
+	}
+
+	public int getPlantHeadId() {
+		return plantHeadId;
+	}
+
+	public void setPlantHeadId(int plantHeadId) {
+		this.plantHeadId = plantHeadId;
+	}
+	
 }

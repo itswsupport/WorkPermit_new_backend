@@ -34,7 +34,7 @@ public class WorkPermitModel implements Serializable
 	private String natureOfWork;
 	
 	@Column(name = "plant_id",length = 10)
-	private long plantId;
+	private int plantId;
 	
 	@Column(name = "start_date",length = 100)
 	private String startDate;
@@ -153,11 +153,11 @@ public class WorkPermitModel implements Serializable
 	public void setRegBy(long regBy) {
 		this.regBy = regBy;
 	}
-	public long getPlantId() {
+	public int getPlantId() {
 		return plantId;
 	}
 
-	public void setPlantId(long plantId) {
+	public void setPlantId(int plantId) {
 		this.plantId = plantId;
 	}
 
