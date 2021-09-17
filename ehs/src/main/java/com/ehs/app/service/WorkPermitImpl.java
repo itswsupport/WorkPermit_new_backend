@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.ehs.app.baseservice.BaseService;
+import com.ehs.app.dao.EhsDao;
 import com.ehs.app.exception.ApplicationException;
 import com.ehs.app.login.repository.PlantRepository;
 import com.ehs.app.message.IResponseCode;
@@ -43,6 +44,8 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 	
 	@Autowired
 	AllHeadPlantRepository allHeadPlantRepository;
+	@Autowired
+	EhsDao ehsDao;
 	
 	@Override
 	public void insertWorkDetails(WorkPermitModel workPermit, String contactNo, String contractorName, String contractorEmail) throws ApplicationException, Exception
@@ -108,6 +111,15 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 		// TODO Auto-generated method stub
 		Optional<WorkPermitModel> fetchWorkDetailList = workRepository.findById(work_id);
 		return fetchWorkDetailList.get();
+	}
+	@Override
+	public Object getUserPendingRequestList(int status, long emp_code) throws ApplicationException, Exception {
+		Object pendingtReqList = null;
+		pendingtReqList = ehsDao.getPendingRequestList(status, emp_code);
+		if (pendingtReqList != null) {			
+			return pendingtReqList;
+		}
+		return null;
 	}
 
 }

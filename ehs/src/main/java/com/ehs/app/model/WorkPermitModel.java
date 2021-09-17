@@ -51,8 +51,8 @@ public class WorkPermitModel implements Serializable
 	@Column(name = "protective_Equipment",length = 50)
 	private String ProactiveEque;
 	
-	@Column(name = "work_permit_status",length = 15)
-	private String workPermitStatus;
+	@Column(name = "work_permit_status",length = 5)
+	private int workPermitStatus;
 	
 	@Column(name = "ehs_reg_date",length = 20)
 	private String regDate;
@@ -122,11 +122,11 @@ public class WorkPermitModel implements Serializable
 		ProactiveEque = proactiveEque;
 	}
 
-	public String getWorkPermitStatus() {
+	public int getWorkPermitStatus() {
 		return workPermitStatus;
 	}
 
-	public void setWorkPermitStatus(String workPermitStatus) {
+	public void setWorkPermitStatus(int workPermitStatus) {
 		this.workPermitStatus = workPermitStatus;
 	}
 

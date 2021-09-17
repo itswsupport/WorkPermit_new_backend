@@ -48,6 +48,7 @@ public interface EhsConstants {
 		String REPORTING_LEVEL = "/reporting_level";
 		String BASICDETAIL = "/basicdetail";
 		String WORKPERMITDETAILS = "/workPermitDetails";
+		String USER_PENDING_REQUEST = "/user_pending_request";
 		
 	}
 	public interface ISecurityConstants{

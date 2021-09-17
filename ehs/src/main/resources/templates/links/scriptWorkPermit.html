@@ -23,11 +23,11 @@ function validateWorkPermitForm(){
 	
 	 if (Cname == null || Cname=="" && Ccontact_no == "" && Cemail== "" || txtPrecaution == "" || txtEquip == "" || startDate == "" || expDate== "") {
 		 toastr.error('Please Fill All Required Field'); 
-		 //alert("Please Fill All Required Field");
+		
 	    
 	      return false;
 	    }
-	 else if(Ccontact_no == null || Ccontact_no == ""){
+	 else if(Ccontact_no == null || Ccontact_no == "" ||Ccontact_no >=10){
 		 toastr.error('Please Fill Contractor Contact Number'); 
 			
 	    }
@@ -305,6 +305,43 @@ function getCurrentDate(){
 	
 	}	
 
+// Fetch user Pending List 
+
+function userPendingRequestList(status){
 	
+	$.ajax({
+		url : "user_pending_request/list",
+		data : {
+			emp_code: 100782,
+			status: status},		
+		dataType: 'json',
+		success : function(response) {	
+			console.log(response);
+			var table = $("#ehsUserPendingListOne").DataTable({
+				 "order": [ 1, "desc" ],
+				data: response.response,
+			    columns: [
+			    	{  mRender : function(data, type, row) {
+			             return '<a href="#" class="fas fa-edit" onclick="return redirectUserReqView('+row.id+')" style="color:green">'+row.id+'</a>'
+			           }
+			        },
+			        { data : "natureOfWork" },
+			        { data : "plantId" },
+			        { data : "startDate" },
+			        { data : "contractorModel.contractorName" },
+			        { data : "contractorModel.contactNo" },
+			        {
+			            "data": "null", // can be null or undefined
+			            "defaultContent": "Pending"
+			        }
+			   ]
+			});
+		},
+		error : function(request, status, error) {
+			 console.log(error + request.responseText);			 
+		}
+	});
+	}
+
 </script>
 </head>

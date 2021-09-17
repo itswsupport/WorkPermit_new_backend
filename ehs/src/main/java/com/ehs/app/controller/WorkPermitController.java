@@ -16,6 +16,7 @@ import com.ehs.app.model.BasicDetailModel;
 import com.ehs.app.model.WorkPermitModel;
 import com.ehs.app.service.IWorkPermitService;
 
+
 @RestController
 public class WorkPermitController extends BaseController
 {
@@ -93,6 +94,30 @@ public class WorkPermitController extends BaseController
 				try {
 					fetchWorkDetailList = workPermitservice.fetchworkDetails(work_id);          
 					return getResponseModel(fetchWorkDetailList, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
+				
+				} catch (ApplicationException e) {
+					e.printStackTrace();
+					return getResponseModel(null, e.getCode(), e.getMessage(), null);
+				} catch (Exception e) {
+					e.printStackTrace();
+					return getResponseModel(null, IResponseCode.SERVER_ERROR, IResponseMessage.SERVER_ERROR, null);
+				}
+			}
+			
+			/**
+			 * Fetch pending List
+			 * @param emp_code
+			 * @param status
+			 * @return
+			 */
+			
+			@GetMapping(value = EhsConstants.IMappingConstants.USER_PENDING_REQUEST + EhsConstants.IMappingConstants.LIST)
+			public ResponseEntity<BaseResponseBO> pendingList(@RequestParam("emp_code") long emp_code, @RequestParam("status") int status) {
+				Object pendingRequestList = null;	
+				try {
+					System.out.println("CONTROLLER ####");
+					pendingRequestList = workPermitservice.getUserPendingRequestList(status, emp_code);	          
+					return getResponseModel(pendingRequestList, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
 				
 				} catch (ApplicationException e) {
 					e.printStackTrace();
