@@ -15,4 +15,6 @@ public interface IWorkPermitService
 
 	WorkPermitModel fetchworkDetails(long work_id)throws ApplicationException, Exception;
 
+	Object getUserPendingRequestList(int status, long emp_code)throws ApplicationException, Exception;
+
 }

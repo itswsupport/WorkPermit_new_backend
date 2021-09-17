@@ -33,6 +33,22 @@ public class AllHeadPlantMaster {
 	@Column(name="plant_id")
 	private int plant_Id;
 
+	public long getId() {
+		return id;
+	}
+
+	public void setId(long id) {
+		this.id = id;
+	}
+
+	public Plant getPlant() {
+		return plant;
+	}
+
+	public void setPlant(Plant plant) {
+		this.plant = plant;
+	}
+
 	public int getPlantHeadId() {
 		return plantHeadId;
 	}
@@ -48,6 +64,7 @@ public class AllHeadPlantMaster {
 	public void setPlant_Id(int plant_Id) {
 		this.plant_Id = plant_Id;
 	}
-	
+
+
 	
 }

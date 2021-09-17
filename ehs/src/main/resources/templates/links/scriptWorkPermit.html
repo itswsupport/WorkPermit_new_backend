@@ -16,20 +16,24 @@ function validateWorkPermitForm(){
 	 var Cemail = document.forms["workpermitRequest"]["txt_CEmail"].value;
 	 var txtPrecaution = document.forms["workpermitRequest"]["txt_precaution"].value;
 	 var txtEquip = document.forms["workpermitRequest"]["txt_equip"].value;
-	// var txtMenName = document.forms["workpermitRequest"]["txt_menName1"].value;
-	// var txtInsNo = document.forms["workpermitRequest"]["txt_insNo1"].value;
-	 var workstatus = 1;
+	 
+	 var atposition=Cemail.indexOf("@");  
+	 var dotposition=Cemail.lastIndexOf(".");  
+	 var workstatus = 0;
 	
-	 if (Cname == null || Cname=="" && Ccontact_no == "" && Cemail== "") {
-	      alert("Please Fill All Required Field");
-	     // document.getElementById("submitTrainingRequest").disabled=false;
+	 if (Cname == null || Cname=="" && Ccontact_no == "" && Cemail== "" || txtPrecaution == "" || txtEquip == "" || startDate == "" || expDate== "") {
+		 toastr.error('Please Fill All Required Field'); 
+		
+	    
 	      return false;
 	    }
-	 else if(Ccontact_no == null || Ccontact_no == ""){
-			alert("Please Fill Contractor Contact Number ");
+	 else if(Ccontact_no == null || Ccontact_no == "" ||Ccontact_no >=10){
+		 toastr.error('Please Fill Contractor Contact Number'); 
+			
 	    }
-	 else if(Cemail == null || Cemail == ""){
-			alert("Please Fill Contractor Email ID ");
+	 else if(Cemail == null || Cemail == "" || atposition<1 || dotposition<atposition+2 || dotposition+2>=Cemail.length){
+		 toastr.error('Please Fill Contractor Email ID '); 
+			
 	    }
 	    else{
 	    	//alert("name"+Cname +"number"+Ccontact_no);
@@ -301,6 +305,43 @@ function getCurrentDate(){
 	
 	}	
 
+// Fetch user Pending List 
+
+function userPendingRequestList(status){
 	
+	$.ajax({
+		url : "user_pending_request/list",
+		data : {
+			emp_code: 100782,
+			status: status},		
+		dataType: 'json',
+		success : function(response) {	
+			console.log(response);
+			var table = $("#ehsUserPendingListOne").DataTable({
+				 "order": [ 1, "desc" ],
+				data: response.response,
+			    columns: [
+			    	{  mRender : function(data, type, row) {
+			             return '<a href="#" class="fas fa-edit" onclick="return redirectUserReqView('+row.id+')" style="color:green">'+row.id+'</a>'
+			           }
+			        },
+			        { data : "natureOfWork" },
+			        { data : "plantId" },
+			        { data : "startDate" },
+			        { data : "contractorModel.contractorName" },
+			        { data : "contractorModel.contactNo" },
+			        {
+			            "data": "null", // can be null or undefined
+			            "defaultContent": "Pending"
+			        }
+			   ]
+			});
+		},
+		error : function(request, status, error) {
+			 console.log(error + request.responseText);			 
+		}
+	});
+	}
+
 </script>
 </head>

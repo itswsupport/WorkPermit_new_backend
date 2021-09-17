@@ -8,13 +8,17 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.ehs.app.baseservice.BaseService;
+import com.ehs.app.dao.EhsDao;
 import com.ehs.app.exception.ApplicationException;
 import com.ehs.app.login.repository.PlantRepository;
+import com.ehs.app.message.IResponseCode;
+import com.ehs.app.message.IResponseMessage;
 import com.ehs.app.model.AllHeadPlantMaster;
 import com.ehs.app.model.BasicDetailModel;
 import com.ehs.app.model.ContractorModel;
 import com.ehs.app.model.WorkPermitAction;
 import com.ehs.app.model.WorkPermitModel;
+import com.ehs.app.repository.AllHeadPlantRepository;
 import com.ehs.app.repository.BasicDetailsRepository;
 import com.ehs.app.repository.ContractorDetailsRepository;
 import com.ehs.app.repository.WorkActionRepository;
@@ -39,7 +43,9 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 	WorkActionRepository workActionRepository;
 	
 	@Autowired
-	
+	AllHeadPlantRepository allHeadPlantRepository;
+	@Autowired
+	EhsDao ehsDao;
 	
 	@Override
 	public void insertWorkDetails(WorkPermitModel workPermit, String contactNo, String contractorName, String contractorEmail) throws ApplicationException, Exception
@@ -61,12 +67,16 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 		action.setEhsId(workPer.getId());
 		action.setEmpCode(workPer.getRegBy());
 		
-//		AllHeadPlantMaster allHeadPlantMaster = 
-		
-		action.setEhsActionAuthoId(1);
-		action.setEhsAction(0);
+		AllHeadPlantMaster allHeadPlantMaster = allHeadPlantRepository.findByPlantId(workPermit.getPlantId());
+		if(allHeadPlantMaster!=null) {
+		action.setEhsActionAuthoId(allHeadPlantMaster.getPlantHeadId());
+		}else {
+			throw new ApplicationException(IResponseCode.PLANT_HEAD_NOT_SET, IResponseMessage.PLANT_HEAD_NOT_SET);	
+		}
+			action.setEhsAction(0);
 		action.setEhsActionDate(workPer.getRegDate());
 		action.setEhsActionTime(workPer.getRegTime());
+		System.out.println("saved data..");
 		workActionRepository.save(action);		
 		
 	}
@@ -101,6 +111,15 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 		// TODO Auto-generated method stub
 		Optional<WorkPermitModel> fetchWorkDetailList = workRepository.findById(work_id);
 		return fetchWorkDetailList.get();
+	}
+	@Override
+	public Object getUserPendingRequestList(int status, long emp_code) throws ApplicationException, Exception {
+		Object pendingtReqList = null;
+		pendingtReqList = ehsDao.getPendingRequestList(status, emp_code);
+		if (pendingtReqList != null) {			
+			return pendingtReqList;
+		}
+		return null;
 	}
 
 }

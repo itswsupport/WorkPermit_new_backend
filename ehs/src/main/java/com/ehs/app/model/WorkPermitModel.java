@@ -34,7 +34,7 @@ public class WorkPermitModel implements Serializable
 	private String natureOfWork;
 	
 	@Column(name = "plant_id",length = 10)
-	private long plantId;
+	private int plantId;
 	
 	@Column(name = "start_date",length = 100)
 	private String startDate;
@@ -51,16 +51,16 @@ public class WorkPermitModel implements Serializable
 	@Column(name = "protective_Equipment",length = 50)
 	private String ProactiveEque;
 	
-	@Column(name = "work_permit_status",length = 50)
-	private String workPermitStatus;
+	@Column(name = "work_permit_status",length = 5)
+	private int workPermitStatus;
 	
-	@Column(name = "ehs_reg_date",length = 50)
+	@Column(name = "ehs_reg_date",length = 20)
 	private String regDate;
 	
-	@Column(name = "ehs_reg_time",length = 50)
+	@Column(name = "ehs_reg_time",length = 20)
 	private String regTime;
 	
-	@Column(name = "ehs_reg_by",length = 50)
+	@Column(name = "ehs_reg_by",length = 15)
 	private long regBy;
 
 	public long getId() {
@@ -122,11 +122,11 @@ public class WorkPermitModel implements Serializable
 		ProactiveEque = proactiveEque;
 	}
 
-	public String getWorkPermitStatus() {
+	public int getWorkPermitStatus() {
 		return workPermitStatus;
 	}
 
-	public void setWorkPermitStatus(String workPermitStatus) {
+	public void setWorkPermitStatus(int workPermitStatus) {
 		this.workPermitStatus = workPermitStatus;
 	}
 
@@ -153,11 +153,11 @@ public class WorkPermitModel implements Serializable
 	public void setRegBy(long regBy) {
 		this.regBy = regBy;
 	}
-	public long getPlantId() {
+	public int getPlantId() {
 		return plantId;
 	}
 
-	public void setPlantId(long plantId) {
+	public void setPlantId(int plantId) {
 		this.plantId = plantId;
 	}
 
