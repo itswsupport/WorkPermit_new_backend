@@ -32,7 +32,8 @@ public class Plant implements Serializable{
 	@Column(name="plant_id")
 	private long plantId;
 	
-	@OneToOne(mappedBy="plant")
+
+	@OneToOne(mappedBy = "plant")
 	AllHeadPlantMaster allHeadPlantMaster;
 	
 	public AllHeadPlantMaster getAllHeadPlantMaster() {

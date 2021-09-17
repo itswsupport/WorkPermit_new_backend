@@ -21,15 +21,33 @@ public class AllHeadPlantMaster {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name="all_head_id")
-	private int id;
+	private long id;
 	
-	@Column(name="plant_id")
-	private int plantId;
 	@OneToOne(cascade = CascadeType.ALL)
 	@JoinColumn(name = "plant_id", referencedColumnName = "plant_id" ,insertable = false, updatable = false )
 	Plant plant; 
 	
 	@Column(name="plant_head_id")
 	private int plantHeadId;
+	
+	@Column(name="plant_id")
+	private int plant_Id;
 
+	public int getPlantHeadId() {
+		return plantHeadId;
+	}
+
+	public void setPlantHeadId(int plantHeadId) {
+		this.plantHeadId = plantHeadId;
+	}
+
+	public int getPlant_Id() {
+		return plant_Id;
+	}
+
+	public void setPlant_Id(int plant_Id) {
+		this.plant_Id = plant_Id;
+	}
+	
+	
 }
