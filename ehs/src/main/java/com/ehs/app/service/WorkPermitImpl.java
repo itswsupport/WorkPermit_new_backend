@@ -11,12 +11,9 @@ import com.ehs.app.baseservice.BaseService;
 import com.ehs.app.dao.EhsDao;
 import com.ehs.app.exception.ApplicationException;
 import com.ehs.app.login.repository.PlantRepository;
-<<<<<<< HEAD
 import com.ehs.app.message.IResponseCode;
 import com.ehs.app.message.IResponseMessage;
 import com.ehs.app.model.AllHeadPlantMaster;
-=======
->>>>>>> EHSlocal
 import com.ehs.app.model.BasicDetailModel;
 import com.ehs.app.model.ContractorModel;
 import com.ehs.app.model.WorkPermitAction;
