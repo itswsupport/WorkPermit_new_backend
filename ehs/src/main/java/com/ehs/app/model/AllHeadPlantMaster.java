@@ -23,6 +23,8 @@ public class AllHeadPlantMaster {
 	@Column(name="all_head_id")
 	private long id;
 	
+	@Column(name="plant_id")
+	private int plant_Id;
 	@OneToOne(cascade = CascadeType.ALL)
 	@JoinColumn(name = "plant_id", referencedColumnName = "plant_id" ,insertable = false, updatable = false )
 	Plant plant; 
@@ -30,8 +32,13 @@ public class AllHeadPlantMaster {
 	@Column(name="plant_head_id")
 	private int plantHeadId;
 	
-	@Column(name="plant_id")
-	private int plant_Id;
+	@Column(name="plant_hr_id")
+	private int plantHrId;
+	
+	@Column(name="plant_maint_head_id")
+	private int plantMaintHeadId;
+	
+	
 
 	public int getPlantHeadId() {
 		return plantHeadId;
@@ -48,6 +55,24 @@ public class AllHeadPlantMaster {
 	public void setPlant_Id(int plant_Id) {
 		this.plant_Id = plant_Id;
 	}
-	
+
+	public int getPlantHrId() {
+		return plantHrId;
+	}
+
+	public void setPlantHrId(int plantHrId) {
+		this.plantHrId = plantHrId;
+	}
+
+	public int getPlantMaintHeadId() {
+		return plantMaintHeadId;
+	}
+
+	public void setPlantMaintHeadId(int plantMaintHeadId) {
+		this.plantMaintHeadId = plantMaintHeadId;
+	}
+
+
+
 	
 }

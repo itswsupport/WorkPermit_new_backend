@@ -15,7 +15,7 @@
 				</ul>
 			</nav>
 			<aside class="main-sidebar" style="background-color:#3482AE;font-family: 'exo'; color:white;">
-				<a href="index3.html" class="brand-link">
+				<a href="" class="brand-link">
       				<img src="dist/img/RUCHA-LOGO-WHITE.png"  th:src="@{dist/img/RUCHA-LOGO-WHITE.png}" alt="AdminLTE Logo" class="brand-image  elevation-3" style="opacity: .8">
       				<span class="brand-text" style="color:white">REPL EHS</span>
     			</a>
@@ -34,26 +34,34 @@
 	      			<hr style="margin-bottom:0px;margin-top:0px;background-color:white;font-family: 'exo'; color:white;">
 		  			<nav class="mt-2">
 						<ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
-							<li class="nav-item">
-								<a	href="adminDashboard" class="nav-link" style="font-family: 'exo'; color: white;"> <i	class="nav-icon fas fa-home	"></i>
+							<li class="nav-item" >
+								<a	href="ehs_UserDashboard" class="nav-link" style="font-family: 'exo'; color: white;"> <i	class="nav-icon fas fa-home	"></i>
 									<p>Home</p> 		             
 								</a>
 							</li>
+						</ul>
+						<ul class="nav nav-pills nav-sidebar flex-column" id="side_admin" data-widget="treeview" role="menu" data-accordion="false">
 							<li class="nav-item"> 
 								<a	href="adminDashboard" class="nav-link" style="font-family: 'exo'; color: white;"> <i	class="nav-icon fas fa-user"></i> 
 									<p>Admin</p> 		             
 								</a> 
 							</li> 
+						</ul>
+						<ul class="nav nav-pills nav-sidebar flex-column" id="side_user" data-widget="treeview" role="menu" data-accordion="false">
 							<li class="nav-item">
 								<a	href="ehs_UserDashboard" class="nav-link" style="font-family: 'exo'; color: white;"> <i	class="nav-icon fas fa-user"></i>
 									<p>User Dashboard</p> 		             
 								</a>
 							</li>
+						</ul>
+						<ul class="nav nav-pills nav-sidebar flex-column" id="side_plantHead" data-widget="treeview" role="menu" data-accordion="false">
 							<li class="nav-item"> 
 								<a	href="plantHead_Dashboard" class="nav-link" style="font-family: 'exo'; color: white;"> <i	class="nav-icon fas fa-user"></i> 
 									<p>Plant Head</p> 		             
 								</a> 
 							</li> 
+						</ul>
+						<ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
 							<li class="nav-item">
 								<a	href="#" onclick="checkLogout()" class="nav-link" style="font-family: 'exo'; color: white;"> <i class="nav-icon fas fa-sign-out-alt"></i>
 									<p>LogOut</p> 		             

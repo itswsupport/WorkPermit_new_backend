@@ -39,7 +39,6 @@ public class LoginController extends BaseController{
 	  
 	  @GetMapping(value = EhsConstants.IMappingConstants.LOGIN)
 		public ResponseEntity<BaseResponseBO> login(@RequestParam("emp_code") long emp_code) throws ApplicationException {
-	    	System.out.println("LOGIN LOADED"+emp_code);
 	    	LoginUser loginUser = new LoginUser();	    
 			try {
 				

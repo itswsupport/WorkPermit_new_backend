@@ -14,7 +14,6 @@ var name;
 var date;
 var global_authority;
 function checkLogin(){	
-	alert("loaded");
 	$.ajax({
 		url: 'login',
     	type: 'GET',
@@ -23,38 +22,37 @@ function checkLogin(){
     	success: function (response) {
     		console.log(response);
     		if(response.status_code == 200){
-    		global_emp_code=response.response.username; 
-    		global_authority =response.response.authorities[0].authority;
-    		alert(global_emp_code);
-//     		window.localStorage.setItem("global_emp_code", global_emp_code); 
-//     		window.localStorage.setItem("global_authority", response.response.authorities[0].authority); 
-//     		window.localStorage.setItem("global_user_dept", response.response.department.deptName);
-//     		window.localStorage.setItem("global_user_dept_id", response.response.department.id); 
-//     		window.localStorage.setItem("global_user_designation", response.response.designation.desigName); 
-//     		window.localStorage.setItem("global_plant_id", response.response.plant.id); 
-    		name= response.response.userFname+" "+response.response.userLname;
-    		if(response.response.authorities[0].authority == "MAINTANANCE_HEAD")
-    		 window.location="maintenanceHeadDashboard";
-    		
-//     		if(response.response.authorities[0].authority == "PLANT_ACCOUNT"){
-//        		 window.location="plantAccountDashboard?emp_code="+global_emp_code;
-//     		}
-//     		if(response.response.authorities[0].authority == "ACCOUNT_HEAD"){
-//     	        window.location="accountHeadDashboard?emp_code="+global_emp_code;
-//     	    }
-//     		if(response.response.authorities[0].authority == "MDO"){
-//     	        window.location="mdoDashboard?emp_code="+global_emp_code;
-//     	    }
-//     	if(response.response.authorities[0].authority == "HIGH_AUTHORITY")
-// 	        window.location="highAuthorityDashboard?emp_code="+global_emp_code;
-// 	    }
-//     	if(response.response.authorities[0].authority == "ADMIN"){
-//     		   window.location="adminSettings?emp_code="+global_emp_code;
-    	 }
-	else{
-		alert(response.message);
-		//window.location="https://www.rucha.co.in/portal/index.php/Welcome/user_login_process";
-	}
+	    		global_emp_code=response.response.username; 
+	    		window.localStorage.setItem("global_emp_code", global_emp_code); 
+	    		window.localStorage.setItem("global_user_dept", response.response.department.deptName);
+	    		window.localStorage.setItem("global_user_dept_id", response.response.department.id); 
+	    		window.localStorage.setItem("global_user_designation", response.response.designation.desigName); 
+	    		window.localStorage.setItem("global_plant_id", response.response.plant.id);
+	    		window.localStorage.setItem("plantHr", response.response.plant.allHeadPlantMaster.plantHrId);
+	    		window.localStorage.setItem("plantHead", response.response.plant.allHeadPlantMaster.plantHeadId);
+	    		window.localStorage.setItem("maintHead", response.response.plant.allHeadPlantMaster.plantMaintHeadId);
+	    		name= response.response.userFname+" "+response.response.userLname;
+	    		window.localStorage.setItem("name",name);
+	    		
+	    		
+	    		if(response.response.plant.allHeadPlantMaster.plantHrId == global_emp_code || response.response.plant.allHeadPlantMaster.plantMaintHeadId==global_emp_code){
+	       		 window.location="ehs_UserDashboard?emp_code="+global_emp_code;
+	    		}
+	    		else if(response.response.plant.allHeadPlantMaster.plantHeadId == global_emp_code){
+	    	        window.location="plantHead_Dashboard?emp_code="+global_emp_code;
+	    	    }
+	    		else if(global_emp_code == "100882"){
+	    	        window.location="adminDashboard?emp_code="+global_emp_code;
+	    	    }
+	    		else
+	    		{
+	    			window.location="access_denied";
+	    		}
+    	 	}
+			else{
+				alert(response.message);
+				//window.location="https://www.rucha.co.in/portal/index.php/Welcome/user_login_process";
+			}
 		},
     	error: function (errormessage) {
     		alert("User Not Found.");        	
@@ -63,60 +61,55 @@ function checkLogin(){
 }
 
 function loginData(){
-	var authority = window.localStorage.getItem('global_authority');
+	var designation_name = window.localStorage.getItem('global_user_designation');
 	var name1= window.localStorage.getItem('name');
-	   document.getElementById('sidebar_username').innerHTML = name1;
-	   document.getElementById('sidebar_authority').innerHTML = authority;
-	   
-	   if(authority == null)
-		   window.location.href = "https://www.rucha.co.in/portal/index.php/Welcome/index";
-	   //sider bar tabs
-// 	   if(authority === "USER"){
-// 		   document.getElementById('side_bar_user_dash').style.display = "block";
-// 	   }
-// 	   if(authority === "PLANT_ACCOUNT"){
-// 		   document.getElementById('side_bar_plant_account_dash').style.display = "block";
-// 	   }
-	   
-// 	   if(authority === "ACCOUNT_HEAD"){
-// 		   document.getElementById('side_bar_plant_account_head_dash').style.display = "block";
-// 		   document.getElementById('side_bar_payment_reports').style.display = "block";
-// 	   }
-// 	   if(authority === "MDO"){
-// 		   document.getElementById('side_bar_mdo_dash').style.display = "block";
-// 		   document.getElementById('side_bar_payment_reports').style.display = "block";
-// 	   }
-// 	   if(authority === "HIGH_AUTHORITY"){
-// 		   document.getElementById('side_bar_high_auth_dash').style.display = "block";
-// 		   document.getElementById('side_bar_payment_reports').style.display = "block";
-// 	   }
-// 	   if(authority === "ADMIN"){
-// 		   document.getElementById('side_bar_setting_dash').style.display = "block";
-// 	   }
+	var plant_hr= window.localStorage.getItem('plantHr');
+	var plant_head= window.localStorage.getItem('plantHead');
+	var maint_head= window.localStorage.getItem('maintHead');
+	var loginEmpCode=window.localStorage.getItem('global_emp_code');
+	document.getElementById('sidebar_username').innerHTML = name1;
+	document.getElementById('sidebar_authority').innerHTML = designation_name;
+	 
+	if(maint_head == loginEmpCode || plant_hr==loginEmpCode){
+		document.getElementById('side_admin').style.display = "none";
+		document.getElementById('side_user').style.display = "block";
+		document.getElementById('side_plantHead').style.display = "none";
+	}
+	else if(plant_head == loginEmpCode){
+		document.getElementById('side_admin').style.display = "none";
+		document.getElementById('side_user').style.display = "block";
+		document.getElementById('side_plantHead').style.display = "block";
+	}
+	else if(loginEmpCode == "100882"){
+		document.getElementById('side_admin').style.display = "block";
+		document.getElementById('side_user').style.display = "block";
+		document.getElementById('side_plantHead').style.display = "none";
+	    }
+		else
+		{
+			window.location="access_denied";
+		}
+	  
 	 } 
  
-//  function checkLogout(){
-// 		$.ajax({
-// 			url: 'logout',
-// 	    	type: 'GET',
-// 	    	data: {global_emp_code : window.localStorage.getItem('global_emp_code')},	   
-// 	    	success: function (response) {	    		
-// 	    		console.log(response);
-// 	    		localStorage.removeItem('global_emp_code');
-// 	    		localStorage.removeItem('global_authority');
-// 	    		name="";
-// 	    		date="";
-// 	    		global_emp_code="";
-// 	    		global_authority="";
-// 	    		window.location.href = "https://www.rucha.co.in/portal/index.php/Welcome/index";
-// 	    		//window.location.href = "http://localhost:8080/EmployeeOnboarding/index.php/Welcome/user_login_process";
-// 			},
-// 	    	error: function (errormessage) {
-// 	    		alert("logged out.");
-// 	    		window.location.href = "https://www.rucha.co.in/portal/index.php/Welcome/index";
-// 	 	   	 	}
-// 		});
-//  }
+ function checkLogout(){
+		$.ajax({
+			url: 'logout',
+	    	type: 'GET',
+	    	data: {global_emp_code : window.localStorage.getItem('global_emp_code')},	   
+	    	success: function (response) {	    		
+	    		console.log(response);
+	    		localStorage.removeItem('global_emp_code');
+	    		name="";
+	    		date="";
+	    		global_emp_code="";
+	    		window.location.href = "https://www.rucha.co.in/portal/index.php/Welcome/index";
+			},
+	    	error: function (errormessage) {
+	    		window.location.href = "https://www.rucha.co.in/portal/index.php/Welcome/index";
+	 	   	 	}
+		});
+ }
 </script>
 </head>
 <!-- </head> -->

@@ -36,7 +36,6 @@ public final class LoginUser implements UserDetails {
 	private boolean isReportingAuthority;	 
 	private int authorityStatus;
 	private Collection<? extends GrantedAuthority> authority;
-	private AllHeadPlantMaster allHeadPlantMaster;
 
 	public LoginUser() {
 
@@ -197,14 +196,5 @@ public final class LoginUser implements UserDetails {
 		return false;
 	}
 
-	public AllHeadPlantMaster getAllHeadPlantMaster() {
-		return allHeadPlantMaster;
-	}
-
-	public void setAllHeadPlantMaster(AllHeadPlantMaster allHeadPlantMaster) {
-		this.allHeadPlantMaster = allHeadPlantMaster;
-	}
-	
-	
 
 }
