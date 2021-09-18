@@ -2,7 +2,6 @@ package com.ehs.app.controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
-
 import com.ehs.app.constants.EhsConstants;
 
 @Controller
@@ -82,5 +81,10 @@ public class ViewController {
 	public String admin_dashboard()
 	{
 		return "admin_dashboard";
+	}
+	
+	@RequestMapping(value = EhsConstants.IURLConstants.ACCESS_DENIED)
+	public String viewAccessDenied() {
+		return "access_denied";
 	}
 }

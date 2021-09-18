@@ -11,9 +11,12 @@ import com.ehs.app.baseservice.BaseService;
 import com.ehs.app.dao.EhsDao;
 import com.ehs.app.exception.ApplicationException;
 import com.ehs.app.login.repository.PlantRepository;
+<<<<<<< HEAD
 import com.ehs.app.message.IResponseCode;
 import com.ehs.app.message.IResponseMessage;
 import com.ehs.app.model.AllHeadPlantMaster;
+=======
+>>>>>>> EHSlocal
 import com.ehs.app.model.BasicDetailModel;
 import com.ehs.app.model.ContractorModel;
 import com.ehs.app.model.WorkPermitAction;
@@ -22,8 +25,6 @@ import com.ehs.app.repository.AllHeadPlantRepository;
 import com.ehs.app.repository.BasicDetailsRepository;
 import com.ehs.app.repository.ContractorDetailsRepository;
 import com.ehs.app.repository.WorkActionRepository;
-
-import com.ehs.app.repository.WorkMenRepository;
 import com.ehs.app.repository.WorkPermitRepository;
 
 
@@ -41,12 +42,12 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 	ContractorDetailsRepository contractorDetailsRepository;
 	@Autowired
 	WorkActionRepository workActionRepository;
-	
 	@Autowired
 	AllHeadPlantRepository allHeadPlantRepository;
+	
 	@Autowired
 	EhsDao ehsDao;
-	
+
 	@Override
 	public void insertWorkDetails(WorkPermitModel workPermit, String contactNo, String contractorName, String contractorEmail) throws ApplicationException, Exception
 	{

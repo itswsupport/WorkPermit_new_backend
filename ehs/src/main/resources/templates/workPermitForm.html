@@ -65,7 +65,7 @@
   	</head>
 	<div th:insert="/links/style.html :: cssMainDiv"> </div>
   	<div th:insert="/links/siderBar.html :: sideBarFragment"> </div>
-	<body class="hold-transition sidebar-mini layout-fixed" style="font-family:'exo';" onload="getCurrentDate();plantDropDownList();fetchBasicDetail(); ">  
+	<body class="hold-transition sidebar-mini layout-fixed" style="font-family:'exo';" onload="loginData();getCurrentDate();plantDropDownList();fetchBasicDetail(); ">  
 		<div class="content-wrapper">
 			<section class="content-header" style="background-color:white;">
 				<div class="container-fluid">
@@ -612,6 +612,6 @@
 		</div>
 	</body>
 	<head th:insert="/links/script.html :: script"> </head>
-<!-- 	<head th:insert="/login_check.html :: loginCheck"> </head>	 -->
+	<head th:insert="/login_check.html :: loginCheck"> </head>	
 	<head th:insert="/links/scriptWorkPermit.html :: scriptWorkPermit"> </head>
 </html>

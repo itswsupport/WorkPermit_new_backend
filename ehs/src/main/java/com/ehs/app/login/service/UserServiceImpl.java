@@ -39,20 +39,7 @@ public class UserServiceImpl implements UserService {
 			 loginUser.setDepartment(user.get().getDept());
 			 loginUser.setDesignation(user.get().getDesignation());
 			 loginUser.setPlant(user.get().getPlant());
-			 Collection<GrantedAuthority> authorities = new java.util.HashSet<>();
-			 
-			 if(user.get().getRoles() == null || user.get().getRoles().isEmpty())
-			 {
-				 System.out.println("ROLE ::: "+user.get().getRoles().size());
-				 authorities.add(new org.springframework.security.core.authority.SimpleGrantedAuthority("UNAUTHORISED"));
-				 loginUser.setAuthority(authorities);
-			 }
-			 
-			 for(Role role : user.get().getRoles()){
-				authorities.add(new org.springframework.security.core.authority.SimpleGrantedAuthority(role.getRole()));
-			    loginUser.setAuthority(authorities);
-			 }
-	         return loginUser;
+			 return loginUser;
 	        }else{
 	            throw new UsernameNotFoundException(String.format("User not found"));
 	        }

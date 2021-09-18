@@ -30,6 +30,7 @@ public interface EhsConstants {
 		String SETTING = "/workPermitSetting";
 		public String PLANTHEADPENDINGVIEW = "plantHeadPendingView";
 		public String ADMINDASHBOARD = "adminDashboard";
+		public String ACCESS_DENIED = "access_denied";
 	}
 	public interface IMappingConstants
 	{
