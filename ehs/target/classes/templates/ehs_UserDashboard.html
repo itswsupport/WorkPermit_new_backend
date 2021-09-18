@@ -12,7 +12,7 @@
   	</head>
 	<div th:insert="/links/style.html :: cssMainDiv"> </div>
   	<div th:insert="/links/siderBar.html :: sideBarFragment"> </div>
-	<body class="hold-transition sidebar-mini layout-fixed" style="font-family:'exo';" onload="loginData();">  
+	<body class="hold-transition sidebar-mini layout-fixed" style="font-family:'exo';" onload="loginData();userPendingRequestList(0);">  
 		<div class="content-wrapper"  style="background-color:white;">
 			<section class="content-header">
 				<div class="container-fluid">
@@ -85,29 +85,22 @@
 					<div class="col-md-6" >
 						<div class="card">
               				<div class="card-header border-0">
-                          		<h4 class="card-title" style="color:#3482AE;font-weight:bold;"><i class="fas fa-clipboard-list"></i>&nbsp; Work Permit Requests</h4>
+                          		<h4 class="card-title" style="color:#3482AE;font-weight:bold;"><i class="fas fa-clipboard-list"></i>&nbsp; Pending Work Permit Requests</h4>
 	                       </div>
                         	<div class="card-body table-responsive" style="height: 320px;">
-                          		<table id="example2" class="table table-head-fixed text-nowrap">
+                          		<table id="ehsUserPendingListOne" class="table table-head-fixed text-nowrap">
                             		<thead>
                               			<tr>
-                                			<th>Title</th>
-                                			<th>Date</th>
-                                			<th>Status</th>
+                              				<th>ID</th>
+			                                   	<th>Nature of work</th>
+			                                    <th>Location</th>
+			                                    <th>Start Date</th>
+			                                    <th>Contractor Name</th>
+			                                    <th>Contractor Contact No.</th>
+			                                    <th>Status</th>
                               			</tr>
                             		</thead>
-                            		<tbody class="">
-                            			<tr>
-		                            		<td>Battery backup Issue</td>
-		                            		<td>28/07/2021</td>
-		                            		<td>Pending</td>
-                            			</tr>
-		                            	<tr>
-		                            		<td>AC Issue</td>
-		                            		<td>29/07/2021</td>
-		                            		<td>Pending</td>
-		                            	</tr>
-                            		</tbody>
+                            		
                           		</table>
                         	</div>
                       	</div>
@@ -131,7 +124,8 @@
     	</section>
   	</div>
   	<head th:insert="/links/script.html :: script"> </head>
-  	<head th:insert="/login_check.html :: loginCheck"> </head>
+	<head th:insert="/login_check.html :: loginCheck"> </head>	
+  	<head th:insert="/links/scriptWorkPermit.html :: scriptWorkPermit"> </head>
 	<script>
   		$(function () {
     		var donutChartCanvas = $('#pieChart').get(0).getContext('2d')

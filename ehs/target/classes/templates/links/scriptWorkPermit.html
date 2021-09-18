@@ -16,23 +16,22 @@ function validateWorkPermitForm(){
 	 var Cemail = document.forms["workpermitRequest"]["txt_CEmail"].value;
 	 var txtPrecaution = document.forms["workpermitRequest"]["txt_precaution"].value;
 	 var txtEquip = document.forms["workpermitRequest"]["txt_equip"].value;
-	 
 	 var atposition=Cemail.indexOf("@");  
 	 var dotposition=Cemail.lastIndexOf(".");  
 	 var workstatus = 0;
 	
 	 if (Cname == null || Cname=="" && Ccontact_no == "" && Cemail== "" || txtPrecaution == "" || txtEquip == "" || startDate == "" || expDate== "") {
-		 toastr.error('Please Fill All Required Field'); 
+		 toastr.error('Please Fill All Required Field.'); 
 		
 	    
 	      return false;
 	    }
-	 else if(Ccontact_no == null || Ccontact_no == "" ||Ccontact_no >=10){
-		 toastr.error('Please Fill Contractor Contact Number'); 
+	 else if(Ccontact_no == null || Ccontact_no == "" ||Ccontact_no.length !=10){
+		 toastr.error('Please Fill Contractor 10 Digit Contact Number.'); 
 			
 	    }
 	 else if(Cemail == null || Cemail == "" || atposition<1 || dotposition<atposition+2 || dotposition+2>=Cemail.length){
-		 toastr.error('Please Fill Contractor Email ID '); 
+		 toastr.error('Please Fill Contractor Email ID.'); 
 			
 	    }
 	    else{
@@ -46,7 +45,7 @@ function insertWorkDetails(natureWork,sel_location,startDate,startTime,expDate,C
 	var today = new Date();
 	var RegDate = moment().format("YYYY-MM-DD");
 	var RegTime = moment().format("hh:mm A");
-	var emp_code = "100782"; // data stored in reg_by col
+	var emp_code = window.localStorage.getItem("global_emp_code"); // data stored in reg_by col
 	
 	$.ajax({
 		url : "workpermit/save",
@@ -312,7 +311,7 @@ function userPendingRequestList(status){
 	$.ajax({
 		url : "user_pending_request/list",
 		data : {
-			emp_code: 100782,
+			emp_code:  window.localStorage.getItem("global_emp_code"),
 			status: status},		
 		dataType: 'json',
 		success : function(response) {	
@@ -326,7 +325,7 @@ function userPendingRequestList(status){
 			           }
 			        },
 			        { data : "natureOfWork" },
-			        { data : "plantId" },
+			        { data : "plant.plantCode" },
 			        { data : "startDate" },
 			        { data : "contractorModel.contractorName" },
 			        { data : "contractorModel.contactNo" },
@@ -341,6 +340,84 @@ function userPendingRequestList(status){
 			 console.log(error + request.responseText);			 
 		}
 	});
+	}
+	
+	//USer EHS Approved List
+	function userApprovedRequestList(status){
+		$.ajax({
+		url : "user_pending_request/list",
+		data : {
+			emp_code:  window.localStorage.getItem("global_emp_code"),
+			status: status},		
+		dataType: 'json',
+		success : function(response) {	
+			console.log(response);
+			var table = $("#ehsUserApprovedListOne").DataTable({
+				 "order": [ 1, "desc" ],
+				data: response.response,
+			    columns: [
+			    	{  mRender : function(data, type, row) {
+			             return '<a href="#" class="fas fa-edit" onclick="return redirectUserReqView('+row.id+')" style="color:green">'+row.id+'</a>'
+			           }
+			        },
+			        { data : "natureOfWork" },
+			        { data : "plant.plantCode" },
+			        { data : "startDate" },
+			        { data : "contractorModel.contractorName" },
+			        { data : "contractorModel.contactNo" },
+			        {
+			            "data": "null", // can be null or undefined
+			            "defaultContent": "Approved"
+			        }
+			   ]
+			});
+		},
+		error : function(request, status, error) {
+			 console.log(error + request.responseText);			 
+		}
+	});
+	}
+	
+	
+	//USer EHS Rejected List
+	function userRejectedRequestList(status){
+		$.ajax({
+		url : "user_pending_request/list",
+		data : {
+			emp_code:  window.localStorage.getItem("global_emp_code"),
+			status: status},		
+		dataType: 'json',
+		success : function(response) {	
+			console.log(response);
+			var table = $("#ehsUserRejectedListOne").DataTable({
+				 "order": [ 1, "desc" ],
+				data: response.response,
+			    columns: [
+			    	{  mRender : function(data, type, row) {
+			             return '<a href="#" class="fas fa-edit" onclick="return redirectUserReqView('+row.id+')" style="color:green">'+row.id+'</a>'
+			           }
+			        },
+			        { data : "natureOfWork" },
+			        { data : "plant.plantCode" },
+			        { data : "startDate" },
+			        { data : "contractorModel.contractorName" },
+			        { data : "contractorModel.contactNo" },
+			        {
+			            "data": "null", // can be null or undefined
+			            "defaultContent": "Rejected"
+			        }
+			   ]
+			});
+		},
+		error : function(request, status, error) {
+			 console.log(error + request.responseText);			 
+		}
+	});
+	}
+	
+	function redirectUserReqView(id){
+		//window.localStorage.setItem("payment_id",id);
+		 window.location.href = "workPermitPendingView";
 	}
 
 </script>

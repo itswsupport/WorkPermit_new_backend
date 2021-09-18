@@ -13,6 +13,7 @@ import javax.persistence.OneToOne;
 import javax.persistence.Table;
 
 import com.ehs.app.login.model.Plant;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 
 
@@ -34,6 +35,7 @@ public class AllHeadPlantMaster implements Serializable{
 	private int plantId;
 	@OneToOne(cascade = CascadeType.ALL)
 	@JoinColumn(name = "plant_id", referencedColumnName = "plant_id" ,insertable = false, updatable = false )
+	@JsonIgnore
 	Plant plant; 
 	
 	@Column(name="plant_head_id")

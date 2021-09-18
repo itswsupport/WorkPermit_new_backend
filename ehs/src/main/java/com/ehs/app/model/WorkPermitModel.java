@@ -2,12 +2,19 @@ package com.ehs.app.model;
 
 
 import java.io.Serializable;
+
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
 import javax.persistence.Table;
+
+import com.ehs.app.login.model.Plant;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import javax.persistence.OneToOne;
 
 @Entity
@@ -33,6 +40,10 @@ public class WorkPermitModel implements Serializable
 	
 	@Column(name = "plant_id",length = 10)
 	private int plantId;
+	@OneToOne(cascade = CascadeType.ALL)
+	@JoinColumn(name = "plant_id", referencedColumnName = "plant_id" ,insertable = false, updatable = false )
+	Plant plant; 
+	
 	
 	@Column(name = "start_date",length = 100)
 	private String startDate;
@@ -73,6 +84,14 @@ public class WorkPermitModel implements Serializable
 
 	public String getNatureOfWork() {
 		return natureOfWork;
+	}
+
+	public Plant getPlant() {
+		return plant;
+	}
+
+	public void setPlant(Plant plant) {
+		this.plant = plant;
 	}
 
 	public void setNatureOfWork(String natureOfWork) {

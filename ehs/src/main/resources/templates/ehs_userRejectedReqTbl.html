@@ -9,7 +9,7 @@
   	</head>
 	<div th:insert="/links/style.html :: cssMainDiv"> </div>
   	<div th:insert="/links/siderBar.html :: sideBarFragment"> </div>
-	<body class="hold-transition sidebar-mini layout-fixed" style="font-family:'exo';" onload="loginData();">  
+	<body class="hold-transition sidebar-mini layout-fixed" style="font-family:'exo';" onload="loginData();userRejectedRequestList(2);">  
 		<div class="content-wrapper">
 			<section class="content-header">
 				<div class="container-fluid">
@@ -35,11 +35,11 @@
 						<div class="card-body">
 		    				<div class="table-responsive">
 		       					<div class="col-12">
-                        			<table id="example1" class="table table-bordered table-striped">
+                        			<table id="ehsUserRejectedListOne" class="table table-bordered table-striped">
                                  		<thead>
                                     		<tr style="background-color:#3482AE;color:#FFFFFF;width:100%;">
                                     			<th>ID</th>
-			                                  	<th>Nature of work</th>
+			                                   	<th>Nature of work</th>
 			                                    <th>Location</th>
 			                                    <th>Start Date</th>
 			                                    <th>Contractor Name</th>
@@ -47,17 +47,7 @@
 			                                    <th>Status</th>
                                     		</tr>
                                      	</thead>
-                   						<tbody class="">
-                   							<tr>
-		                                  		<td><a href="workPermitPendingView" class="fas fa-eye" style="color:green;">1 </a></td>
-		                                        <td>AC repair</td>
-		                                        <td>1006 </td>
-		                                        <td>26/07/2021</td>
-		                                        <td>Ravi Jadhav</td>
-		                                        <td>9021814239</td>
-		                                        <td>Rejected</td>
-		                              		</tr>
-                                        </tbody>
+                   						
                                   	</table>
                            		</div>
                        		</div>
@@ -69,5 +59,5 @@
 	</body>
 	<head th:insert="/links/script.html :: script"> </head>
 	<head th:insert="/login_check.html :: loginCheck"> </head>	
-	<head th:insert="/links/scriptUserDashboard.html :: scriptUserDashboard"> </head>
+	<head th:insert="/links/scriptWorkPermit.html :: scriptWorkPermit"> </head>
 </html>

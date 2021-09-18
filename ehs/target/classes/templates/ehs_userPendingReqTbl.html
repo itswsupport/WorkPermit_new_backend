@@ -9,11 +9,9 @@
   	</head>
 	<div th:insert="/links/style.html :: cssMainDiv"> </div>
   	<div th:insert="/links/siderBar.html :: sideBarFragment"> </div>
-<<<<<<< HEAD
-	<body class="hold-transition sidebar-mini layout-fixed" style="font-family:'exo';" onload="userPendingRequestList(0);">  
-=======
-	<body class="hold-transition sidebar-mini layout-fixed" style="font-family:'exo';" onload="loginData();">  
->>>>>>> EHSlocal
+
+	<body class="hold-transition sidebar-mini layout-fixed" style="font-family:'exo';" onload="loginData();userPendingRequestList(0);">  
+
 		<div class="content-wrapper">
 			<section class="content-header">
 				<div class="container-fluid">
@@ -63,5 +61,5 @@
 	</body>
 	<head th:insert="/links/script.html :: script"> </head>
 	<head th:insert="/login_check.html :: loginCheck"> </head>	
-	<head th:insert="/links/scriptUserDashboard.html :: scriptUserDashboard"> </head>
+	<head th:insert="/links/scriptWorkPermit.html :: scriptWorkPermit"> </head>
 </html>
