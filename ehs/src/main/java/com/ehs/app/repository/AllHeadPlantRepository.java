@@ -8,6 +8,8 @@ import com.ehs.app.model.AllHeadPlantMaster;
 @Repository
 public interface AllHeadPlantRepository extends JpaRepository<AllHeadPlantMaster, Long> {
 
-	AllHeadPlantMaster findByPlantId(@Param("plantId") int plantId);
+	AllHeadPlantMaster findByPlantId(@Param("plantId")int plantId);
+
+
 
 }
