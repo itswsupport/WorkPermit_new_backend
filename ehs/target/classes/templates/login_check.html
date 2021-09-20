@@ -69,8 +69,11 @@ function loginData(){
 	var loginEmpCode=window.localStorage.getItem('global_emp_code');
 	document.getElementById('sidebar_username').innerHTML = name1;
 	document.getElementById('sidebar_authority').innerHTML = designation_name;
-	 
-	if(maint_head == loginEmpCode || plant_hr==loginEmpCode){
+	if(loginEmpCode=="" || loginEmpCode==null || designation_name=="" || designation_name==null)
+		{
+		window.location.href = "https://www.rucha.co.in/portal/index.php/Welcome/index";
+		}
+	else if(maint_head == loginEmpCode || plant_hr==loginEmpCode){
 		document.getElementById('side_admin').style.display = "none";
 		document.getElementById('side_user').style.display = "block";
 		document.getElementById('side_plantHead').style.display = "none";

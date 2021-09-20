@@ -19,7 +19,6 @@ function validateWorkPermitForm(){
 	 var atposition=Cemail.indexOf("@");  
 	 var dotposition=Cemail.lastIndexOf(".");  
 	 var workstatus = 0;
-	
 	 if (Cname == null || Cname=="" && Ccontact_no == "" && Cemail== "" || txtPrecaution == "" || txtEquip == "" || startDate == "" || expDate== "") {
 		 toastr.error('Please Fill All Required Field.'); 
 		
@@ -35,9 +34,7 @@ function validateWorkPermitForm(){
 			
 	    }
 	    else{
-	    	//alert("name"+Cname +"number"+Ccontact_no);
 	    	insertWorkDetails(natureWork,sel_location,startDate,startTime,expDate,Cname,Ccontact_no,Cemail,txtPrecaution,txtEquip,workstatus);
-	    	//insertWorkDetails(natureWork,sel_location,startDate,startTime,expDate,Cname,Ccontact_no,Cemail,txtPrecaution,txtEquip,txtMenName,txtInsNo,workstatus);
 	    }
 }
 
@@ -46,6 +43,94 @@ function insertWorkDetails(natureWork,sel_location,startDate,startTime,expDate,C
 	var RegDate = moment().format("YYYY-MM-DD");
 	var RegTime = moment().format("hh:mm A");
 	var emp_code = window.localStorage.getItem("global_emp_code"); // data stored in reg_by col
+	
+	var work_men_one_name = document.forms["workpermitRequest"]["work_men_one_name"].value;
+	var work_men_one_insurance = document.forms["workpermitRequest"]["work_men_one_insurance"].value;
+	var work_men_one_day1 = document.forms["workpermitRequest"]["work_men_one_day1"].value;
+	var work_men_one_day2 = document.forms["workpermitRequest"]["work_men_one_day2"].value;
+	var work_men_one_day3 = document.forms["workpermitRequest"]["work_men_one_day3"].value;
+	var work_men_one_day4 = document.forms["workpermitRequest"]["work_men_one_day4"].value;
+	var work_men_one_day5 = document.forms["workpermitRequest"]["work_men_one_day5"].value;
+	var work_men_one_day6 = document.forms["workpermitRequest"]["work_men_one_day6"].value;
+	var work_men_one_day7 = document.forms["workpermitRequest"]["work_men_one_day7"].value;
+	var array1=[work_men_one_name,work_men_one_insurance,work_men_one_day1,work_men_one_day2,work_men_one_day3,work_men_one_day4,work_men_one_day5,work_men_one_day6,work_men_one_day7];
+	
+	var work_men_two_name = document.forms["workpermitRequest"]["work_men_two_name"].value;
+	var work_men_two_insurance = document.forms["workpermitRequest"]["work_men_two_insurance"].value;
+	var work_men_two_day1 = document.forms["workpermitRequest"]["work_men_two_day1"].value;
+	var work_men_two_day2 = document.forms["workpermitRequest"]["work_men_two_day2"].value;
+	var work_men_two_day3 = document.forms["workpermitRequest"]["work_men_two_day3"].value;
+	var work_men_two_day4 = document.forms["workpermitRequest"]["work_men_two_day4"].value;
+	var work_men_two_day5 = document.forms["workpermitRequest"]["work_men_two_day5"].value;
+	var work_men_two_day6 = document.forms["workpermitRequest"]["work_men_two_day6"].value;
+	var work_men_two_day7 = document.forms["workpermitRequest"]["work_men_two_day7"].value;
+	var array2=[work_men_two_name,work_men_two_insurance,work_men_two_day1,work_men_two_day2,work_men_two_day3,work_men_two_day4,work_men_two_day5,work_men_two_day6,work_men_two_day7];
+	
+	var work_men_three_name = document.forms["workpermitRequest"]["work_men_three_name"].value;
+	var work_men_three_insurance = document.forms["workpermitRequest"]["work_men_three_insurance"].value;
+	var work_men_three_day1 = document.forms["workpermitRequest"]["work_men_three_day1"].value;
+	var work_men_three_day2 = document.forms["workpermitRequest"]["work_men_three_day2"].value;
+	var work_men_three_day3 = document.forms["workpermitRequest"]["work_men_three_day3"].value;
+	var work_men_three_day4 = document.forms["workpermitRequest"]["work_men_three_day4"].value;
+	var work_men_three_day5 = document.forms["workpermitRequest"]["work_men_three_day5"].value;
+	var work_men_three_day6 = document.forms["workpermitRequest"]["work_men_three_day6"].value;
+	var work_men_three_day7 = document.forms["workpermitRequest"]["work_men_three_day7"].value;
+	var array3=[work_men_three_name,work_men_three_insurance,work_men_three_day1,work_men_three_day2,work_men_three_day3,work_men_three_day4,work_men_three_day5,work_men_three_day6,work_men_three_day7];
+	
+	var work_men_four_name = document.forms["workpermitRequest"]["work_men_four_name"].value;
+	var work_men_four_insurance = document.forms["workpermitRequest"]["work_men_four_insurance"].value;
+	var work_men_four_day1 = document.forms["workpermitRequest"]["work_men_four_day1"].value;
+	var work_men_four_day2 = document.forms["workpermitRequest"]["work_men_four_day2"].value;
+	var work_men_four_day3 = document.forms["workpermitRequest"]["work_men_four_day3"].value;
+	var work_men_four_day4 = document.forms["workpermitRequest"]["work_men_four_day4"].value;
+	var work_men_four_day5 = document.forms["workpermitRequest"]["work_men_four_day5"].value;
+	var work_men_four_day6 = document.forms["workpermitRequest"]["work_men_four_day6"].value;
+	var work_men_four_day7 = document.forms["workpermitRequest"]["work_men_four_day7"].value;
+	var array4=[work_men_four_name,work_men_four_insurance,work_men_four_day1,work_men_four_day2,work_men_four_day3,work_men_four_day4,work_men_four_day5,work_men_four_day6,work_men_four_day7];
+	
+	var work_men_five_name = document.forms["workpermitRequest"]["work_men_five_name"].value;
+	var work_men_five_insurance = document.forms["workpermitRequest"]["work_men_five_insurance"].value;
+	var work_men_five_day1 = document.forms["workpermitRequest"]["work_men_five_day1"].value;
+	var work_men_five_day2 = document.forms["workpermitRequest"]["work_men_five_day2"].value;
+	var work_men_five_day3 = document.forms["workpermitRequest"]["work_men_five_day3"].value;
+	var work_men_five_day4 = document.forms["workpermitRequest"]["work_men_five_day4"].value;
+	var work_men_five_day5 = document.forms["workpermitRequest"]["work_men_five_day5"].value;
+	var work_men_five_day6 = document.forms["workpermitRequest"]["work_men_five_day6"].value;
+	var work_men_five_day7 = document.forms["workpermitRequest"]["work_men_five_day7"].value;
+	var array5=[work_men_five_name,work_men_five_insurance,work_men_five_day1,work_men_five_day2,work_men_five_day3,work_men_five_day4,work_men_five_day5,work_men_five_day6,work_men_five_day7];
+	
+	var work_men_six_name = document.forms["workpermitRequest"]["work_men_six_name"].value;
+	var work_men_six_insurance = document.forms["workpermitRequest"]["work_men_six_insurance"].value;
+	var work_men_six_day1 = document.forms["workpermitRequest"]["work_men_six_day1"].value;
+	var work_men_six_day2 = document.forms["workpermitRequest"]["work_men_six_day2"].value;
+	var work_men_six_day3 = document.forms["workpermitRequest"]["work_men_six_day3"].value;
+	var work_men_six_day4 = document.forms["workpermitRequest"]["work_men_six_day4"].value;
+	var work_men_six_day5 = document.forms["workpermitRequest"]["work_men_six_day5"].value;
+	var work_men_six_day6 = document.forms["workpermitRequest"]["work_men_six_day6"].value;
+	var work_men_six_day7 = document.forms["workpermitRequest"]["work_men_six_day7"].value;
+	var array6=[work_men_six_name,work_men_six_insurance,work_men_six_day1,work_men_six_day2,work_men_six_day3,work_men_six_day4,work_men_six_day5,work_men_six_day6,work_men_six_day7];
+	
+	var work_men_seven_name = document.forms["workpermitRequest"]["work_men_seven_name"].value;
+	var work_men_seven_insurance = document.forms["workpermitRequest"]["work_men_seven_insurance"].value;
+	var work_men_seven_day1 = document.forms["workpermitRequest"]["work_men_seven_day1"].value;
+	var work_men_seven_day2 = document.forms["workpermitRequest"]["work_men_seven_day2"].value;
+	var work_men_seven_day3 = document.forms["workpermitRequest"]["work_men_seven_day3"].value;
+	var work_men_seven_day4 = document.forms["workpermitRequest"]["work_men_seven_day4"].value;
+	var work_men_seven_day5 = document.forms["workpermitRequest"]["work_men_seven_day5"].value;
+	var work_men_seven_day6 = document.forms["workpermitRequest"]["work_men_seven_day6"].value;
+	var work_men_seven_day7 = document.forms["workpermitRequest"]["work_men_seven_day7"].value;
+	var array7=[work_men_seven_name,work_men_seven_insurance,work_men_seven_day1,work_men_seven_day2,work_men_seven_day3,work_men_seven_day4,work_men_seven_day5,work_men_seven_day6,work_men_seven_day7];
+	
+	var work_men_eight_name = document.forms["workpermitRequest"]["work_men_eight_name"].value;
+	var work_men_eight_insurance = document.forms["workpermitRequest"]["work_men_eight_insurance"].value;
+	var work_men_eight_day1 = document.forms["workpermitRequest"]["work_men_eight_day1"].value;
+	var work_men_eight_day2 = document.forms["workpermitRequest"]["work_men_eight_day2"].value;
+	var work_men_eight_day3 = document.forms["workpermitRequest"]["work_men_eight_day3"].value;
+	var work_men_eight_day4 = document.forms["workpermitRequest"]["work_men_eight_day4"].value;
+	var work_men_eight_day5 = document.forms["workpermitRequest"]["work_men_eight_day5"].value;
+	var work_men_eight_day6 = document.forms["workpermitRequest"]["work_men_eight_day6"].value;
+	var work_men_eight_day7 = document.forms["workpermitRequest"]["work_men_eight_day7"].value;
+	var array8=[work_men_eight_name,work_men_eight_insurance,work_men_eight_day1,work_men_eight_day2,work_men_eight_day3,work_men_eight_day4,work_men_eight_day5,work_men_eight_day6,work_men_eight_day7];
 	
 	$.ajax({
 		url : "workpermit/save",
@@ -65,7 +150,14 @@ function insertWorkDetails(natureWork,sel_location,startDate,startTime,expDate,C
 			regTime : RegTime,
 			regBy :emp_code,
 			workPermitStatus : workstatus,
-			
+			array1 : array1,
+			array2 : array2,
+			array3 : array3,
+			array4 : array4,
+			array5 : array5,
+			array6 : array6,
+			array7 : array7,
+			array8 : array8,
 		},
 		success : function(response) {
 			if(response.status_code == 200){
@@ -317,11 +409,14 @@ function userPendingRequestList(status){
 		success : function(response) {	
 			console.log(response);
 			var table = $("#ehsUserPendingListOne").DataTable({
-				 "order": [ 1, "desc" ],
+				autoWidth: false,
+				buttons: ['excel', 'pdf', 'print'],
+				lengthMenu: [ [10, 25, 50, -1], [10, 25, 50, "All"] ],
+			    language: { sSearch: "Search: "},
 				data: response.response,
 			    columns: [
 			    	{  mRender : function(data, type, row) {
-			             return '<a href="#" class="fas fa-edit" onclick="return redirectUserReqView('+row.id+')" style="color:green">'+row.id+'</a>'
+			             return '<span style="cursor: pointer;" class="badge rounded-pill bg-success fas fa-edit" onclick="redirectUserReqView('+row.id+')">  '+row.id+'</span>'
 			           }
 			        },
 			        { data : "natureOfWork" },
@@ -332,9 +427,10 @@ function userPendingRequestList(status){
 			        {
 			            "data": "null", // can be null or undefined
 			            "defaultContent": "Pending"
-			        }
+			        },
 			   ]
-			});
+			}).buttons().container().appendTo('#tblCompany_wrapper .col-md-6:eq(0)');
+			
 		},
 		error : function(request, status, error) {
 			 console.log(error + request.responseText);			 
@@ -342,6 +438,7 @@ function userPendingRequestList(status){
 	});
 	}
 	
+
 	//USer EHS Approved List
 	function userApprovedRequestList(status){
 		$.ajax({

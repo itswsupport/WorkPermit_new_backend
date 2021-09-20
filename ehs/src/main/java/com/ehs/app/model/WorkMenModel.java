@@ -3,7 +3,7 @@ package com.ehs.app.model;
 import javax.persistence.*;
 
 @Entity
-@Table(name="ehs_workMen_mst")
+@Table(name="ehs_workMen_attendance")
 public class WorkMenModel 
 {
 	@Id
@@ -11,50 +11,40 @@ public class WorkMenModel
 	@Column(name="ehs_workmen_id")
 	private long id;
 	
-	@Column(name = "ehs_workPermit_id",length = 100)
-	private String workPermitID;
+	@Column(name = "ehs_workPermit_id",length = 20)
+	private long workPermitID;
 	
-	@Column(name = "workmen_name",length = 100)
+	@Column(name = "workmen_name",length = 50)
 	private String workmenName;
 	
-	@Column(name = "workmen_InsuranceNo",length = 100)
-	private long workmenInsuranceNo;
+	@Column(name = "workmen_InsuranceNo",length = 50)
+	private String workmenInsuranceNo;
 	
-	public long getWorkmenInsuranceNo() {
-		return workmenInsuranceNo;
-	}
-
-	public void setWorkmenInsuranceNo(long workmenInsuranceNo) {
-		this.workmenInsuranceNo = workmenInsuranceNo;
-	}
-
-	@Column(name = "attendance_day_1",length = 100)
-	private String day1;
+	@Column(name = "attendance_day_1",length = 3)
+	private int day1;
 	
-	@Column(name = "attendance_day_2",length = 100)
-	private String day2;
+	@Column(name = "attendance_day_2",length = 3)
+	private int day2;
 	
-	@Column(name = "attendance_day_3",length = 100)
-	private String day3;
+	@Column(name = "attendance_day_3",length = 3)
+	private int day3;
 	
-	@Column(name = "attendance_day_4",length = 100)
-	private String day4;
+	@Column(name = "attendance_day_4",length = 3)
+	private int day4;
 	
-	@Column(name = "attendance_day_5",length = 100)
-	private String day5;
+	@Column(name = "attendance_day_5",length = 3)
+	private int day5;
 	
-	@Column(name = "attendance_day_6",length = 100)
-	private String day6;
+	@Column(name = "attendance_day_6",length = 3)
+	private int day6;
 	
-	@Column(name = "attendance_day_7",length = 100)
-	private String day7;
+	@Column(name = "attendance_day_7",length = 3)
+	private int day7;
 	
-	
-	
-	@Column(name = "ehs_reg_date",length = 50)
+	@Column(name = "ehs_reg_date",length = 15)
 	private String regDate;
 	
-	@Column(name = "ehs_reg_time",length = 50)
+	@Column(name = "ehs_reg_time",length = 15)
 	private String regTime;
 
 	public long getId() {
@@ -65,11 +55,11 @@ public class WorkMenModel
 		this.id = id;
 	}
 
-	public String getWorkPermitID() {
+	public long getWorkPermitID() {
 		return workPermitID;
 	}
 
-	public void setWorkPermitID(String workPermitID) {
+	public void setWorkPermitID(long workPermitID) {
 		this.workPermitID = workPermitID;
 	}
 
@@ -81,61 +71,67 @@ public class WorkMenModel
 		this.workmenName = workmenName;
 	}
 
-	
+	public String getWorkmenInsuranceNo() {
+		return workmenInsuranceNo;
+	}
 
-	public String getDay1() {
+	public void setWorkmenInsuranceNo(String workmenInsuranceNo) {
+		this.workmenInsuranceNo = workmenInsuranceNo;
+	}
+
+	public int getDay1() {
 		return day1;
 	}
 
-	public void setDay1(String day1) {
+	public void setDay1(int day1) {
 		this.day1 = day1;
 	}
 
-	public String getDay2() {
+	public int getDay2() {
 		return day2;
 	}
 
-	public void setDay2(String day2) {
+	public void setDay2(int day2) {
 		this.day2 = day2;
 	}
 
-	public String getDay3() {
+	public int getDay3() {
 		return day3;
 	}
 
-	public void setDay3(String day3) {
+	public void setDay3(int day3) {
 		this.day3 = day3;
 	}
 
-	public String getDay4() {
+	public int getDay4() {
 		return day4;
 	}
 
-	public void setDay4(String day4) {
+	public void setDay4(int day4) {
 		this.day4 = day4;
 	}
 
-	public String getDay5() {
+	public int getDay5() {
 		return day5;
 	}
 
-	public void setDay5(String day5) {
+	public void setDay5(int day5) {
 		this.day5 = day5;
 	}
 
-	public String getDay6() {
+	public int getDay6() {
 		return day6;
 	}
 
-	public void setDay6(String day6) {
+	public void setDay6(int day6) {
 		this.day6 = day6;
 	}
 
-	public String getDay7() {
+	public int getDay7() {
 		return day7;
 	}
 
-	public void setDay7(String day7) {
+	public void setDay7(int day7) {
 		this.day7 = day7;
 	}
 
