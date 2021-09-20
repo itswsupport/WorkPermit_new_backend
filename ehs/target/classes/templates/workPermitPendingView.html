@@ -69,7 +69,7 @@
   	</head>
 	<div th:insert="/links/style.html :: cssMainDiv"> </div>
   	<div th:insert="/links/siderBar.html :: sideBarFragment"> </div>
-	<body class="hold-transition sidebar-mini layout-fixed" style="font-family:'exo';" onload="loginData();getCurrentDate();plantDropDownList();fetchBasicDetail();fetchworkDetails(2); ">  
+	<body class="hold-transition sidebar-mini layout-fixed" style="font-family:'exo';" onload="loginData();plantDropDownList();fetchBasicDetail();fetchworkDetails();getCurrentDate(); ">  
 		<div class="content-wrapper">
 			<section class="content" style="background-color:white;">
 			      	<div class="content">
@@ -454,67 +454,8 @@
 																<tr ><th>1</th><th>2 </th><th>3</th><th>4</th><th>5</th> <th>6</th><th>7</th></tr>
 												
 															</thead>
-															<tbody>
-																<tr >
-																	<td>1. </td>
-																	<td style="width:70%;"><span>Omkar Amle</span></td>
-																	<td style="width:30%;"><span>35435435</span></td>
-																	<td><i class="fas fa-check-circle fa-2x" style="color:green;"></i></td>
-																	<td><i class="fas fa-times-circle fa-2x" style="color:red;"></i></td>
-																	<td><i class="fas fa-check-circle fa-2x" style="color:green;"></i></td>
-																	<td><i class="fas fa-times-circle fa-2x" style="color:red;"></i></td>
-																	<td><i class="fas fa-check-circle fa-2x" style="color:green;"></i></td>
-																	<td><i class="fas fa-times-circle fa-2x" style="color:red;"></i></td>
-																	<td><i class="fas fa-check-circle fa-2x" style="color:green;"></i></td>
-																</tr>
-																<tr>
-																	<td>2. </td>
-																	<td style="width:70%;"><span>Sachine kale</span></td>
-																	<td style="width:30%;"><span>12345323</span></td>
-																		<td><i class="fas fa-check-circle fa-2x" style="color:green;"></i></td>
-																		<td><i class="fas fa-times-circle fa-2x" style="color:red;"></i></td>
-																		<td><i class="fas fa-check-circle fa-2x" style="color:green;"></i></td>
-																		<td><i class="fas fa-times-circle fa-2x" style="color:red;"></i></td>
-																		<td><i class="fas fa-check-circle fa-2x" style="color:green;"></i></td>
-																		<td><i class="fas fa-times-circle fa-2x" style="color:red;"></i></td>
-																		<td><i class="fas fa-check-circle fa-2x" style="color:green;"></i></td>
-																</tr>
-																<tr>
-																	<td>3.</td>
-																	<td style="width:70%;"></td>
-																	<td style="width:30%;"></td>
-																		<td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-																</tr>
-																<tr>
-																	<td>4.</td>
-																	<td style="width:70%;"></td>
-																	<td style="width:30%;"></td>
-																		<td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-																</tr>
-																<tr>
-																	<td>5.</td>
-																	<td style="width:70%;"></td>
-																	<td style="width:30%;"></td>
-																	<td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-																</tr>
-																<tr>
-																	<td>6.</td>
-																	<td style="width:70%;"></td>
-																	<td style="width:30%;"></td>
-																	<td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-																</tr>
-																<tr>
-																	<td>7.</td>
-																	<td style="width:70%;"></td>
-																	<td style="width:30%;"></td>
-																	<td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-																</tr>
-																<tr>
-																	<td>8.</td>
-																	<td style="width:70%;"></td>
-																	<td style="width:30%;"></td>
-																	<td></td><td></td><td></td><td></td><td></td><td></td><td></td>
-																</tr>
+															<tbody class="workMenAttendanceTableBody">
+																
 															</tbody>
 														</table>
 	              									</div>

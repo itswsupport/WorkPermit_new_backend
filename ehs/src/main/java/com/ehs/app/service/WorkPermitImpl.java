@@ -248,9 +248,9 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 				
 	}
 	@Override
-	public WorkPermitModel fetchworkDetails(long work_id) throws ApplicationException, Exception {
+	public WorkPermitModel fetchworkDetails(long work_id, long emp_code) throws ApplicationException, Exception {
 		// TODO Auto-generated method stub
-		Optional<WorkPermitModel> fetchWorkDetailList = workRepository.findById(work_id);
+		Optional<WorkPermitModel> fetchWorkDetailList = workRepository.findByIdAndRegBy(work_id, emp_code);
 		return fetchWorkDetailList.get();
 	}
 	@Override

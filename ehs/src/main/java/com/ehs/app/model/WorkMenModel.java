@@ -2,6 +2,8 @@ package com.ehs.app.model;
 
 import javax.persistence.*;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 @Entity
 @Table(name="ehs_workMen_attendance")
 public class WorkMenModel 
@@ -13,6 +15,10 @@ public class WorkMenModel
 	
 	@Column(name = "ehs_workPermit_id",length = 20)
 	private long workPermitID;
+	@ManyToOne(cascade = CascadeType.ALL)
+	@JoinColumn(name = "ehs_workPermit_id" , referencedColumnName = "ehs_workPermit_id" ,nullable=false,insertable = false,updatable = false)
+	@JsonIgnore
+	WorkPermitModel workPermitModel; 
 	
 	@Column(name = "workmen_name",length = 50)
 	private String workmenName;

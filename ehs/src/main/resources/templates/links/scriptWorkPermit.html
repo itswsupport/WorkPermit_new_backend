@@ -247,14 +247,18 @@
 		});
 	}
 	//Get By Id workpermit list Script
-	function fetchworkDetails(workId)
+	function fetchworkDetails()
 	{
 		$.ajax({
 			url : "workPermitDetails",
 			type : "GET",
-			data : { work_id: workId },
+			//data : { work_id: workId },
+			data : {
+					emp_code:  window.localStorage.getItem("global_emp_code"),
+					work_id: window.localStorage.getItem("work_id") },
 			dataType: 'json',
 			success : function(response) {
+				console.log(response);
 				document.getElementById('txt_work').innerHTML = response.response.natureOfWork;
 				document.getElementById('txt_plant').innerHTML = response.response.plantId;
 				document.getElementById('txt_start_Date').innerHTML = response.response.startDate;
@@ -266,12 +270,59 @@
 				document.getElementById('txt_Ccontact_no').innerHTML = response.response.contractorModel.contactNo;
 				document.getElementById('txt_CEmail').innerHTML = response.response.contractorModel.contractorEmail;
 				document.getElementById('txt_DeclareContractor').innerHTML = response.response.contractorModel.contractorName;
+			
+				var html = '';
+				for(i=0; i < response.response.workMenModel.length; i++){
+					html += '<tr>';	
+					html += '<td>'+response.response.workMenModel[i].id+'</td>';
+					html += '<td>'+response.response.workMenModel[i].workmenName+'</td>';
+					html += '<td>'+response.response.workMenModel[i].workmenInsuranceNo+'</td>';
+					if(response.response.workMenModel[i].day1==0) {
+						html += '<td><i class="fas fa-check-circle fa-2x" style="color:red;"></i></td>'
+					}else{
+						html += '<td><i class="fas fa-check-circle fa-2x" style="color:green;"></i></td>'
+					}
+					if(response.response.workMenModel[i].day2==0) {
+						html += '<td><i class="fas fa-check-circle fa-2x" style="color:red;"></i></td>'
+					}else{
+						html += '<td><i class="fas fa-check-circle fa-2x" style="color:green;"></i></td>'
+					}
+					if(response.response.workMenModel[i].day3==0) {
+						html += '<td><i class="fas fa-check-circle fa-2x" style="color:red;"></i></td>'
+					}else{
+						html += '<td><i class="fas fa-check-circle fa-2x" style="color:green;"></i></td>'
+					}
+					if(response.response.workMenModel[i].day4==0) {
+						html += '<td><i class="fas fa-check-circle fa-2x" style="color:red;"></i></td>'
+					}else{
+						html += '<td><i class="fas fa-check-circle fa-2x" style="color:green;"></i></td>'
+					}
+					if(response.response.workMenModel[i].day5==0) {
+						html += '<td><i class="fas fa-check-circle fa-2x" style="color:red;"></i></td>'
+					}else{
+						html += '<td><i class="fas fa-check-circle fa-2x" style="color:green;"></i></td>'
+					}
+					if(response.response.workMenModel[i].day6==0) {
+						html += '<td><i class="fas fa-check-circle fa-2x" style="color:red;"></i></td>'
+					}else{
+						html += '<td><i class="fas fa-check-circle fa-2x" style="color:green;"></i></td>'
+					}
+					if(response.response.workMenModel[i].day7==0) {
+						html += '<td><i class="fas fa-check-circle fa-2x" style="color:red;"></i></td>'
+					}else{
+						html += '<td><i class="fas fa-check-circle fa-2x" style="color:green;"></i></td>'
+					}
+					
+	              	  html += '</tr>';
+					}
+					$('.workMenAttendanceTableBody').html(html);
+			
 			},
 			error : function(request, status, error) {
 				 console.log(error + request.responseText);
 			}
 		});
-	}
+	}  
 	// Basic Deatails Fetch
 	function fetchBasicDetail(){
 		$.ajax({
@@ -407,7 +458,7 @@
 	}
 	
 	function redirectUserReqView(id){
-		//window.localStorage.setItem("payment_id",id);
+		window.localStorage.setItem("work_id",id);
 		 window.location.href = "workPermitPendingView";
 	}
 

@@ -2,6 +2,7 @@ package com.ehs.app.model;
 
 
 import java.io.Serializable;
+import java.util.Collection;
 
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
@@ -10,6 +11,7 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 
 import com.ehs.app.login.model.Plant;
@@ -31,6 +33,9 @@ public class WorkPermitModel implements Serializable
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name="ehs_workPermit_id")
 	private long id;
+	
+	@OneToMany(mappedBy = "workPermitModel")
+	Collection<WorkMenModel> workMenModelList;  
 	
 	@OneToOne(mappedBy = "workPermitModel")
 	ContractorModel contractorModel;  
@@ -184,6 +189,14 @@ public class WorkPermitModel implements Serializable
 
 	public void setContractorModel(ContractorModel contractorModel) {
 		this.contractorModel = contractorModel;
+	}
+
+	public Collection<WorkMenModel> getWorkMenModel() {
+		return workMenModelList;
+	}
+
+	public void setWorkMenModel(Collection<WorkMenModel> workMenModelList) {
+		this.workMenModelList = workMenModelList;
 	}
 
 	

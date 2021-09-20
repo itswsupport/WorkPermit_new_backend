@@ -100,10 +100,11 @@ public class WorkPermitController extends BaseController
 			//Fetch work details
 			//Vaishali Magar 12/09/2021
 			@GetMapping(value = EhsConstants.IMappingConstants.WORKPERMITDETAILS)
-			public ResponseEntity<BaseResponseBO> fetchworkDetails(@RequestParam("work_id") long work_id) {
+			public ResponseEntity<BaseResponseBO> fetchworkDetails(@RequestParam("work_id") long work_id,
+					@RequestParam("emp_code") long emp_code) {
 				WorkPermitModel fetchWorkDetailList = null;	
 				try {
-					fetchWorkDetailList = workPermitservice.fetchworkDetails(work_id);          
+					fetchWorkDetailList = workPermitservice.fetchworkDetails(work_id,emp_code);          
 					return getResponseModel(fetchWorkDetailList, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
 				
 				} catch (ApplicationException e) {
