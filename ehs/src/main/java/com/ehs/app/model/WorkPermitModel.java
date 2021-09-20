@@ -18,7 +18,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import javax.persistence.OneToOne;
 
 @Entity
-@Table(name="ehs_workPermit_mst")
+@Table(name="ehs_work_permit_mst")
 
 public class WorkPermitModel implements Serializable
 {
