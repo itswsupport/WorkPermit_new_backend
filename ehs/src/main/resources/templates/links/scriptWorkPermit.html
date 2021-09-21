@@ -456,10 +456,115 @@
 			}
 		});
 	}
+	// Fetch Admin Pending List ()
+	function adminPendingRequestList(status){
+		//alert(status);
+		$.ajax({
+			url : "admin_pending_request/list",
+			data : {
+				status: status},		
+			dataType: 'json',
+			success : function(response) {	
+				console.log(response);
+				var table = $("#example1").DataTable({
+					autoWidth: false,
+					data: response.response,
+				    columns: [
+				    	{  mRender : function(data, type, row) {
+				             return '<span style="cursor: pointer;" class="badge rounded-pill bg-success fas fa-edit" onclick="redirectUserReqView('+row.id+')">  '+row.id+'</span>'
+				           }
+				        },
+				        { data : "natureOfWork" },
+				        { data : "plant.plantCode" },
+				        { data : "startDate" },
+				        { data : "contractorModel.contractorName" },
+				        { data : "regBy" },
+				        {
+				            "data": "null", // can be null or undefined
+				            "defaultContent": "Pending"
+				        },
+				   ]
+				});
+			},
+			error : function(request, status, error) {
+				 console.log(error + request.responseText);			 
+			}
+		});
+	}
+	// Fetch Admin Approve List ()
+	function adminApproveRequestList(status){
+		//alert(status);
+		$.ajax({
+			url : "admin_approve_request/list",
+			data : {
+				status: status},		
+			dataType: 'json',
+			success : function(response) {	
+				console.log(response);
+				var table = $("#example2").DataTable({
+					autoWidth: false,
+					data: response.response,
+				    columns: [
+				    	{  mRender : function(data, type, row) {
+				             return '<span style="cursor: pointer;" class="badge rounded-pill bg-success fas fa-edit" onclick="redirectUserReqView('+row.id+')">  '+row.id+'</span>'
+				           }
+				        },
+				        { data : "natureOfWork" },
+				        { data : "plant.plantCode" },
+				        { data : "startDate" },
+				        { data : "contractorModel.contractorName" },
+				        { data : "regBy" },
+				        {
+				            "data": "null", // can be null or undefined
+				            "defaultContent": "Approved"
+				        },
+				   ]
+				});
+			},
+			error : function(request, status, error) {
+				 console.log(error + request.responseText);			 
+			}
+		});
+	}
+	// Fetch Admin Reject List ()
+	function adminRejectRequestList(status){
+		//alert(status);
+		$.ajax({
+			url : "admin_reject_request/list",
+			data : {
+				status: status},		
+			dataType: 'json',
+			success : function(response) {	
+				console.log(response);
+				var table = $("#example5").DataTable({
+					autoWidth: false,
+					data: response.response,
+				    columns: [
+				    	{  mRender : function(data, type, row) {
+				             return '<span style="cursor: pointer;" class="badge rounded-pill bg-success fas fa-edit" onclick="redirectUserReqView('+row.id+')">  '+row.id+'</span>'
+				           }
+				        },
+				        { data : "natureOfWork" },
+				        { data : "plant.plantCode" },
+				        { data : "startDate" },
+				        { data : "contractorModel.contractorName" },
+				        { data : "regBy" },
+				        {
+				            "data": "null", // can be null or undefined
+				            "defaultContent": "Rejected"
+				        },
+				   ]
+				});
+			},
+			error : function(request, status, error) {
+				 console.log(error + request.responseText);			 
+			}
+		});
+	}
 	
 	function redirectUserReqView(id){
 		window.localStorage.setItem("work_id",id);
-		 window.location.href = "workPermitPendingView";
+		window.location.href = "workPermitPendingView";
 	}
 
 </script>

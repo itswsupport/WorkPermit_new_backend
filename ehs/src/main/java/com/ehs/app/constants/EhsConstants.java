@@ -50,6 +50,10 @@ public interface EhsConstants {
 		String BASICDETAIL = "/basicdetail";
 		String WORKPERMITDETAILS = "/workPermitDetails";
 		String USER_PENDING_REQUEST = "/user_pending_request";
+		String Admin_PENDING_REQUEST = "/admin_pending_request";
+		String Admin_APPROVE_REQUEST = "/admin_approve_request";
+		String Admin_REJECT_REQUEST = "/admin_reject_request";
+	
 		
 	}
 	public interface ISecurityConstants{

@@ -1,5 +1,6 @@
 package com.ehs.app.repository;
 
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -12,5 +13,7 @@ public interface WorkPermitRepository extends JpaRepository<WorkPermitModel, Lon
 
 	Optional<WorkPermitModel> findByIdAndRegBy(@Param("id")long work_id,@Param("regBy") long emp_code);
 
+	List<WorkPermitModel> findByWorkPermitStatus(@Param("workPermitStatus")int status);
+	
 
 }

@@ -19,5 +19,11 @@ public interface IWorkPermitService
 
 	Object getUserPendingRequestList(int status, long emp_code)throws ApplicationException, Exception;
 
+	Object getAdminPendingRequestList(int status)throws ApplicationException, Exception;
+
+	Object getAdminApproveRequestList(int status)throws ApplicationException, Exception;
+
+	Object getAdminRejectRequestList(int status)throws ApplicationException, Exception;
+
 
 }

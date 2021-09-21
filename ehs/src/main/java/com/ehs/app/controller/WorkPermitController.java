@@ -139,5 +139,68 @@ public class WorkPermitController extends BaseController
 					return getResponseModel(null, IResponseCode.SERVER_ERROR, IResponseMessage.SERVER_ERROR, null);
 				}
 			}
-
+			/**Vaishali Magar
+			 * Fetch Admin pending List
+			 * @param status
+			 * @return
+			 */
+			
+			@GetMapping(value = EhsConstants.IMappingConstants.Admin_PENDING_REQUEST + EhsConstants.IMappingConstants.LIST)
+			public ResponseEntity<BaseResponseBO> pendingList(@RequestParam("status") int status) {
+				Object pendingAdminRequestList = null;	
+				try {
+					System.out.println("Admin CONTROLLER ####");
+					pendingAdminRequestList = workPermitservice.getAdminPendingRequestList(status);	          
+					return getResponseModel(pendingAdminRequestList, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
+				
+				} catch (ApplicationException e) {
+					e.printStackTrace();
+					return getResponseModel(null, e.getCode(), e.getMessage(), null);
+				} catch (Exception e) {
+					e.printStackTrace();
+					return getResponseModel(null, IResponseCode.SERVER_ERROR, IResponseMessage.SERVER_ERROR, null);
+				}
+			}
+			/**Vaishali Magar
+			 * Fetch Admin Approve List
+			 * @param status
+			 * @return
+			 */
+			
+			@GetMapping(value = EhsConstants.IMappingConstants.Admin_APPROVE_REQUEST + EhsConstants.IMappingConstants.LIST)
+			public ResponseEntity<BaseResponseBO> approveList(@RequestParam("status") int status) {
+				Object approveAdminRequestList = null;	
+				try {
+					approveAdminRequestList = workPermitservice.getAdminApproveRequestList(status);	          
+					return getResponseModel(approveAdminRequestList, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
+				
+				} catch (ApplicationException e) {
+					e.printStackTrace();
+					return getResponseModel(null, e.getCode(), e.getMessage(), null);
+				} catch (Exception e) {
+					e.printStackTrace();
+					return getResponseModel(null, IResponseCode.SERVER_ERROR, IResponseMessage.SERVER_ERROR, null);
+				}
+			}
+			/**Vaishali Magar
+			 * Fetch Admin Reject List
+			 * @param status
+			 * @return
+			 */
+			
+			@GetMapping(value = EhsConstants.IMappingConstants.Admin_REJECT_REQUEST + EhsConstants.IMappingConstants.LIST)
+			public ResponseEntity<BaseResponseBO> rejectList(@RequestParam("status") int status) {
+				Object rejectAdminRequestList = null;	
+				try {
+					rejectAdminRequestList = workPermitservice.getAdminRejectRequestList(status);	          
+					return getResponseModel(rejectAdminRequestList, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
+				
+				} catch (ApplicationException e) {
+					e.printStackTrace();
+					return getResponseModel(null, e.getCode(), e.getMessage(), null);
+				} catch (Exception e) {
+					e.printStackTrace();
+					return getResponseModel(null, IResponseCode.SERVER_ERROR, IResponseMessage.SERVER_ERROR, null);
+				}
+			}
 }

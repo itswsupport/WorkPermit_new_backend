@@ -262,5 +262,32 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 		}
 		return null;
 	}
+	@Override
+	public Object getAdminPendingRequestList(int status) throws ApplicationException, Exception {
+		Object pendingReqList = null;
+		pendingReqList =  workRepository.findByWorkPermitStatus(status);
+		if(pendingReqList != null) {
+			return pendingReqList;
+		}
+		return null;
+	}
+	@Override
+	public Object getAdminApproveRequestList(int status) throws ApplicationException, Exception {
+		Object approveReqList = null;
+		approveReqList =  workRepository.findByWorkPermitStatus(status);
+		if(approveReqList != null) {
+			return approveReqList;
+		}
+		return null;
+	}
+	@Override
+	public Object getAdminRejectRequestList(int status) throws ApplicationException, Exception {
+		Object rejectReqList = null;
+		rejectReqList =  workRepository.findByWorkPermitStatus(status);
+		if(rejectReqList != null) {
+			return rejectReqList;
+		}
+		return null;
+	}
 
 }
