@@ -53,7 +53,7 @@ public interface EhsConstants {
 		String Admin_PENDING_REQUEST = "/admin_pending_request";
 		String Admin_APPROVE_REQUEST = "/admin_approve_request";
 		String Admin_REJECT_REQUEST = "/admin_reject_request";
-	
+		String PLANTHEADPENDING = "/plant_head_pending";
 		
 	}
 	public interface ISecurityConstants{
