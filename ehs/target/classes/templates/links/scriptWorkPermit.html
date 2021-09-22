@@ -496,7 +496,7 @@
 	function adminApproveRequestList(status){
 		//alert(status);
 		$.ajax({
-			url : "admin_approve_request/list",
+			url : "admin_pending_request/list",
 			data : {
 				status: status},		
 			dataType: 'json',
@@ -531,7 +531,7 @@
 	function adminRejectRequestList(status){
 		//alert(status);
 		$.ajax({
-			url : "admin_reject_request/list",
+			url : "admin_pending_request/list",
 			data : {
 				status: status},		
 			dataType: 'json',
