@@ -253,7 +253,7 @@
 			                 						<div class="col-md-4">
 			                							<div class="form-group">
 			                  								<div class="input-group">
-			                  									<input type="text" name="txt_Ccontact_no" id="txt_Ccontact_no" placeholder="Enter Contact Number" class="form-control" />
+			                  									<input type="number" name="txt_Ccontact_no" id="txt_Ccontact_no" placeholder="Enter Contact Number" class="form-control" />
 			                  								</div>
 			                 							</div>
 			                 						</div>
@@ -267,7 +267,7 @@
 			                 						<div class="col-md-4">
 			                							<div class="form-group">
 			                  								<div class="input-group">
-			                  									<input type="text" name="txt_CEmail" id="txt_CEmail" placeholder="Enter contractor Email id" class="form-control " />
+			                  									<input type="email" name="txt_CEmail" id="txt_CEmail" placeholder="Enter contractor Email id" class="form-control " />
 			                  								</div>
 			                 							</div>
 			                 						</div>
@@ -614,9 +614,51 @@
 	<head th:insert="/links/script.html :: script"> </head>
 	<head th:insert="/login_check.html :: loginCheck"> </head>	
 	<head th:insert="/links/scriptWorkPermit.html :: scriptWorkPermit"> </head>
+	<!-- jquery-validation -->
+<script src="plugins/jquery-validation/jquery.validate.min.js"></script>
+<script src="plugins/jquery-validation/additional-methods.min.js"></script>
 	<script>
 	$("input[type='checkbox']").change(function() {
 		this.value = this.checked ? 1 : 0;
 		 }).change();
+	
+	$(function () {
+	$('#workpermitRequest').validate({
+		rules: {
+			txt_CEmail: {
+		        required: true,
+		        email: true,
+		      },
+		      txt_Ccontact_no: {
+		        required: true,
+		        maxlength: 10,
+		        minlength: 10,
+		      },
+		    },
+		    messages: {
+		    	txt_CEmail: {
+		        required: "Please enter a email address",
+		        email: "Please enter a vaild email address"
+		      },
+		      txt_Ccontact_no: {
+		        required: "Please provide a Mobail Number",
+		        minlength: "Your Contact Number must be at least 10 Number long",
+		        maxlength: "Your Contact Number must be at least 10 Number long"
+		      },
+		    },
+		    errorElement: 'span',
+		    errorPlacement: function (error, element) {
+		      error.addClass('invalid-feedback');
+		      element.closest('.form-group').append(error);
+		    },
+		    highlight: function (element, errorClass, validClass) {
+		      $(element).addClass('is-invalid');
+		    },
+		    unhighlight: function (element, errorClass, validClass) {
+		      $(element).removeClass('is-invalid');
+		    }
+	  });
+	});
+	
 	</script>
 </html>

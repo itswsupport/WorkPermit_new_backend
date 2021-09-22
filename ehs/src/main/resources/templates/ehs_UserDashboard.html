@@ -12,7 +12,7 @@
   	</head>
 	<div th:insert="/links/style.html :: cssMainDiv"> </div>
   	<div th:insert="/links/siderBar.html :: sideBarFragment"> </div>
-	<body class="hold-transition sidebar-mini layout-fixed" style="font-family:'exo';" onload="loginData();userPendingRequestList(0);">  
+	<body class="hold-transition sidebar-mini layout-fixed" style="font-family:'exo';" onload="loginData();userPendingRequestList(0);userDashboardCount();">  
 		<div class="content-wrapper"  style="background-color:white;">
 			<section class="content-header">
 				<div class="container-fluid">
@@ -32,10 +32,10 @@
     		<section class="content">
       			<div class="container-fluid">
       				<div class="row">
-		          		<div class="col-lg-3 col-6">
+		          		<div class="col-lg-3 col-12">
 		            		<div class="small-box bg-info">
 		              			<div class="inner">
-		                			<h3>3</h3>
+		                			<h3><br></h3>
 		                			<p style="font-size: 18px">Add Request</p>
 		              			</div>
 		              			<div class="icon">
@@ -44,10 +44,10 @@
 		              			<a href="workPermitForm" class="small-box-footer">View Details <i class="fas fa-arrow-circle-right"></i></a>
 		            		</div>
 		          		</div>
-          				<div class="col-lg-3 col-6">
+          				<div class="col-lg-3 col-12">
 	            			<div class="small-box bg-warning">
               					<div class="inner">
-                					<h3>3</h3>
+                					<h3><span id="userPendingCount" style="font-size:20px;"></span></h3>
                 					<p style="font-size: 18px">Pending Request</p>
               					</div>
               					<div class="icon">
@@ -56,10 +56,10 @@
               					<a href="ehs_userPendingReqTbl" class="small-box-footer">View Details<i class="fas fa-arrow-circle-right"></i></a>
             				</div>
           				</div>
-           				<div class="col-lg-3 col-6">
+           				<div class="col-lg-3 col-12">
 		            		<div class="small-box bg-success">
 		              			<div class="inner">
-			                		<h3>5</h3>
+			                		<h3><span id="userApprovalCount" style="font-size:20px;"></span></h3>
 									<p style="font-size: 18px">Approved Request</p>
 		              			</div>
 		              			<div class="icon">
@@ -68,10 +68,10 @@
 		              			<a href="ehs_userApproveReqTbl" class="small-box-footer">View Details <i class="fas fa-arrow-circle-right"></i></a>
 		            		</div>
 		          		</div>
-          				<div class="col-lg-3 col-6">
+          				<div class="col-lg-3 col-12">
             				<div class="small-box bg-danger">
               					<div class="inner">
-                					<h3>2</h3>
+                					<h3><span id="userRejectCount" style="font-size:20px;"></span></h3>
                 					<p style="font-size: 18px">Rejected Request</p>
               					</div>
               				<div class="icon">

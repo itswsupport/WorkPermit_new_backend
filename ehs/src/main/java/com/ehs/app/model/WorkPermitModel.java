@@ -39,6 +39,9 @@ public class WorkPermitModel implements Serializable
 	
 	@OneToOne(mappedBy = "workPermitModel")
 	ContractorModel contractorModel;  
+	
+//	@OneToMany(mappedBy = "workPermitModel")
+//	Collection<WorkPermitAction> WorkPermitAction;  
 
 	@Column(name = "ehs_nature_of_work",length = 100)
 	private String natureOfWork;
