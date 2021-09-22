@@ -327,7 +327,7 @@
 				            "defaultContent": "Pending"
 				        },
 				   ]
-				}).buttons().container().appendTo('#tblCompany_wrapper .col-md-6:eq(0)');
+				}).buttons().container().appendTo('#ehsUserPendingListOne .col-md-6:eq(0)');
 				
 			},
 			error : function(request, status, error) {
@@ -406,6 +406,50 @@
 		});
 	}
 	
+	function userDashboardCount()
+	{
+		$.ajax({
+			url : "user_pending_request/list",
+			data : {
+				emp_code:  window.localStorage.getItem("global_emp_code"),
+				status: 0},		
+			dataType: 'json',
+			success : function(response) {
+				document.getElementById('userPendingCount').innerHTML = response.response.length;
+			},
+			error : function(request, status, error) {
+				 console.log(error + request.responseText);			 
+			}
+		});
+		
+		$.ajax({
+			url : "user_pending_request/list",
+			data : {
+				emp_code:  window.localStorage.getItem("global_emp_code"),
+				status: 1},		
+			dataType: 'json',
+			success : function(response) {
+				document.getElementById('userApprovalCount').innerHTML = response.response.length;
+			},
+			error : function(request, status, error) {
+				 console.log(error + request.responseText);			 
+			}
+		});
+		
+		$.ajax({
+			url : "user_pending_request/list",
+			data : {
+				emp_code:  window.localStorage.getItem("global_emp_code"),
+				status: 2},		
+			dataType: 'json',
+			success : function(response) {
+				document.getElementById('userRejectCount').innerHTML = response.response.length;
+			},
+			error : function(request, status, error) {
+				 console.log(error + request.responseText);			 
+			}
+		});
+	}
 	function redirectUserReqView(id){
 		//window.localStorage.setItem("payment_id",id);
 		 window.location.href = "workPermitPendingView";

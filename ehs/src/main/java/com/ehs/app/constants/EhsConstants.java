@@ -50,6 +50,7 @@ public interface EhsConstants {
 		String BASICDETAIL = "/basicdetail";
 		String WORKPERMITDETAILS = "/workPermitDetails";
 		String USER_PENDING_REQUEST = "/user_pending_request";
+		String PLANTHEADPENDING = "/plant_head_pending";
 		
 	}
 	public interface ISecurityConstants{

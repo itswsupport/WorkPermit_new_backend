@@ -1,5 +1,7 @@
 package com.ehs.app.model;
 
+import java.io.Serializable;
+
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -16,8 +18,13 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 @Table(name="ehs_action_grid")
-public class WorkPermitAction {
+public class WorkPermitAction implements Serializable {
 	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name="id")
@@ -27,7 +34,6 @@ public class WorkPermitAction {
 	private long ehsId;
 	@ManyToOne(cascade = CascadeType.ALL)
 	@JoinColumn(name = "ehs_work_permit_id" , referencedColumnName = "ehs_workPermit_id" ,nullable=false,insertable = false,updatable = false)
-	@JsonIgnore
 	WorkPermitModel workPermitModel; 
 	
 	
