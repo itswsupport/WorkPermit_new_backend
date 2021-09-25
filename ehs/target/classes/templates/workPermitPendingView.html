@@ -66,10 +66,14 @@
 		        #printable { display: block; }
 		    }
   		</style>
+  		<script>
+  			const params1 = new URLSearchParams(window.location.search);
+  			var workPermitId=params1.get('workPermitId');
+  	</script>
   	</head>
 	<div th:insert="/links/style.html :: cssMainDiv"> </div>
   	<div th:insert="/links/siderBar.html :: sideBarFragment"> </div>
-	<body class="hold-transition sidebar-mini layout-fixed" style="font-family:'exo';" onload="loginData();plantDropDownList();fetchBasicDetail();fetchworkDetails();getCurrentDate(); ">  
+	<body class="hold-transition sidebar-mini layout-fixed" style="font-family:'exo';" onload="plantDropDownList();fetchBasicDetail();fetchworkDetails(workPermitId);getCurrentDate();loginData();workPermitHistory(workPermitId); ">  
 		<div class="content-wrapper">
 			<section class="content" style="background-color:white;">
 			      	<div class="content">
@@ -441,7 +445,7 @@
 			                 							</div>
 			                 						</div>
 	              								</div>
-	              								<div class="row">
+	              								<div class="row" id="section">
 	              									<div class="table-responsive">
 	              										<table id="" class="table table-bordered table-striped">
 															<thead>
@@ -497,7 +501,7 @@
 			                 					<div class="card-body" id="non-printable">
 			                 					<div class="row">
 	              									<div class="table-responsive">
-	              										<table id="" class="table table-bordered table-striped">
+	              										<table  class="table table-bordered table-striped">
 															<thead>
 																<tr>
 																	<th>Sr.No.</th>
@@ -507,14 +511,8 @@
 				                                                    <th>ACTION</th>
 																</tr>
 															</thead>
-															<tbody>
-																<tr>
-				                                            		<td>1</td>
-				                                            		<td>Rahul Patil</td>
-				                                            		<td>2021-05-28 04:10pm</td>
-				                                            		<td>NA</td>
-				                                            		<td>Pending </td>
-				                                            	</tr>
+															<tbody class="workPermitHistory">
+																
 															</tbody>
 														</table>
 	              									</div>
@@ -525,7 +523,7 @@
 	          										<div class="col-md-12">
 		          										<div class="form-group">
 			          										<center>
-						                                   		<a href="" onclick="window.print()" class="btn" style="background-color:#3482AE;color:white;font-family:'exo';text-transform:uppercase;text-decoration:none;">Print</a>				
+						                                   		<button onclick="window.print()" class="btn" style="background-color:#3482AE;color:white;font-family:'exo';text-transform:uppercase;text-decoration:none;">Print</button>				
 						                                       	<button onclick="window.history.back()" class="btn" style="background-color:#3482AE;color:white;font-family:'exo';text-transform:uppercase;text-decoration:none;">Cancel</button>
 						                                    </center>
 		          										</div>
@@ -539,9 +537,12 @@
 			         	</div>
 			         </div>
 			 	</section>
+			 
 		</div>
 	</body>
 	<head th:insert="/links/script.html :: script"> </head>
 	<head th:insert="/login_check.html :: loginCheck"> </head>	
 	<head th:insert="/links/scriptWorkPermit.html :: scriptWorkPermit"> </head>
+	
+	
 </html>
