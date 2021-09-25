@@ -1,6 +1,9 @@
 <head th:fragment="script">
 <script src="plugins/jquery/jquery.min.js"></script>
 <script src="plugins/jquery-ui/jquery-ui.min.js"></script>
+<script>
+  $.widget.bridge('uibutton', $.ui.button)
+</script>
 <script src="plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
 <script src="plugins/chart.js/Chart.min.js"></script>
 <script src="plugins/sparklines/sparkline.js"></script>
@@ -39,17 +42,6 @@
 <script src="plugins/datatables-buttons/js/buttons.html5.min.js"></script>
 <script src="plugins/datatables-buttons/js/buttons.print.min.js"></script>
 <script src="plugins/datatables-buttons/js/buttons.colVis.min.js"></script>
-<script src="plugins/bootstrap4-duallistbox/jquery.bootstrap-duallistbox.min.js"></script>
-<script src="plugins/inputmask/min/jquery.inputmask.bundle.min.js"></script>
-<script src="dist/js/adminlte.min.js"></script>
-<script src="plugins/bootstrap-switch/js/bootstrap-switch.min.js"></script>
-<script src="plugins/inputmask/jquery.inputmask.min.js"></script>
-<script src="plugins/bootstrap-colorpicker/js/bootstrap-colorpicker.min.js"></script>
-<script src="plugins/bs-stepper/js/bs-stepper.min.js"></script>
-<script src="plugins/dropzone/min/dropzone.min.js"></script>
-<script>
-  $.widget.bridge('uibutton', $.ui.button);
-</script>
 <script>
    $(function() {
 		$('#txt_startDate').datepicker({
@@ -68,30 +60,6 @@
 	     
 	    })
 	});
-//For DataTables
-  $(function () {
-    $("#ehsUserPen").DataTable({
-    	"autoWidth": false,
-		"buttons": ['excel', 'pdf', 'print'],
-		"lengthMenu": [ [10, 25, 50, -1], [10, 25, 50, "All"] ],
-	    "language": { sSearch: "Search: "},
-    }).buttons().container().appendTo('#example1_wrapper .col-md-6:eq(0)');
-    
-  
-  	$("#example3").DataTable({
-    	"autoWidth": false,
-		"buttons": ['excel', 'pdf', 'print'],
-		"lengthMenu": [ [10, 25, 50, -1], [10, 25, 50, "All"] ],
-	    "language": { sSearch: "Search: "},
-    }).buttons().container().appendTo('#example3_wrapper .col-md-6:eq(0)');
-    
-    $("#example4").DataTable({
-    	"autoWidth": false,
-		"buttons": ['excel', 'pdf', 'print'],
-		"lengthMenu": [ [10, 25, 50, -1], [10, 25, 50, "All"] ],
-	    "language": { sSearch: "Search: "},
-    }).buttons().container().appendTo('#example4_wrapper .col-md-6:eq(0)');
-  });
 	</script>
 
 </head>

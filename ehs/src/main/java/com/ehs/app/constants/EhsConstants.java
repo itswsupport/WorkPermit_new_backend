@@ -31,6 +31,7 @@ public interface EhsConstants {
 		public String PLANTHEADPENDINGVIEW = "plantHeadPendingView";
 		public String ADMINDASHBOARD = "adminDashboard";
 		public String ACCESS_DENIED = "access_denied";
+		public String WORKPERIMITUSERAPPROVEVIEW = "/workPermitUserApproveView";
 	}
 	public interface IMappingConstants
 	{
@@ -54,6 +55,9 @@ public interface EhsConstants {
 		String Admin_APPROVE_REQUEST = "/admin_approve_request";
 		String Admin_REJECT_REQUEST = "/admin_reject_request";
 		String PLANTHEADPENDING = "/plant_head_pending";
+		String WORKHISTORY = "/work_permit_history";
+		String PLANTHEADACTION = "/plant_head_action";
+		String WORKERATTENDANCE = "/workerAttendance";
 		
 	}
 	public interface ISecurityConstants{
