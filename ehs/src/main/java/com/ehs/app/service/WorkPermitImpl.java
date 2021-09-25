@@ -244,8 +244,6 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 		
 		Optional<BasicDetailModel> basicDetailList = basicDetailsRepository.findByBasicdetailsts(1);
 		return basicDetailList.get();
-		
-				
 	}
 	@Override
 	public WorkPermitModel fetchworkDetails(long work_id, long emp_code) throws ApplicationException, Exception {
@@ -268,24 +266,6 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 		pendingReqList =  workRepository.findByWorkPermitStatus(status);
 		if(pendingReqList != null) {
 			return pendingReqList;
-		}
-		return null;
-	}
-	@Override
-	public Object getAdminApproveRequestList(int status) throws ApplicationException, Exception {
-		Object approveReqList = null;
-		approveReqList =  workRepository.findByWorkPermitStatus(status);
-		if(approveReqList != null) {
-			return approveReqList;
-		}
-		return null;
-	}
-	@Override
-	public Object getAdminRejectRequestList(int status) throws ApplicationException, Exception {
-		Object rejectReqList = null;
-		rejectReqList =  workRepository.findByWorkPermitStatus(status);
-		if(rejectReqList != null) {
-			return rejectReqList;
 		}
 		return null;
 	}
