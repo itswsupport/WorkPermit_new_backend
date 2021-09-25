@@ -248,20 +248,18 @@
 		});
 	}
 	//Get By Id workpermit list Script
-	function fetchworkDetails()
+	function fetchworkDetails(workPermitId)
 	{
 		$.ajax({
 			url : "workPermitDetails",
 			type : "GET",
-			//data : { work_id: workId },
 			data : {
-					emp_code:  window.localStorage.getItem("global_emp_code"),
-					work_id: window.localStorage.getItem("work_id") },
+					work_id: workPermitId },
 			dataType: 'json',
 			success : function(response) {
 				console.log(response);
 				document.getElementById('txt_work').innerHTML = response.response.natureOfWork;
-				document.getElementById('txt_plant').innerHTML = response.response.plantId;
+				document.getElementById('txt_plant').innerHTML = response.response.plant.plantName;
 				document.getElementById('txt_start_Date').innerHTML = response.response.startDate;
 				document.getElementById('txt_start_Time').innerHTML = response.response.startTime;
 				document.getElementById('txt_expt_date').innerHTML = response.response.complectionDate;
@@ -273,9 +271,10 @@
 				document.getElementById('txt_DeclareContractor').innerHTML = response.response.contractorModel.contractorName;
 			
 				var html = '';
+				var srNo=1;
 				for(i=0; i < response.response.workMenModel.length; i++){
 					html += '<tr>';	
-					html += '<td>'+response.response.workMenModel[i].id+'</td>';
+					html += '<td>'+ srNo++ +'</td>';
 					html += '<td>'+response.response.workMenModel[i].workmenName+'</td>';
 					html += '<td>'+response.response.workMenModel[i].workmenInsuranceNo+'</td>';
 					if(response.response.workMenModel[i].day1==0) {
@@ -323,7 +322,51 @@
 				 console.log(error + request.responseText);
 			}
 		});
+		
+		
 	}  
+	function workPermitHistory(workPermitID)
+	{
+		$.ajax({
+			url : "work_permit_history",
+			data : {
+				work_id: workPermitID },		
+			dataType: 'json',
+			success : function(response) {
+				console.log(response);
+				var html = '';
+				var srNo=1;
+				for(i=0; i < response.response.length; i++){
+					html += '<tr>';	
+					html += '<td>'+ srNo++ +'</td>';
+					html += '<td>'+response.response[i].ehsactionEmpCode.employeeFname+'	'+response.response[i].ehsactionEmpCode.employeeLname+'</td>';
+					html += '<td>'+response.response[i].ehsActionDate+' / '+response.response[i].ehsActionTime+'</td>';
+					if(response.response[i].ehsComment=="" || response.response[i].ehsComment==null) {
+						html += '<td>Comment Not Found</td>'
+					}else{
+						html += '<td>'+response.response[i].ehsComment+'</td>'
+					}
+					if(response.response[i].ehsAction==0) {
+						html += '<td><span class="badge bg-warning text-dark">PENDING</span></td>'
+					}
+					else if(response.response[i].ehsAction==1){
+						html += '<td><span class="badge bg-success">APPROVED</span></td>'
+					}
+					else if(response.response[i].ehsAction==2){
+						html += '<td><span class="badge bg-danger">REJECTED</span></td>'
+					}
+					else{
+						html += '<td><span class="badge bg-info">NOT FOUND</span></td>'
+					}
+	             	html += '</tr>';
+					}
+					$('.workPermitHistory').html(html);
+			},
+			error : function(request, status, error) {
+				 console.log(error + request.responseText);			 
+			}
+		});
+	}
 	// Basic Deatails Fetch
 	function fetchBasicDetail(){
 		$.ajax({
@@ -402,7 +445,7 @@
 					data: response.response,
 				    columns: [
 				    	{  mRender : function(data, type, row) {
-				             return '<a href="#" class="fas fa-edit" onclick="return redirectUserReqView('+row.id+')" style="color:green">'+row.id+'</a>'
+				             return '<a href="#" class="fas fa-edit" onclick="return redirectWorkPermitApprove('+row.id+')" style="color:green">'+row.id+'</a>'
 				           }
 				        },
 				        { data : "natureOfWork" },
@@ -607,10 +650,135 @@
 			}
 		});
 	}
-	function redirectUserReqView(id){
-		window.localStorage.setItem("work_id",id);
-		window.location.href = "workPermitPendingView";
+	function redirectUserReqView(workPermitId){
+		window.location="workPermitPendingView?workPermitId="+workPermitId;
 	}
-
+	
+	function redirectWorkPermitApprove(workPermitId){
+		window.location="workPermitUserApproveView?workPermitId="+workPermitId;
+	}
+	
+	function fetchworkApproveDetails(workPermitId)
+	{
+		$.ajax({
+			url : "workPermitDetails",
+			type : "GET",
+			data : {
+					work_id: workPermitId },
+			dataType: 'json',
+			success : function(response) {
+				console.log(response);
+				document.getElementById('txt_work').innerHTML = response.response.natureOfWork;
+				document.getElementById('txt_plant').innerHTML = response.response.plant.plantName;
+				document.getElementById('txt_start_Date').innerHTML = response.response.startDate;
+				document.getElementById('txt_start_Time').innerHTML = response.response.startTime;
+				document.getElementById('txt_expt_date').innerHTML = response.response.complectionDate;
+				document.getElementById('txt_precaution').innerHTML = response.response.safetyPrecaution;
+				document.getElementById('txt_equip').innerHTML = response.response.proactiveEque;
+				document.getElementById('txt_Cname').innerHTML = response.response.contractorModel.contractorName;
+				document.getElementById('txt_Ccontact_no').innerHTML = response.response.contractorModel.contactNo;
+				document.getElementById('txt_CEmail').innerHTML = response.response.contractorModel.contractorEmail;
+				document.getElementById('txt_DeclareContractor').innerHTML = response.response.contractorModel.contractorName;
+			
+				var html = '';
+				var srNo=1;
+				for(i=0; i < response.response.workMenModel.length; i++){
+					html += '<tr>';	
+					html += '<td>'+ srNo++ +'</td>';
+					html += '<td><textarea class="form-control" rows="1" id="work_men_one_name">'+response.response.workMenModel[i].workmenName+'</textarea></td>';
+					html += '<td><textarea class="form-control" readonly rows="1" id="work_men_one_name">'+response.response.workMenModel[i].workmenInsuranceNo+'</textarea></td>';
+					if(response.response.workMenModel[i].day1==0) {
+						html += '<td><label class="switch"><input type="checkbox" id="work_men_one_day1" name="work_men_one_day1"><span class="slider"></span></label></td>'
+					}else{
+						html += '<td><label class="switch"><input type="checkbox" id="work_men_one_day1" name="work_men_one_day1" checked><span class="slider"></span></label></td>'
+					}
+					if(response.response.workMenModel[i].day2==0) {
+						html += '<td><label class="switch"><input type="checkbox" id="work_men_one_day2" name="work_men_one_day2" value="0"><span class="slider"></span></label></td>'
+					}else{
+						html += '<td><label class="switch"><input type="checkbox" id="work_men_one_day2" name="work_men_one_day2" value="0" checked><span class="slider"></span></label></td>'
+					}
+					if(response.response.workMenModel[i].day3==0) {
+						html += '<td><label class="switch"><input type="checkbox" id="work_men_one_day3" name="work_men_one_day3" value="0"><span class="slider"></span></label></td>'
+					}else{
+						html += '<td><label class="switch"><input type="checkbox" id="work_men_one_day3" name="work_men_one_day3" value="0" checked><span class="slider"></span></label></td>'
+					}
+					if(response.response.workMenModel[i].day4==0) {
+						html += '<td><label class="switch"><input type="checkbox" id="work_men_one_day4" name="work_men_one_day4" value="0"><span class="slider"></span></label></td>'
+					}else{
+						html += '<td><label class="switch"><input type="checkbox" id="work_men_one_day4" name="work_men_one_day4" value="0" checked><span class="slider"></span></label></td>'
+					}
+					if(response.response.workMenModel[i].day5==0) {
+						html += '<td><label class="switch"><input type="checkbox" id="work_men_one_day5" name="work_men_one_day5" value="0"><span class="slider"></span></label></td>'
+					}else{
+						html += '<td><label class="switch"><input type="checkbox" id="work_men_one_day5" name="work_men_one_day5" value="0" checked><span class="slider"></span></label></td>'
+					}
+					if(response.response.workMenModel[i].day6==0) {
+						html += '<td><label class="switch"><input type="checkbox" id="work_men_one_day6" name="work_men_one_day6" value="0"><span class="slider"></span></label></td>'
+					}else{
+						html += '<td><label class="switch"><input type="checkbox" id="work_men_one_day6" name="work_men_one_day6" value="0" checked><span class="slider"></span></label></td>'
+					}
+					if(response.response.workMenModel[i].day7==0) {
+						html += '<td><label class="switch"><input type="checkbox" id="work_men_one_day7" name="work_men_one_day7" value="0"><span class="slider"></span></label></td>'
+					}else{
+						html += '<td><label class="switch"><input type="checkbox" id="work_men_one_day7" name="work_men_one_day7" value="0" checked><span class="slider"></span></label></td>'
+					}
+					html += '<td><span class="badge badge-pill badge-info" style="cursor: pointer;" onclick="updateWorkerAttendence('+response.response.workMenModel[i].id+',\'' + response.response.workMenModel[i].workmenName + '\',\'' + response.response.workMenModel[i].workmenInsuranceNo + '\',\'' + response.response.workMenModel[i].day1 + '\',\'' + response.response.workMenModel[i].day2 + '\',\'' + response.response.workMenModel[i].day3 + '\',\'' + response.response.workMenModel[i].day4 + '\',\'' + response.response.workMenModel[i].day5 + '\',\'' + response.response.workMenModel[i].day6 + '\',\'' + response.response.workMenModel[i].day7 + '\')">UPDATE</span></td>';
+					
+	              	  html += '</tr>';
+					}
+					$('.workMenAttendanceTableBody').html(html);
+			
+			},
+			error : function(request, status, error) {
+				 console.log(error + request.responseText);
+			}
+		});
+		
+		
+	} 
+	
+	function updateWorkerAttendence(id,workerName,insurance,day1,day2,day3,day4,day5,day6,day7)
+	{
+		alert(day1);
+			$.ajax({
+				url : "workerAttendance/update",
+				type : "post",
+				data : {
+					id : id,
+					workmenName : workerName,
+					workmenInsuranceNo : insurance,
+					day1 : day1,
+					day2 : day2,
+					day3 : day3,
+					day4 : day4,
+					day5 : day5,
+					day6 : day6,
+					day7 : day7,
+				},
+				success : function(response) {
+					if (response.status_code == 200) {
+						swal({
+							title : response.message,
+							type : "success",
+							timer : 7000,
+							showConfirmButton : true
+						}, function() {
+							window.location = "ehs_userApproveReqTbl";
+						});
+					} else {
+						swal({
+							title : response.message,
+							type : "error",
+							timer : 10000,
+							showConfirmButton : true
+						}, function() {
+							window.location = "ehs_userApproveReqTbl";
+						});
+					}
+				},
+				error : function(request, status, error) {
+				}
+			});
+			}
 </script>
 </head>

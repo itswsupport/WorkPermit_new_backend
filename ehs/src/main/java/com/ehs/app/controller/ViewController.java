@@ -87,4 +87,9 @@ public class ViewController {
 	public String viewAccessDenied() {
 		return "access_denied";
 	}
+	
+	@RequestMapping(value = EhsConstants.IURLConstants.WORKPERIMITUSERAPPROVEVIEW)
+	public String workPermitUserApproveView() {
+		return "workPermitUserApproveView";
+	}
 }

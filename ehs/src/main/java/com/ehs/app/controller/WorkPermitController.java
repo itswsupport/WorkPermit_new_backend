@@ -15,6 +15,8 @@ import com.ehs.app.exception.ApplicationException;
 import com.ehs.app.message.IResponseCode;
 import com.ehs.app.message.IResponseMessage;
 import com.ehs.app.model.BasicDetailModel;
+import com.ehs.app.model.WorkMenModel;
+import com.ehs.app.model.WorkPermitAction;
 import com.ehs.app.model.WorkPermitModel;
 import com.ehs.app.service.IWorkPermitService;
 
@@ -24,6 +26,7 @@ public class WorkPermitController extends BaseController
 {
 	@Autowired
 	IWorkPermitService  workPermitservice;
+	
 	
 	/**
 	 * Vaishali Magar
@@ -100,11 +103,10 @@ public class WorkPermitController extends BaseController
 			//Fetch work details
 			//Vaishali Magar 12/09/2021
 			@GetMapping(value = EhsConstants.IMappingConstants.WORKPERMITDETAILS)
-			public ResponseEntity<BaseResponseBO> fetchworkDetails(@RequestParam("work_id") long work_id,
-					@RequestParam("emp_code") long emp_code) {
+			public ResponseEntity<BaseResponseBO> fetchworkDetails(@RequestParam("work_id") long work_id) {
 				WorkPermitModel fetchWorkDetailList = null;	
 				try {
-					fetchWorkDetailList = workPermitservice.fetchworkDetails(work_id,emp_code);          
+					fetchWorkDetailList = workPermitservice.fetchworkDetails(work_id);          
 					return getResponseModel(fetchWorkDetailList, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
 				
 				} catch (ApplicationException e) {
@@ -203,4 +205,23 @@ public class WorkPermitController extends BaseController
 					return getResponseModel(null, IResponseCode.SERVER_ERROR, IResponseMessage.SERVER_ERROR, null);
 				}
 			}
+			
+			@PostMapping(value = EhsConstants.IMappingConstants.WORKERATTENDANCE + EhsConstants.IMappingConstants.UPDATE)
+			public ResponseEntity<BaseResponseBO> upadateWorkerAttendance(@ModelAttribute("workpermitApprove") WorkMenModel workMenModel)
+			
+			 { 
+				try {
+						workPermitservice.updateWorkMenAttedance(workMenModel);
+						return getResponseModel(null, IResponseCode.SUCCESS, IResponseMessage.INSERT_ADD_SUCCESSFULLY,null);	   
+					} 
+				catch (ApplicationException e) {
+						e.printStackTrace();
+						return getResponseModel(null, e.getCode(), e.getMessage(), null);
+					 
+				}catch(Exception e) {
+					e.printStackTrace();
+					return getResponseModel(null, IResponseCode.SERVER_ERROR, IResponseMessage.SERVER_ERROR, null);
+				}		
+			}
+			
 }

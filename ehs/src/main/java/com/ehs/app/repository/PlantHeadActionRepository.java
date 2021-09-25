@@ -14,5 +14,7 @@ public interface PlantHeadActionRepository extends JpaRepository<WorkPermitActio
 
 	List<WorkPermitAction> findByEhsActionAndEhsActionAuthoId(@Param("ehsAction")int ehs_action, @Param("ehsActionAuthoId")long ehs_action_autho);
 
+	List<WorkPermitAction> findByEhsId(@Param("work_id")long work_id);
+
 
 }

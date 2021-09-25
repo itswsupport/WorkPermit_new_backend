@@ -4,6 +4,7 @@ import java.util.List;
 
 import com.ehs.app.exception.ApplicationException;
 import com.ehs.app.model.BasicDetailModel;
+import com.ehs.app.model.WorkMenModel;
 import com.ehs.app.model.WorkPermitModel;
 
 public interface IWorkPermitService 
@@ -15,7 +16,7 @@ public interface IWorkPermitService
 
 	BasicDetailModel getBasicDetails()throws ApplicationException, Exception;
 
-	WorkPermitModel fetchworkDetails(long work_id, long emp_code)throws ApplicationException, Exception;
+	WorkPermitModel fetchworkDetails(long work_id)throws ApplicationException, Exception;
 
 	Object getUserPendingRequestList(int status, long emp_code)throws ApplicationException, Exception;
 
@@ -24,6 +25,8 @@ public interface IWorkPermitService
 	Object getAdminApproveRequestList(int status)throws ApplicationException, Exception;
 
 	Object getAdminRejectRequestList(int status)throws ApplicationException, Exception;
+
+	void updateWorkMenAttedance(WorkMenModel workMenModel)throws ApplicationException, Exception;
 
 
 }

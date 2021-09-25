@@ -248,9 +248,9 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 				
 	}
 	@Override
-	public WorkPermitModel fetchworkDetails(long work_id, long emp_code) throws ApplicationException, Exception {
+	public WorkPermitModel fetchworkDetails(long work_id) throws ApplicationException, Exception {
 		// TODO Auto-generated method stub
-		Optional<WorkPermitModel> fetchWorkDetailList = workRepository.findByIdAndRegBy(work_id, emp_code);
+		Optional<WorkPermitModel> fetchWorkDetailList = workRepository.findById(work_id);
 		return fetchWorkDetailList.get();
 	}
 	@Override
@@ -288,6 +288,22 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 			return rejectReqList;
 		}
 		return null;
+	}
+	@Override
+	public void updateWorkMenAttedance(WorkMenModel workMenModel) throws ApplicationException, Exception {
+		System.out.println(workMenModel.getId());
+		Optional<WorkMenModel> updateWorkerAttendance = workMenRepository.findById(workMenModel.getId());
+		System.out.println(workMenModel.getDay1());
+		updateWorkerAttendance.get().setDay1(workMenModel.getDay1());
+		updateWorkerAttendance.get().setDay2(workMenModel.getDay2());
+		updateWorkerAttendance.get().setDay3(workMenModel.getDay3());
+		updateWorkerAttendance.get().setDay4(workMenModel.getDay4());
+		updateWorkerAttendance.get().setDay5(workMenModel.getDay5());
+		updateWorkerAttendance.get().setDay6(workMenModel.getDay6());
+		updateWorkerAttendance.get().setDay7(workMenModel.getDay7());
+		updateWorkerAttendance.get().setWorkmenInsuranceNo(workMenModel.getWorkmenInsuranceNo());
+		updateWorkerAttendance.get().setWorkmenName(workMenModel.getWorkmenName());
+		workMenRepository.save(updateWorkerAttendance.get());
 	}
 
 }

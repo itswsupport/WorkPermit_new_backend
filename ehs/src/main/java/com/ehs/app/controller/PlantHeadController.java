@@ -1,8 +1,12 @@
 package com.ehs.app.controller;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -12,6 +16,8 @@ import com.ehs.app.constants.EhsConstants;
 import com.ehs.app.exception.ApplicationException;
 import com.ehs.app.message.IResponseCode;
 import com.ehs.app.message.IResponseMessage;
+import com.ehs.app.model.WorkPermitAction;
+import com.ehs.app.model.WorkPermitModel;
 import com.ehs.app.service.IPlantHeadService;
 
 @RestController
@@ -37,4 +43,38 @@ public class PlantHeadController extends BaseController {
 		}
 	}
 	
+	
+	@GetMapping(value = EhsConstants.IMappingConstants.WORKHISTORY)
+	public ResponseEntity<BaseResponseBO> fetchworkPermitHistory(@RequestParam("work_id") long work_id) {
+		Object workPermitHistory = null;	
+		try {
+			workPermitHistory = plantHeadService.fetchworkPermitHistory(work_id);	          
+			return getResponseModel(workPermitHistory, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
+		
+		} catch (ApplicationException e) {
+			e.printStackTrace();
+			return getResponseModel(null, e.getCode(), e.getMessage(), null);
+		} catch (Exception e) {
+			e.printStackTrace();
+			return getResponseModel(null, IResponseCode.SERVER_ERROR, IResponseMessage.SERVER_ERROR, null);
+		}
+	}
+	
+	@PostMapping(value = EhsConstants.IMappingConstants.PLANTHEADACTION)
+	public ResponseEntity<BaseResponseBO> updatePlantHeadAction(@ModelAttribute("plantHeadReq") WorkPermitAction workPermitAction)
+	
+	 { 
+		try {
+				plantHeadService.updatePlantHeadAction(workPermitAction);
+				return getResponseModel(null, IResponseCode.SUCCESS, IResponseMessage.INSERT_ADD_SUCCESSFULLY,null);	   
+			} 
+		catch (ApplicationException e) {
+				e.printStackTrace();
+				return getResponseModel(null, e.getCode(), e.getMessage(), null);
+			 
+		}catch(Exception e) {
+			e.printStackTrace();
+			return getResponseModel(null, IResponseCode.SERVER_ERROR, IResponseMessage.SERVER_ERROR, null);
+		}		
+	}
 }
