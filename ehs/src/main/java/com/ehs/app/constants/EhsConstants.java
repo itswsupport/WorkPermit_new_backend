@@ -13,6 +13,7 @@ public interface EhsConstants {
 	public int REJECTED = 2;
 	
 	public interface IURLConstants{
+		
 //		public String HOME = "/home";
 //		String LOGIN_CHECK = "/ehs_login_check";
 //		String WORKPERMITFORM = "/workPermitForm";
@@ -27,6 +28,27 @@ public interface EhsConstants {
 //		public String ACCESS_DENIED = "access_denied";
 //		public String WORKPERIMITUSERAPPROVEVIEW = "/workPermitUserApproveView";
 //		public String SENDCONTRACTOREMAIL = "/print_view";
+		
+		public String HOME = "/home";
+		String LOGIN_CHECK = "/ehs_login_check";
+		String WORKPERMITFORM = "/workPermitForm";
+		String WORKPERMITVIEW = "/workPermitView";
+		String PLANTHR = "/plantHR_Dashboard";
+		String MAINTENANCE = "/maintenanceHeadDashboard";
+		String USERDASHBOARD2 = "/ehs_UserDashboard"; 
+		String USERPENDINGREQTBL = "/ehs_userPendingReqTbl"; 
+		String USERAPPROVEREQTBL = "/ehs_userApproveReqTbl";
+		String USERREJECTEDREQTBL = "/ehs_userRejectedReqTbl";
+		
+		String WORKPERMITPENDINGVIEW = "/workPermitPendingView";
+		String WORKPERMITPRINTVIEW = "/workPermitPrintView";
+		String PLANTHEAD = "/plantHead_Dashboard";
+		String SETTING = "/workPermitSetting";
+		public String PLANTHEADPENDINGVIEW = "plantHeadPendingView";
+		public String ADMINDASHBOARD = "adminDashboard";
+		public String ACCESS_DENIED = "access_denied";
+		public String CONTRACTORPRINTVIEW = "/contractor_print_view";
+		public String USERAPPROVEDVIEW = "/ehs_userApproveView";
 	}
 	public interface IMappingConstants
 	{
