@@ -87,4 +87,15 @@ public class ViewController {
 	public String viewAccessDenied() {
 		return "access_denied";
 	}
+	
+	@RequestMapping(value = EhsConstants.IURLConstants.CONTRACTORPRINTVIEW)
+	public String viewContractorPrint() {
+		return "contractor_print_view";
+	}
+	@RequestMapping(value= EhsConstants.IURLConstants.USERAPPROVEDVIEW)
+	public String userApprovedView()
+	{
+		return "ehs_userApproveView";
+	}
+
 }

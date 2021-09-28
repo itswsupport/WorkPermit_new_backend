@@ -31,6 +31,8 @@ public interface EhsConstants {
 		public String PLANTHEADPENDINGVIEW = "plantHeadPendingView";
 		public String ADMINDASHBOARD = "adminDashboard";
 		public String ACCESS_DENIED = "access_denied";
+		public String CONTRACTORPRINTVIEW = "/contractor_print_view";
+		public String USERAPPROVEDVIEW = "/ehs_userApproveView";
 	}
 	public interface IMappingConstants
 	{
