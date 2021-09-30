@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="ISO-8859-1">
+		<title>Plant Head Dashboard</title>
+  		<link rel="icon" type="image/png" th:href="@{/dist/img/RUCHA-LOGO.png}"></link>
+  		<link th:insert="/links/style.html">
+  	</head>
+	<span th:insert="/links/siderBar.html"> </span>
+	<body class="hold-transition sidebar-mini layout-fixed" style="font-family:'exo';" onload="loginData();plantHeadPendingList();">  
+		<div class="wrapper">
+		<div class="content-wrapper"  style="background-color:white;">
+			<section class="content-header">
+				<div class="container-fluid">
+					<div class="row mb-1">
+						<div class="col-sm-6">
+							<h3>Plant Head Dashboard</h3>
+						</div>
+						<div class="col-sm-6">
+							<ol class="breadcrumb float-sm-right">
+								<li class="breadcrumb-item"><a href="plantHead_Dashboard">Home</a></li>
+								<li class="breadcrumb-item active">Plant Head Dashboard</li>
+							</ol>
+						</div>
+					</div>
+				</div>
+			</section>
+			<section class="content">
+				<div class="container-fluid">
+					<div class="row">
+						<div class="col-md-3">
+							<div class="card">
+      							<div class="card-header" style="background-color:#3482AE; color:white;">
+					             	<h3 class="card-title" style="color:white;">Plant Head Dashboard</h3>
+						        </div>
+						      	<div class="card-body p-0">
+						       		<div class="card-header p-2">
+						             	<ul class="nav nav-pills flex-column">
+						                	<li class="nav-item"><a class="nav-link active" href="#plantHeadPending" data-toggle="tab" onclick=""><i class="fas fa-spinner fa-pulse"></i>   Pending <span class="badge bg-primary float-right" id="plantHeadPendingCount"></span></a></li>
+						                  	<li class="nav-item"><a class="nav-link" href="#plantHeadApproved" data-toggle="tab" onclick=""><i class="fas fa-check-circle"></i>  Approved <span class="badge bg-primary float-right" id="plantHeadApprovedCount"></span></a></li>
+						                  	<li class="nav-item"><a class="nav-link" href="#plantHeadRejected" data-toggle="tab" onclick=""><i class="fas fa-times-circle"></i>  Rejected <span class="badge bg-primary float-right" id="plantHeadRejectedCount"></span></a></li>
+										</ul>
+						       		</div>
+					            </div> 
+					     	</div>
+						</div>
+						<div class="col-md-9">
+			           		<div class="tab-content">
+			           			<div class="tab-pane active" id="plantHeadPending">
+                  					<div class="card">
+			              		 		<div class="card-header" style="background-color:#3482AE; color:white">
+							             	<h3 class="card-title" style="color:white;">Pending Request List</h3>
+							          
+							            </div>
+							    	</div>
+							    	<div class="card-body">
+							    		<div class="row">
+	                   						<div class="table-responsive mailbox-messages">
+	                   							<table id="tblPlantHeadPending" class="table table-bordered table-striped">
+							               			<thead>
+							               				<tr class="tblth">
+									                		<th>ID</th>
+									                		<th>Emp Name</th>
+				                                       		<th>Nature of work</th>
+				                                           	<th>Location</th>
+				                                           	<th>Start Date</th>
+				                                        	<th>Contractor Name</th>
+				                                        	<th>Status</th>
+				                                        </tr>
+							                		</thead>
+												</table>
+							              	</div>
+							         	</div>
+                  					</div> 
+							    </div>
+							    <div class="tab-pane" id="plantHeadApproved">
+                  					<div class="card">
+			              		 		<div class="card-header" style="background-color:#3482AE; color:white">
+							             	<h3 class="card-title" style="color:white;">Approved  Request List</h3>
+							            </div>
+							    	</div>
+							    	<div class="card-body">
+							    		<div class="row">
+	                   						<div class="table-responsive mailbox-messages">
+	                   							<table id="tblPlantHeadApproved" class="table table-bordered table-striped">
+							               			<thead>
+							               				<tr class="tblth">
+									                		<th>ID</th>
+									                		<th>Emp Name</th>
+				                                       		<th>Nature of work</th>
+				                                           	<th>Location</th>
+				                                           	<th>Start Date</th>
+				                                        	<th>Contractor Name</th>
+				                                        	<th>Status</th>
+				                                        </tr>
+							                		</thead>
+												</table>
+							              	</div>
+							       		</div>
+                  					</div> 
+							    </div>
+							    <div class="tab-pane" id="plantHeadRejected">
+	                  				<div class="card">
+				              			<div class="card-header" style="background-color:#3482AE; color:white">
+								           	<h3 class="card-title" style="color:white;">Rejected Request List</h3>
+								    	</div>
+								    </div>
+								    <div class="row">
+								    	<div class="card-body">
+	                   						<div class="table-responsive mailbox-messages">
+	                   							<table id="tblPlantHeadRejected" class="table table-bordered table-striped">
+							               			<thead>
+							               				<tr class="tblth">
+									                		<th>ID</th>
+									                		<th>Emp Name</th>
+				                                       		<th>Nature of work</th>
+				                                           	<th>Location</th>
+				                                           	<th>Start Date</th>
+				                                        	<th>Contractor Name</th>
+				                                        	<th>Status</th>
+				                                        </tr>
+							                		</thead>
+												</table>
+							              	</div>
+							       		</div>
+                  					</div> 
+							    </div>
+			           		</div>
+			           	</div>
+					</div>
+				</div>
+			</section>
+       	</div>
+       	</div>
+   	</body>
+   <span th:insert="/links/session_data.html"> </span>
+	<span th:insert="/links/scriptPlantHead.html"> </span>
+	<span th:insert="/links/script.html"> </span>
+</html>

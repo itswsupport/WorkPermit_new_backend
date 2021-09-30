@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="ISO-8859-1">
+		<title>User Dashboard</title>
+  		<link rel="icon" type="image/png" th:href="@{/dist/img/RUCHA-LOGO.png}"></link>
+  		<link th:insert="/links/style.html">
+  	</head>
+	<span th:insert="/links/siderBar.html"> </span>
+	<body class="hold-transition sidebar-mini layout-fixed" style="font-family:'exo';" onload="loginData();userPendingRequestList(0);userDashboardCount();piaChartCount();">  
+		<div class="wrapper">
+		<div class="content-wrapper"  style="background-color:white;">
+			<section class="content-header">
+				<div class="container-fluid">
+					<div class="row mb-1">
+						<div class="col-sm-6">
+							<h3>User Dashboard</h3>
+						</div>
+						<div class="col-sm-6">
+							<ol class="breadcrumb float-sm-right">
+								<li class="breadcrumb-item"><a href="ehs_UserDashboard">Home</a></li>
+								<li class="breadcrumb-item active">User Dashboard</li>
+							</ol>
+						</div>
+					</div>
+				</div>
+			</section>
+    		<section class="content">
+      			<div class="container-fluid">
+      				<div class="row">
+		          		<div class="col-lg-3 col-12">
+		            		<div class="small-box bg-info">
+		              			<div class="inner">
+		                			<h3><br></h3>
+		                			<p style="font-size: 18px">Add Request</p>
+		              			</div>
+		              			<div class="icon">
+		                			<i class="fa fa-plus"></i>
+		              			</div>
+		              			<a href="workPermitForm" class="small-box-footer">Send Details <i class="fas fa-arrow-circle-right"></i></a>
+		            		</div>
+		          		</div>
+          				<div class="col-lg-3 col-12">
+	            			<div class="small-box bg-warning">
+              					<div class="inner">
+                					<h3><span id="userPendingCount" style="font-size:20px;"></span></h3>
+                					<p style="font-size: 18px">Pending Request</p>
+              					</div>
+              					<div class="icon">
+                					<i class="fas fa-layer-group"></i>
+              					</div>
+              					<a href="ehs_userPendingReqTbl" class="small-box-footer">View Details<i class="fas fa-arrow-circle-right"></i></a>
+            				</div>
+          				</div>
+           				<div class="col-lg-3 col-12">
+		            		<div class="small-box bg-success">
+		              			<div class="inner">
+			                		<h3><span id="userApprovalCount" style="font-size:20px;"></span></h3>
+									<p style="font-size: 18px">Approved Request</p>
+		              			</div>
+		              			<div class="icon">
+		                			<i class="ion ion-stats-bars"></i>
+		              			</div>
+		              			<a href="ehs_userApproveReqTbl" class="small-box-footer">View Details <i class="fas fa-arrow-circle-right"></i></a>
+		            		</div>
+		          		</div>
+          				<div class="col-lg-3 col-12">
+            				<div class="small-box bg-danger">
+              					<div class="inner">
+                					<h3><span id="userRejectCount" style="font-size:20px;"></span></h3>
+                					<p style="font-size: 18px">Rejected Request</p>
+              					</div>
+              				<div class="icon">
+                				<i class="ion ion-bag"></i>
+              				</div>
+              				<a href="ehs_userRejectedReqTbl" class="small-box-footer">View Details <i class="fas fa-arrow-circle-right"></i></a>
+            			</div>
+          			</div>
+        		</div>
+         		<div class="row">
+					<div class="col-md-6" >
+						<div class="card">
+              				<div class="card-header border-0">
+                          		<h4 class="card-title" style="color:#3482AE;font-weight:bold;"><i class="fas fa-clipboard-list"></i>&nbsp; Pending Work Permit Requests</h4>
+	                       </div>
+                        	<div class="card-body table-responsive" style="height: 320px;">
+                          		<table id="ehsUserPendingListOne" class="table table-head-fixed text-nowrap">
+                            		<thead>
+                              			<tr>
+                              				<th>ID</th>
+			                                   	<th>Nature of work</th>
+			                                    <th>Location</th>
+			                                    <th>Start Date</th>
+			                                    <th>Contractor Name</th>
+			                                    <th>Contractor Contact No.</th>
+			                                    <th>Status</th>
+                              			</tr>
+                            		</thead>
+                            		
+                          		</table>
+                        	</div>
+                      	</div>
+                    </div>
+            		<div class="col-md-6">
+            			<div class="card card-danger">
+              				<div class="card-header" style="background-color:#3482AE; color:white">
+                				<h3 class="card-title" style="color:white;">Work Permit status pia chart </h3>
+				                <div class="card-tools">
+				                </div>
+              				</div>
+              				<div class="card-body" style="height: 320px;">
+              					<div class="chart">
+                    				<canvas id="pieChart" style="height:230px; min-height:230px"></canvas>
+                				</div>
+             	 			</div>
+            			</div>
+          			</div>
+        		</div>
+      		</div>
+    	</section>
+  	</div>
+  	</div>
+	<span th:insert="/links/session_data.html"> </span>	
+	<span th:insert="/links/scriptWorkPermit.html"> </span>
+	<span th:insert="/links/script.html"> </span>
+	</body>
+</html>
