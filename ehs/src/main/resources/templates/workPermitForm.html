@@ -3,68 +3,10 @@
 	<head>
 		<meta charset="ISO-8859-1">
 		<title>Work Permit Form</title>
-  		<link href="assets/demo/demo.css" rel="stylesheet" ></link>
   		<link rel="icon" type="image/png" th:href="@{/dist/img/RUCHA-LOGO.png}"></link>
-  		<link rel="stylesheet" href="plugins/toastr/toastr.min.css">
-  		<style>  
-	  		.switch {
-		  		position: relative;
-		  		display: inline-block;
-		  		width: 50px;
-		  		height: 25px;
-			}
-			.switch input { 
-  				opacity: 0;
-  				width: 0;
-  				height: 0;
-			}
-			.slider {
-			  	position: absolute;
-			  	cursor: pointer;
-			  	top: 0;
-			  	left: 0;
-			  	right: 0;
-			  	bottom: 0;
-			  	background-color: #ccc;
-			  	-webkit-transition: .4s;
-			 	transition: .4s;
-			}
-			.slider:before {
-  				position: absolute;
-			  	content: "";
-			  	height: 20px;
-			  	width: 20px;
-			  	left: 4px;
-			  	bottom: 2px;
-			  	background-color: white;
-			  	-webkit-transition: .4s;
-			  	transition: .4s;
-			}
-			input:checked + .slider {
-  				background-color: #2196F3;
-			}
-			input:focus + .slider {
-  				box-shadow: 0 0 1px #2196F3;
-			}
-			input:checked + .slider:before {
-  				-webkit-transform: translateX(20px);
-  				-ms-transform: translateX(20px);
-  				transform: translateX(20px);
-			}
-			.mobile-text {
-			  text-align: left !important;
-			  padding-left:60px;
-			}
-			
-			@media (max-device-width: 10px) {
-			  .mobile-text {
-			    text-align: left !important;
-			  }
-			}
-  		</style>
+  		<link th:insert="/links/style.html"/>
   	</head>
-	<div th:insert="/links/style.html :: cssMainDiv"> </div>
-  	<div th:insert="/links/siderBar.html :: sideBarFragment"> </div>
+  	<span th:insert="/links/siderBar.html"> </span>
 	<body class="hold-transition sidebar-mini layout-fixed" style="font-family:'exo';" onload="loginData();plantDropDownList();fetchBasicDetail();getCurrentDate(); ">  
 		<div class="wrapper">
 		<div class="content-wrapper">
@@ -205,14 +147,14 @@
 			                 						<div class="col-md-2">
 			                							<div class="form-group">
 			                  								<div class="input-group">
-			                  									<label>Expected Date of Completion </label> <span style="color:red;font-size:18px"><b>* </b></span>
+			                  									<label>Expected Date of Completion </label>
 			                  								</div>
 			                 							</div>
 			                 						</div>
 			                 						<div class="col-md-4">
 			                							<div class="form-group">
 			                  								<div class="input-group">
-			                  									<input type="text" placeholder="yyyy-mm-dd" name="txt_ExptDate" id="txt_ExptDate" class="form-control" />
+			                  									<input type="text" placeholder="yyyy-mm-dd" name="txt_ExptDate" id="txt_ExptDate" class="form-control" /><span style="color:red;font-size:18px"><b>* </b></span>
 			                  								</div>
 			                 							</div>
 			                 						</div>
@@ -463,13 +405,6 @@
 																	<td>1. </td>
 																	<td style="width:70%;"><textarea class="form-control" rows="1" name="work_men_one_name"></textarea></td>
 																	<td style="width:30%;"><textarea class="form-control" rows="1" name="work_men_one_insurance"></textarea></td>
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_one_day1" name="work_men_one_day1" value="0"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_one_day2" name="work_men_one_day2" value="0"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_one_day3" name="work_men_one_day3" value="0"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_one_day4" name="work_men_one_day4" value="0"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_one_day5" name="work_men_one_day5" value="0"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_one_day6" name="work_men_one_day6" value="0"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_one_day7" name="work_men_one_day7" value="0"><span class="slider"></span></label></td> -->
 																			<td><i class="fas fa-times-circle fa-2x" style="color:red;"></i></td>
 																			<td><i class="fas fa-times-circle fa-2x" style="color:red;"></i></td>
 																			<td><i class="fas fa-times-circle fa-2x" style="color:red;"></i></td>
@@ -482,13 +417,6 @@
 																	<td>2. </td>
 																	<td style="width:70%;"><textarea class="form-control" rows="1" name="work_men_two_name"></textarea></td>
 																	<td style="width:30%;"><textarea class="form-control" rows="1" name="work_men_two_insurance"></textarea></td>
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_two_day1" name="work_men_two_day1" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_two_day2" name="work_men_two_day2" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_two_day3" name="work_men_two_day3" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_two_day4" name="work_men_two_day4" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_two_day5" name="work_men_two_day5" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_two_day6" name="work_men_two_day6" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_two_day7" name="work_men_two_day7" value="1"><span class="slider"></span></label></td> -->
 																			<td><i class="fas fa-times-circle fa-2x" style="color:red;"></i></td>
 																			<td><i class="fas fa-times-circle fa-2x" style="color:red;"></i></td>
 																			<td><i class="fas fa-times-circle fa-2x" style="color:red;"></i></td>
@@ -501,13 +429,6 @@
 																	<td>3.</td>
 																	<td style="width:70%;"><textarea class="form-control" rows="1" name="work_men_three_name"></textarea></td>
 																	<td style="width:30%;"><textarea class="form-control" rows="1" name="work_men_three_insurance"></textarea></td>
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_three_day1" name="work_men_three_day1" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_three_day2" name="work_men_three_day2" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_three_day3" name="work_men_three_day3" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_three_day4" name="work_men_three_day4" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_three_day5" name="work_men_three_day5" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_three_day6" name="work_men_three_day6" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_three_day7" name="work_men_three_day7" value="1"><span class="slider"></span></label></td> -->
 																			<td><i class="fas fa-times-circle fa-2x" style="color:red;"></i></td>
 																			<td><i class="fas fa-times-circle fa-2x" style="color:red;"></i></td>
 																			<td><i class="fas fa-times-circle fa-2x" style="color:red;"></i></td>
@@ -520,13 +441,6 @@
 																	<td>4.</td>
 																	<td style="width:70%;"><textarea class="form-control" rows="1" name="work_men_four_name"></textarea></td>
 																	<td style="width:30%;"><textarea class="form-control" rows="1" name="work_men_four_insurance"></textarea></td>
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_four_day1" name="work_men_four_day1" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_four_day2" name="work_men_four_day2" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_four_day3" name="work_men_four_day3" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_four_day4" name="work_men_four_day4" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_four_day5" name="work_men_four_day5" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_four_day6" name="work_men_four_day6" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_four_day7" name="work_men_four_day7" value="1"><span class="slider"></span></label></td> -->
 																			<td><i class="fas fa-times-circle fa-2x" style="color:red;"></i></td>
 																			<td><i class="fas fa-times-circle fa-2x" style="color:red;"></i></td>
 																			<td><i class="fas fa-times-circle fa-2x" style="color:red;"></i></td>
@@ -539,13 +453,6 @@
 																	<td>5.</td>
 																	<td style="width:70%;"><textarea class="form-control" rows="1" name="work_men_five_name"></textarea></td>
 																	<td style="width:30%;"><textarea class="form-control" rows="1" name="work_men_five_insurance"></textarea></td>
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_five_day1" name="work_men_five_day1" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_five_day2" name="work_men_five_day2" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_five_day3" name="work_men_five_day3" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_five_day4" name="work_men_five_day4" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_five_day5" name="work_men_five_day5" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_five_day6" name="work_men_five_day6" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_five_day7" name="work_men_five_day7" value="1"><span class="slider"></span></label></td> -->
 																			<td><i class="fas fa-times-circle fa-2x" style="color:red;"></i></td>
 																			<td><i class="fas fa-times-circle fa-2x" style="color:red;"></i></td>
 																			<td><i class="fas fa-times-circle fa-2x" style="color:red;"></i></td>
@@ -558,13 +465,6 @@
 																	<td>6.</td>
 																	<td style="width:70%;"><textarea class="form-control" rows="1" name="work_men_six_name"></textarea></td>
 																	<td style="width:30%;"><textarea class="form-control" rows="1" name="work_men_six_insurance"></textarea></td>
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_six_day1" name="work_men_six_day1" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_six_day2" name="work_men_six_day2" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_six_day3" name="work_men_six_day3" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_six_day4" name="work_men_six_day4" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_six_day5" name="work_men_six_day5" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_six_day6" name="work_men_six_day6" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_six_day7" name="work_men_six_day7" value="1"><span class="slider"></span></label></td> -->
 																			<td><i class="fas fa-times-circle fa-2x" style="color:red;"></i></td>
 																			<td><i class="fas fa-times-circle fa-2x" style="color:red;"></i></td>
 																			<td><i class="fas fa-times-circle fa-2x" style="color:red;"></i></td>
@@ -577,13 +477,6 @@
 																	<td>7.</td>
 																	<td style="width:70%;"><textarea class="form-control" rows="1" name="work_men_seven_name"></textarea></td>
 																	<td style="width:30%;"><textarea class="form-control" rows="1" name="work_men_seven_insurance"></textarea></td>
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_seven_day1" name="work_men_seven_day1" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_seven_day2" name="work_men_seven_day2" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_seven_day3" name="work_men_seven_day3" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_seven_day4" name="work_men_seven_day4" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_seven_day5" name="work_men_seven_day5" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_seven_day6" name="work_men_seven_day6" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_seven_day7" name="work_men_seven_day7" value="1"><span class="slider"></span></label></td> -->
 																			<td><i class="fas fa-times-circle fa-2x" style="color:red;"></i></td>
 																			<td><i class="fas fa-times-circle fa-2x" style="color:red;"></i></td>
 																			<td><i class="fas fa-times-circle fa-2x" style="color:red;"></i></td>
@@ -596,13 +489,6 @@
 																	<td>8.</td>
 																	<td style="width:70%;"><textarea class="form-control" rows="1" name="work_men_eight_name"></textarea></td>
 																	<td style="width:30%;"><textarea class="form-control" rows="1" name="work_men_eight_insurance"></textarea></td>
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_eight_day1" name="work_men_eight_day1" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_eight_day2" name="work_men_eight_day2" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_eight_day3" name="work_men_eight_day3" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_eight_day4" name="work_men_eight_day4" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_eight_day5" name="work_men_eight_day5" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_eight_day6" name="work_men_eight_day6" value="1"><span class="slider"></span></label></td> -->
-<!-- 																		<td><label class="switch"><input type="checkbox" id="work_men_eight_day7" name="work_men_eight_day7" value="1"><span class="slider"></span></label></td> -->
 																			<td><i class="fas fa-times-circle fa-2x" style="color:red;"></i></td>
 																			<td><i class="fas fa-times-circle fa-2x" style="color:red;"></i></td>
 																			<td><i class="fas fa-times-circle fa-2x" style="color:red;"></i></td>
@@ -615,36 +501,6 @@
 														</table>
 	              									</div>
 	              								</div>
-	              								<!-- <div class="row">
-	              									<div class="col-md-12">
-			                							<div class="form-group">
-			                  								<div class="input-group">
-			                  									<label><b>Declaration by contractor</b></label>
-			                  								</div>
-			                 							</div>
-			                 						</div>
-			                 						<div class="col-md-12">
-			                							<div class="form-group">
-			                  								<div class="input-group">
-			                  									<p>I M/S   &nbsp;&nbsp;&nbsp;<b><span id="declareContractorName">ABC PQR</span> </b> &nbsp;&nbsp;&nbsp;Is aware of the nature of hazards associated and risks involved with the job that i am going to carry out. Necessary safety measures required for carrying out the job are explained to me & have understood the same and will ensure implementation of safety measures while executing the work.</p>
-			                  								</div>
-			                 							</div>
-			                 						</div>
-			                 						<div class="col-md-12">
-			                							<div class="form-group">
-			                  								<div class="input-group">
-			                  									<b>Signature of Contractor</b>
-			                  								</div>
-			                 							</div>
-			                 						</div>
-			                 						<div class="col-md-12">
-			                							<div class="form-group">
-			                  								<div class="input-group">
-			                  									<b>Date & Time : &nbsp;&nbsp;</b><span id="txtcurrentDate"></span>
-			                  								</div>
-			                 							</div>
-			                 						</div>
-			                 					</div> -->
 	              							</div>
 	              							<div class="card-footer">
 	                            				<div class="row">
@@ -668,18 +524,27 @@
 			</div>
 		</div>
 	</body>
-	<head th:insert="/links/script.html :: script"> </head>
-	<head th:insert="/login_check.html :: loginCheck"> </head>	
-	<head th:insert="/links/scriptWorkPermit.html :: scriptWorkPermit"> </head>
-	<!-- jquery-validation -->
-<script src="plugins/jquery-validation/jquery.validate.min.js"></script>
-<script src="plugins/jquery-validation/additional-methods.min.js"></script>
-	<script>
-	$("input[type='checkbox']").change(function() {
-		this.value = this.checked ? 1 : 0;
-		 }).change();
+	<span th:insert="/links/session_data.html"> </span>	
+	<span th:insert="/links/scriptWorkPermit.html"> </span>
+	<span th:insert="/links/script.html"> </span>
 	
+	<script>
 	$(function () {
+		$('#timepicker').datetimepicker({
+	    	useCurrent: false,
+	    	  format: "hh:mm A",
+	     
+	    });
+			$('#txt_startDate').datepicker({
+				dateFormat: 'yy-mm-dd ',
+	 		    autoclose: true,
+	 		    keyboardNavigation : true ,
+	 		}); 
+			$('#txt_ExptDate').datepicker({
+				dateFormat: 'yy-mm-dd ',
+	 		    autoclose: true,
+	 		    keyboardNavigation : true ,
+	 		});
 	$('#workpermitRequest').validate({
 		rules: {
 			txt_CEmail: {

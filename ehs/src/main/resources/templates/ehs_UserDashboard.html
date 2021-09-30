@@ -2,16 +2,11 @@
 <html xmlns:th="http://www.thymeleaf.org">
 	<head>
 		<meta charset="ISO-8859-1">
-		<script src="//netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
-		<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
 		<title>User Dashboard</title>
- 		<link href="assets/css/material-dashboard.css?v=2.1.2" rel="stylesheet" ></link>
-  		<link href="assets/demo/demo.css" rel="stylesheet" ></link>
   		<link rel="icon" type="image/png" th:href="@{/dist/img/RUCHA-LOGO.png}"></link>
-  		<script src="plugins/chart.js/Chart.min.js"></script>
+  		<link th:insert="/links/style.html">
   	</head>
-	<div th:insert="/links/style.html :: cssMainDiv"> </div>
-  	<div th:insert="/links/siderBar.html :: sideBarFragment"> </div>
+	<span th:insert="/links/siderBar.html"> </span>
 	<body class="hold-transition sidebar-mini layout-fixed" style="font-family:'exo';" onload="loginData();userPendingRequestList(0);userDashboardCount();piaChartCount();">  
 		<div class="wrapper">
 		<div class="content-wrapper"  style="background-color:white;">
@@ -125,8 +120,8 @@
     	</section>
   	</div>
   	</div>
-  	<head th:insert="/links/script.html :: script"> </head>
-	<head th:insert="/login_check.html :: loginCheck"> </head>	
-  	<head th:insert="/links/scriptWorkPermit.html :: scriptWorkPermit"> </head>
+	<span th:insert="/links/session_data.html"> </span>	
+	<span th:insert="/links/scriptWorkPermit.html"> </span>
+	<span th:insert="/links/script.html"> </span>
 	</body>
 </html>

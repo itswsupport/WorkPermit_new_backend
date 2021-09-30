@@ -1,4 +1,4 @@
-<head th:fragment="scriptWorkPermit">
+<!DOCTYPE html>
 <Script>
 		$("#txt_ExptDate").change(function () {
 	    	var startDate = document.getElementById("txt_startDate").value;
@@ -39,8 +39,12 @@
 		 	toastr.error('Please Fill All Required Field.'); 
 	      	return false;
 	     }
-	 	 
 	 	 else if(startDate == "" && expDate== "")
+ 		 {
+ 		toastr.error('Please Fill All Required Field.'); 
+      	return false;
+ 		 }
+	 	 else if(natureWork == "")
 	 		 {
 	 		toastr.error('Please Fill All Required Field.'); 
 	      	return false;
@@ -476,7 +480,7 @@
 				             return '<span style="cursor: pointer;" class="badge rounded-pill bg-success fas fa-edit" onclick="redirectUserReqView('+row.id+')">  '+row.id+'</span>'
 				           }
 				        },
-				        { data : "natureOfWork" },
+				        { data : "startDate" },
 				        { data : "plant.plantCode" },
 				        { data : "startDate" },
 				        { data : "contractorModel.contractorName" },
@@ -1007,4 +1011,3 @@
 	}
 	
 </script>
-</head>
