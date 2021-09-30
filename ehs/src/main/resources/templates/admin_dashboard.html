@@ -2,14 +2,11 @@
 <html xmlns:th="http://www.thymeleaf.org">
 	<head>
 		<meta charset="utf-8">
-	  	<meta name="viewport" content="width=device-width, initial-scale=1">
 		<title>Admin Dashboard</title>
- 		<link href="assets/css/material-dashboard.css?v=2.1.2" rel="stylesheet" ></link>
-  		<link href="assets/demo/demo.css" rel="stylesheet" ></link>
   		<link rel="icon" type="image/png" th:href="@{/dist/img/RUCHA-LOGO.png}"></link>
+  		<link th:insert="/links/style.html">
   	</head>
-	<div th:insert="/links/style.html :: cssMainDiv"> </div>
-  	<div th:insert="/links/siderBar.html :: sideBarFragment"> </div>
+  	<span th:insert="/links/siderBar.html"> </span>
 	<body class="hold-transition sidebar-mini layout-fixed" style="font-family:'exo';" onload="loginData();adminPendingRequestList(0);adminApproveRequestList(1);adminRejectRequestList(2);">  
 		<div class="wrapper">
 		<div class="content-wrapper"  style="background-color:white;">
@@ -111,7 +108,7 @@
        	</div>
    		</div>
    	</body>
-   	<head th:insert="/links/script.html :: script"> </head>
-   	<head th:insert="/login_check.html :: loginCheck"> </head>	
-	<head th:insert="/links/scriptWorkPermit.html :: scriptWorkPermit"> </head>
+   	<span th:insert="/links/session_data.html"> </span>
+	<span th:insert="/links/scriptWorkPermit.html"> </span>
+	<span th:insert="/links/script.html"> </span>
 </html>

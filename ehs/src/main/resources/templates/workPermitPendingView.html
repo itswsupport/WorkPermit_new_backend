@@ -3,63 +3,8 @@
 	<head>
 		<meta charset="ISO-8859-1">
 		<title>Work Permit Form</title>
-  		<link href="assets/demo/demo.css" rel="stylesheet" ></link>
   		<link rel="icon" type="image/png" th:href="@{/dist/img/RUCHA-LOGO.png}"></link>
   		<style>
-	  		.switch {
-		  		position: relative;
-		  		display: inline-block;
-		  		width: 50px;
-		  		height: 25px;
-			}
-			.switch input { 
-  				opacity: 0;
-  				width: 0;
-  				height: 0;
-			}
-			.slider {
-			  	position: absolute;
-			  	cursor: pointer;
-			  	top: 0;
-			  	left: 0;
-			  	right: 0;
-			  	bottom: 0;
-			  	background-color: #ccc;
-			  	-webkit-transition: .4s;
-			 	transition: .4s;
-			}
-			.slider:before {
-  				position: absolute;
-			  	content: "";
-			  	height: 20px;
-			  	width: 20px;
-			  	left: 4px;
-			  	bottom: 2px;
-			  	background-color: white;
-			  	-webkit-transition: .4s;
-			  	transition: .4s;
-			}
-			input:checked + .slider {
-  				background-color: #2196F3;
-			}
-			input:focus + .slider {
-  				box-shadow: 0 0 1px #2196F3;
-			}
-			input:checked + .slider:before {
-  				-webkit-transform: translateX(20px);
-  				-ms-transform: translateX(20px);
-  				transform: translateX(20px);
-			}
-			.mobile-text {
-			  text-align: left !important;
-			  padding-left:60px;
-			}
-			
-			@media (max-device-width: 10px) {
-			  .mobile-text {
-			    text-align: left !important;
-			  }
-			}
 			 @media print
 		    {
 		        #non-printable { display: none; }
@@ -69,10 +14,10 @@
   		<script>
   			const params1 = new URLSearchParams(window.location.search);
   			var workPermitId=params1.get('workPermitId');
-  	</script>
+  		</script>
+  		<link th:insert="/links/style.html">
   	</head>
-	<div th:insert="/links/style.html :: cssMainDiv"> </div>
-  	<div th:insert="/links/siderBar.html :: sideBarFragment"> </div>
+	<span th:insert="/links/siderBar.html"> </span>
 	<body class="hold-transition sidebar-mini layout-fixed" style="font-family:'exo';" onload="plantDropDownList();fetchBasicDetail();fetchworkDetails(workPermitId);getCurrentDate();loginData();workPermitHistory(workPermitId); ">  
 		<div class="wrapper">
 		<div class="content-wrapper">
@@ -541,9 +486,7 @@
 			 </div>
 		</div>
 	</body>
-	<head th:insert="/links/script.html :: script"> </head>
-	<head th:insert="/login_check.html :: loginCheck"> </head>	
-	<head th:insert="/links/scriptWorkPermit.html :: scriptWorkPermit"> </head>
-	
-	
+	<span th:insert="/links/session_data.html"> </span>	
+	<span th:insert="/links/scriptWorkPermit.html"> </span>
+	<span th:insert="/links/script.html"> </span>
 </html>

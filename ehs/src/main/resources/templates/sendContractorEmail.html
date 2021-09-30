@@ -3,15 +3,14 @@
 	<head>
 		<meta charset="ISO-8859-1">
 		<title>Print View</title>
-  		<link href="assets/demo/demo.css" rel="stylesheet" ></link>
   		<link rel="icon" type="image/png" th:href="@{/dist/img/RUCHA-LOGO.png}"></link>
   		<script>
   			const params1 = new URLSearchParams(window.location.search);
   			var workPermitId=params1.get('id');
   	  		var decodeId = window.atob(workPermitId);
   	</script>
+  	<link th:insert="/links/style.html">
   	</head>
-	<div th:insert="/links/style.html :: cssMainDiv"> </div>
 	<body class="" style="font-family:'exo';" onload="fetchBasicDetail();fetchworkDetails(decodeId);getCurrentDate();">  
 		<div class="">
 			<section class="content" style="background-color:white;">
@@ -452,8 +451,6 @@
 			 	</section>
 		</div>
 	</body>
-	<head th:insert="/links/script.html :: script"> </head>
-	<head th:insert="/links/scriptWorkPermit.html :: scriptWorkPermit"> </head>
-	
-	
+	<span th:insert="/links/scriptWorkPermit.html"> </span>
+	<span th:insert="/links/script.html"> </span>
 </html>
