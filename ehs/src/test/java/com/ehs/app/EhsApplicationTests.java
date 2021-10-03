@@ -1,4 +1,4 @@
-package com.ehs.app.ehs;
+package com.ehs.app;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

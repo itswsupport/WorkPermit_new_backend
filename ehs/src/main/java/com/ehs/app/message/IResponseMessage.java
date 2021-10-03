@@ -33,6 +33,7 @@ public interface IResponseMessage {
 	String WORKPERMIT_REQUEST_APPROVE_SUCCESSFULLY = "Work Permit Request Approve Successfully.";
 	String WORKPERMIT_REQUEST_REJECT_SUCCESSFULLY = "Work Permit Request Reject Successfully.";
 	String ATTENDANCE_UPDATE_SUCCESSFULLY = "Attendance Updated SuccessFully.";
+	String LOGIN_ACCESS_UPDATED_SUCCESSFULLY = "Login Update Successfully.";
 
 
 }

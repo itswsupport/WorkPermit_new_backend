@@ -8,12 +8,13 @@
 					<li class="nav-item d-none d-sm-inline-block"><a href="https://www.rucha.co.in/portal/index.php/Welcome/index" class="nav-link" style="color:white">Home</a></li>
 				</ul>
 				<ul class="navbar-nav ml-auto">
-					<li class="nav-item"><a class="nav-link" style="color:white" data-slide="true" href="" role="button" onclick="checkLogout();"><i class="nav-icon fas fa-sign-out-alt"></i> LogOut</a></li>
+					<li class="nav-item"><a th:href="@{user_manual/Work_Permit_Manual.pdf}" target="_blank" class="nav-link" style="color:white" data-slide="true"  role="button">Help</a></li>
+					<li class="nav-item"><a class="nav-link" style="color:white" data-slide="true" href="" role="button" onclick="checkLogout();"> LogOut</a></li>
 				</ul>
 			</nav>
 			<aside class="main-sidebar" style="background-color:#3482AE;font-family: 'exo'; color:white;">
 				<a  class="brand-link">
-      				<img src="dist/img/RUCHA-LOGO-WHITE.png"  th:src="@{dist/img/RUCHA-LOGO-WHITE.png}" alt="AdminLTE Logo" class="brand-image  elevation-3" style="opacity: .8">
+      				<img   th:src="@{dist/img/RUCHA-LOGO-WHITE.png}" alt="AdminLTE Logo" class="brand-image  elevation-3" style="opacity: .8">
       				<span class="brand-text" style="color:white">REPL EHS</span>
     			</a>
 				<div class="sidebar">
@@ -50,6 +51,13 @@
 									<p>User Dashboard</p> 		             
 								</a>
 							</li>
+						</ul>
+						<ul class="nav nav-pills nav-sidebar flex-column" id="side_setting" data-widget="treeview" role="menu" data-accordion="false">
+							<li class="nav-item"> 
+								<a	href="admin_setting" class="nav-link" style="font-family: 'exo'; color: white;"> <i	class="nav-icon fas fa-user"></i> 
+									<p>Setting</p> 		             
+								</a> 
+							</li> 
 						</ul>
 						<ul class="nav nav-pills nav-sidebar flex-column" id="side_plantHead" data-widget="treeview" role="menu" data-accordion="false">
 							<li class="nav-item"> 

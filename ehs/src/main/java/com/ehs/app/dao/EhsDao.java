@@ -14,6 +14,7 @@ import javax.persistence.criteria.Root;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import com.ehs.app.login.model.User;
 import com.ehs.app.model.WorkPermitModel;
 
 
@@ -38,5 +39,17 @@ public class EhsDao {
  		TypedQuery<WorkPermitModel> typedQuery = entityManager.createQuery(select);
 		return typedQuery.getResultList();
 	}
+	
+	public Object getEmployeeList() {
+		CriteriaBuilder criteriaBuilder = entityManager.getCriteriaBuilder();
+		CriteriaQuery<User> criteriaQuery = criteriaBuilder.createQuery(User.class);
+ 		Root<User> root = criteriaQuery.from(User.class);
+ 		CriteriaQuery<User> select = criteriaQuery.multiselect(root.get("id"),root.get("employeeCode"), root.get("employeeFname"),
+ 				root.get("employeeMname"), root.get("employeeLname"));	
+ 	
+ 		TypedQuery<User> typedQuery = entityManager.createQuery(select);
+		return typedQuery.getResultList();
+	}
+
 
 }

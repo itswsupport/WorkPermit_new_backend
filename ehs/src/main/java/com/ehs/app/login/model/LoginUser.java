@@ -31,6 +31,7 @@ public final class LoginUser implements UserDetails {
 	private Designation designation;
 	private Department department;
 	private Plant plant;
+	private Role role;
 	private int authorityLevel;
 	private long category_id;
 	private boolean isReportingAuthority;	 
@@ -194,6 +195,14 @@ public final class LoginUser implements UserDetails {
 	public boolean isEnabled() {
 		// TODO Auto-generated method stub
 		return false;
+	}
+
+	public Role getRole() {
+		return role;
+	}
+
+	public void setRole(Role role) {
+		this.role = role;
 	}
 
 
