@@ -44,7 +44,6 @@ public class LoginController extends BaseController{
 				
 				loginUser = (LoginUser) userService.loadUserByUsername(String.valueOf(emp_code));
 				if(loginUser.getPassword()==null || !loginUser.getPassword().equals(EhsConstants.ISecurityConstants.PASSWORD)) {
-					System.out.println("if invalid user");
 					throw new UsernameNotFoundException("Invalid username or password");
 				}  
 				return getResponseModel(loginUser, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);

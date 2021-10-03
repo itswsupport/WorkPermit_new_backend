@@ -76,6 +76,10 @@ public interface EhsConstants {
 		String PLANTHEADACTION = "/plant_head_action";
 		String WORKERATTENDANCE = "/workerAttendance";
 		String PIA_CHART_COUNT = "/pia_chart_count";
+		String WORKPERMITACCESS = "/workPermitAccess";
+		String EMP = "/emp";
+		String ROLES = "/roles";
+		String LOGINACCESSBYID = "/loginAccessById";
 		
 	}
 	public interface ISecurityConstants{

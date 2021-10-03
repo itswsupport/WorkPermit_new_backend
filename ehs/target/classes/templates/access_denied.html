@@ -15,6 +15,7 @@
   -webkit-box-sizing: border-box;
           box-sizing: border-box;
 }
+
 body {
   padding: 0;
   margin: 0;
@@ -175,27 +176,15 @@ body {
 }
 </style>
 <body style="font-family:'exo';">
-
-	<div id="notfound">
 		<div class="notfound">
-			<!--  <div class="notfound-404">
-				<h1>4<span>0</span>1</h1>
+			<div class="notfound-404">
+				<img  th:src="@{dist/img/accessDenied.png}" alt="AdminLTE Logo" class="brand-image  elevation-3" style="opacity: .8">
 			</div>
-			<h1 style="color:red;">UNAUHTORISED ACCESS.</h1>-->
-			<form class="notfound-search">
-<!-- 				<input type="text" placeholder="Search..."> -->
-<!-- 				<button type="button"><span></span></button> -->
-						<div class="col-sm-4">
-							<center><img src="./dist/img/accessDenied.png" style="width: 140%; height:100%;"	alt="User Image"></center>
-						</div>
-					
-			</form>
-				<div class="col-sm-4"></div>
-		<center><a href="#" onclick="checkLogout();" style="text-decoration:none;color:black">BACK TO HOME</a></center>
+			<h1 style="color:red;">UNAUHTORISED ACCESS.</h1>
+			<h3 style="color:gray;">Please Contact Mr. Suhas Rampalliwar(svrampalliwar@ruchagroup.com , 9112237850),<br>IT Support (itswsupport@ruchagroup.com, 7722066395).</h3>
+			<a href="#" onclick="checkLogout();" class="btn" style="text-decoration:none;color:black">BACK TO HOME</a>
 		</div>
-	</div>
-
-</body><!-- This templates was made by Colorlib (https://colorlib.com) -->
+</body>
 	<span th:insert="/links/session_data.html"> </span>
 	<span th:insert="/links/script.html"> </span>
 </html>

@@ -1,6 +1,7 @@
 package com.ehs.app.login.service;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -39,6 +40,21 @@ public class UserServiceImpl implements UserService {
 			 loginUser.setDepartment(user.get().getDept());
 			 loginUser.setDesignation(user.get().getDesignation());
 			 loginUser.setPlant(user.get().getPlant());
+			 Collection<GrantedAuthority> authorities = new java.util.HashSet<>();
+			 
+			 if(user.get().getRoleList() == null || user.get().getRoleList().isEmpty())
+			 {
+				 System.out.println("ROLE ::: "+user.get().getRoleList().size());
+				 authorities.add(new org.springframework.security.core.authority.SimpleGrantedAuthority("UNAUTHORISED"));
+				 loginUser.setAuthority(authorities);
+			 }
+			 
+			 for(Role role : user.get().getRoleList()){
+				authorities.add(new org.springframework.security.core.authority.SimpleGrantedAuthority(role.getRole()));
+			    loginUser.setAuthority(authorities);
+			 }
+			 
+			 
 			 return loginUser;
 	        }else{
 	            throw new UsernameNotFoundException(String.format("User not found"));
@@ -80,5 +96,6 @@ public class UserServiceImpl implements UserService {
 		Optional<User> user = userRepository.findByEmployeeCode(emp_code);
 		return user.get();
 	}
+
 
 }

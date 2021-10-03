@@ -7,6 +7,7 @@ function loginData(){
 	var plant_head= window.localStorage.getItem('plantHead');
 	var maint_head= window.localStorage.getItem('maintHead');
 	var loginEmpCode=window.localStorage.getItem('global_emp_code');
+	var global_authority=window.localStorage.getItem('global_authority');
 	document.getElementById('sidebar_username').innerHTML = name1;
 	document.getElementById('sidebar_authority').innerHTML = designation_name;
 	if(loginEmpCode=="" || loginEmpCode==null || designation_name=="" || designation_name==null)
@@ -17,21 +18,36 @@ function loginData(){
 		document.getElementById('side_admin').style.display = "none";
 		document.getElementById('side_user').style.display = "block";
 		document.getElementById('side_plantHead').style.display = "none";
+		document.getElementById('side_setting').style.display = "none";
 	}
 	else if(plant_head == loginEmpCode){
 		document.getElementById('side_admin').style.display = "none";
 		document.getElementById('side_user').style.display = "block";
 		document.getElementById('side_plantHead').style.display = "block";
+		document.getElementById('side_setting').style.display = "none";
 	}
-	else if(loginEmpCode == "100882"){
+	else if(global_authority == "SUPER-ADMIN"){
 		document.getElementById('side_admin').style.display = "block";
 		document.getElementById('side_user').style.display = "block";
 		document.getElementById('side_plantHead').style.display = "none";
-	    }
-		else
-		{
-			window.location="access_denied";
-		}
+		document.getElementById('side_setting').style.display = "block";
+	    } 
+	else if(global_authority == "ADMIN"){
+		document.getElementById('side_admin').style.display = "block";
+		document.getElementById('side_user').style.display = "none";
+		document.getElementById('side_plantHead').style.display = "none";
+		document.getElementById('side_setting').style.display = "none";
+	    } 
+	else if(global_authority == "USER"){
+		document.getElementById('side_admin').style.display = "none";
+		document.getElementById('side_user').style.display = "block";
+		document.getElementById('side_plantHead').style.display = "none";
+		document.getElementById('side_setting').style.display = "none";
+	}
+	else
+	{
+		window.location="access_denied";
+	} 
 	  
 	 } 
  

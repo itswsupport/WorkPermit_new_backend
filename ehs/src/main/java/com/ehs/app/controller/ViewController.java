@@ -2,8 +2,6 @@ package com.ehs.app.controller;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import com.ehs.app.constants.EhsConstants;
-
 @Controller
 public class ViewController {
 	
@@ -84,7 +82,7 @@ public class ViewController {
 	}
 	
 	@RequestMapping(value = "/access_denied")
-	public String viewAccessDenied() {
+	public String access_denied() {
 		return "access_denied";
 	}
 	
@@ -97,15 +95,10 @@ public class ViewController {
 	public String sendContractorEmail() {
 		return "sendContractorEmail";
 	}
-
-	@RequestMapping(value = EhsConstants.IURLConstants.CONTRACTORPRINTVIEW)
-	public String viewContractorPrint() {
-		return "contractor_print_view";
-	}
-	@RequestMapping(value= EhsConstants.IURLConstants.USERAPPROVEDVIEW)
-	public String userApprovedView()
-	{
-		return "ehs_userApproveView";
+	
+	@RequestMapping(value = "/admin_setting")
+	public String adminSetting() {
+		return "admin_setting";
 	}
 
 }

@@ -1,10 +1,20 @@
 package com.ehs.app.login.model;
 
 import java.io.Serializable;
-import java.util.*;
+import java.util.Collection;
 
-import javax.persistence.*;
-
+import javax.persistence.CascadeType;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.FetchType;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.JoinTable;
+import javax.persistence.ManyToMany;
+import javax.persistence.ManyToOne;
+import javax.persistence.Table;
 /**
  * Employee master entity
  * @author Vishnu
@@ -33,13 +43,13 @@ public class User implements Serializable {
 	
 	@Column(name="desig_id")
 	private int designaionId;
-	@ManyToOne(cascade = CascadeType.ALL)
+	@ManyToOne(cascade = CascadeType.DETACH)
 	@JoinColumn(name = "desig_id", referencedColumnName = "desig_id" ,insertable = false, updatable = false )
 	private Designation designation;
 
 	@Column(name="plant_id")
 	private int plant_id;	
-	@ManyToOne(cascade = CascadeType.ALL)
+	@ManyToOne(cascade = CascadeType.DETACH)
 	@JoinColumn(name = "plant_id", referencedColumnName = "plant_id" ,insertable = false, updatable = false )
 	private Plant plant;
 		
@@ -49,7 +59,7 @@ public class User implements Serializable {
 	
 	@Column(name = "dept_id")
 	private int dept_id;
-	@ManyToOne(cascade = CascadeType.ALL)
+	@ManyToOne(cascade = CascadeType.DETACH)
 	@JoinColumn(name = "dept_id", referencedColumnName = "dept_id" ,insertable = false, updatable = false )
 	private Department dept;
 	
@@ -80,9 +90,9 @@ public class User implements Serializable {
 	@Column(name="emp_dob")
 	private String employeeDOB;
 	
-	@ManyToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+	@ManyToMany(cascade = CascadeType.DETACH, fetch = FetchType.LAZY)
     @JoinTable(name = "ehs_user_role", joinColumns = @JoinColumn(name = "emp_code", referencedColumnName = "emp_code"), inverseJoinColumns = @JoinColumn(name = "role_id", referencedColumnName = "id"))
-    private Collection<Role> roles;
+    private Collection<Role> roleList;
 
 	public User() {
 		
@@ -94,11 +104,12 @@ public class User implements Serializable {
 		this.plant_id = plant_id;
 	}
 	
-	public User(long id,long employeeCode, String employeeFname, String employeeLname) {
+	public User(long id,long employeeCode, String employeeFname, String employeeMname, String employeeLname) {
 		super();
 		this.id = id;
 		this.employeeCode = employeeCode;
 		this.employeeFname = employeeFname;
+		this.employeeMname=employeeMname;
 		this.employeeLname = employeeLname;
 	}
 	public int getEmpStatus() {
@@ -243,11 +254,15 @@ public class User implements Serializable {
 	public void setEmployeeDOB(String employeeDOB) {
 		this.employeeDOB = employeeDOB;
 	}
-	public Collection<Role> getRoles() {
-		return roles;
+
+	public Collection<Role> getRoleList() {
+		return roleList;
 	}
-	public void setRoles(Collection<Role> roles) {
-		this.roles = roles;
+
+	public void setRoleList(Collection<Role> roleList) {
+		this.roleList = roleList;
 	}
+
+	
 
 }

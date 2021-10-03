@@ -13,7 +13,11 @@
 	<version>0.0.1-SNAPSHOT</version>
 	<packaging>war</packaging>
 	<name>ehs</name>
+<<<<<<< HEAD
 	<description>Work Permit</description>
+=======
+	<description>Work permit project</description>
+>>>>>>> EHSlocal
 	<properties>
 		<java.version>1.8</java.version>
 	</properties>
