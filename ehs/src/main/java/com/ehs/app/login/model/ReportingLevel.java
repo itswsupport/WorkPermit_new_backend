@@ -13,13 +13,13 @@ public class ReportingLevel {
 
 	@Column(name="plant_id")
 	private Long plantId;
-	@ManyToOne(cascade = CascadeType.ALL)
+	@ManyToOne(cascade = CascadeType.DETACH)
 	@JoinColumn(name = "plant_id", referencedColumnName = "plant_id" ,insertable = false, updatable = false )
 	private Plant plant;
 	
 	@Column(name = "auth_id")
 	private long ptsAuthId;
-	@ManyToOne(cascade = CascadeType.ALL)
+	@ManyToOne(cascade = CascadeType.DETACH)
 	@JoinColumn(name = "auth_id", referencedColumnName = "emp_code" ,insertable = false, updatable = false )
 	User repAuth;
 

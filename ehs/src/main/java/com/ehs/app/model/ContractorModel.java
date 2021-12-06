@@ -28,7 +28,7 @@ public class ContractorModel implements Serializable
 	
 	@Column(name = "ehs_workPermit_id")
 	private long workPermitId;
-	@OneToOne(cascade = CascadeType.ALL)
+	@OneToOne(cascade = CascadeType.DETACH)
 	@JoinColumn(name = "ehs_workPermit_id", referencedColumnName = "ehs_workPermit_id" ,insertable = false, updatable = false )
 	@JsonIgnore
 	WorkPermitModel workPermitModel;

@@ -1,15 +1,12 @@
 package com.ehs.app.controller;
-
-import java.util.List;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-
 import com.ehs.app.basecontroller.BaseController;
 import com.ehs.app.bo.BaseResponseBO;
 import com.ehs.app.constants.EhsConstants;
@@ -17,9 +14,8 @@ import com.ehs.app.exception.ApplicationException;
 import com.ehs.app.message.IResponseCode;
 import com.ehs.app.message.IResponseMessage;
 import com.ehs.app.model.WorkPermitAction;
-import com.ehs.app.model.WorkPermitModel;
 import com.ehs.app.service.IPlantHeadService;
-
+@CrossOrigin(origins="*", allowedHeaders="*")
 @RestController
 public class PlantHeadController extends BaseController {
 

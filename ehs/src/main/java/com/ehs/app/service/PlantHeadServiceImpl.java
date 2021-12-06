@@ -66,9 +66,6 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 		
 		String decodedId = Integer.toString((int) workPermitAction.getEhsId());
 		String encodedId = Base64.getEncoder().encodeToString(decodedId.getBytes());
-		
-		
-		
 			Optional<WorkPermitAction> updateWorkActionStatus = workActionRepository.findByEhsIdAndEhsAction(workPermitAction.getEhsId(),0);
 			updateWorkActionStatus.get().setEhsActionDate(workPermitAction.getEhsActionDate());
 			updateWorkActionStatus.get().setEhsActionTime(workPermitAction.getEhsActionTime());
@@ -112,13 +109,13 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 		  						+"Please find your Permit to work application approved to initiate your work.\r\n"
 		  						+ "Please submit a signed copy of this document to the concerned HR person,"
 		  						+ " with necessary documents.\n\n"
-		  						+ "Click here to print the copy of work permit (https://replportal.co.in:8443/ehs/print_view?id="+encodedId+" ).\n\n"
+		  						+ "Click here to print the copy of work permit (https://replportal.co.in:8443/ui-ehs/print_view.jsp?id="+encodedId+" ).\n\n"
 		  		                +"Yours Sincerely,\n "+plantHrName;
 		  		String msgSubject = "Your Permit to work application approved to initiate your work";
 				try {    			
 					SimpleMailMessage message = new SimpleMailMessage(); 
 					message.setFrom(from);
-					message.setTo(to,"itswsupport@ruchagroup.com");
+					message.setTo(to);
 					message.setSubject(msgSubject);
 					message.setText(msgBody);
 				    emailSender.send(message);    			
@@ -144,7 +141,7 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 				try {    			
 					SimpleMailMessage message = new SimpleMailMessage(); 
 					message.setFrom(fromUser);
-					message.setTo(toUser,"itswsupport@ruchagroup.com");
+					message.setTo(toUser);
 					message.setSubject(msgSubjectUser);
 					message.setText(msgBodyUser);
 				    emailSender.send(message);    			
@@ -172,7 +169,7 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 				try {    			
 					SimpleMailMessage message = new SimpleMailMessage(); 
 					message.setFrom(fromUser);
-					message.setTo(toUser,"itswsupport@ruchagroup.com");
+					message.setTo(toUser);
 					message.setSubject(msgSubjectUser);
 					message.setText(msgBodyUser);
 				    emailSender.send(message);    			

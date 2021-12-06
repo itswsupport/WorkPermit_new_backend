@@ -1,8 +1,6 @@
 package com.ehs.app.service;
-
 import java.util.List;
 import java.util.Optional;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,7 +11,6 @@ import com.ehs.app.login.model.Role;
 import com.ehs.app.login.model.User;
 import com.ehs.app.login.repository.RoleRepository;
 import com.ehs.app.login.repository.UserRepository;
-import com.ehs.app.model.WorkMenModel;
 import com.ehs.app.model.WorkPermitAccess;
 import com.ehs.app.repository.WorkPermitSettingRepository;
 

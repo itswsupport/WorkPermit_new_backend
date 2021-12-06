@@ -32,21 +32,21 @@ public class WorkPermitAction implements Serializable {
 	
 	@Column(name = "ehs_work_permit_id")
 	private long ehsId;
-	@ManyToOne(cascade = CascadeType.ALL)
+	@ManyToOne(cascade = CascadeType.DETACH)
 	@JoinColumn(name = "ehs_work_permit_id" , referencedColumnName = "ehs_workPermit_id" ,nullable=false,insertable = false,updatable = false)
 	WorkPermitModel workPermitModel; 
 	
 	
 	@Column(name = "emp_code")
 	private long empCode;
-	@ManyToOne(cascade = CascadeType.ALL)
+	@ManyToOne(cascade = CascadeType.DETACH)
 	@JoinColumn(name="emp_code", referencedColumnName ="emp_code",insertable = false, updatable = false)
 	User user;
 
 	
 	@Column(name = "ehs_action_autho")
 	private long ehsActionAuthoId;
-	@ManyToOne(cascade = CascadeType.ALL)
+	@ManyToOne(cascade = CascadeType.DETACH)
 	@JoinColumn(name="ehs_action_autho", referencedColumnName ="emp_code",insertable = false, updatable = false)
 	User ehsactionEmpCode;
 	

@@ -33,7 +33,7 @@ public class AllHeadPlantMaster implements Serializable{
 	
 	@Column(name="plant_id")
 	private int plantId;
-	@OneToOne(cascade = CascadeType.ALL)
+	@OneToOne(cascade = CascadeType.DETACH)
 	@JoinColumn(name = "plant_id", referencedColumnName = "plant_id" ,insertable = false, updatable = false )
 	@JsonIgnore
 	Plant plant; 

@@ -40,32 +40,29 @@ public class WorkPermitModel implements Serializable
 	@OneToOne(mappedBy = "workPermitModel")
 	ContractorModel contractorModel;  
 	
-//	@OneToMany(mappedBy = "workPermitModel")
-//	Collection<WorkPermitAction> WorkPermitAction;  
-
-	@Column(name = "ehs_nature_of_work",length = 100)
+	@Column(name = "ehs_nature_of_work",length = 500)
 	private String natureOfWork;
 	
 	@Column(name = "plant_id",length = 10)
 	private int plantId;
-	@OneToOne(cascade = CascadeType.ALL)
+	@OneToOne(cascade = CascadeType.DETACH)
 	@JoinColumn(name = "plant_id", referencedColumnName = "plant_id" ,insertable = false, updatable = false )
 	Plant plant; 
 	
 	
-	@Column(name = "start_date",length = 100)
+	@Column(name = "start_date",length = 15)
 	private String startDate;
 	
-	@Column(name = "start_time",length = 100)
+	@Column(name = "start_time",length = 15)
 	private String startTime;
 	
-	@Column(name = "Expected_date_completion",length = 100)
+	@Column(name = "Expected_date_completion",length = 15)
 	private String complectionDate;
 	
-	@Column(name = "safety_Precautions",length = 50)
+	@Column(name = "safety_Precautions",length = 500)
 	private String safetyPrecaution;
 	
-	@Column(name = "protective_Equipment",length = 50)
+	@Column(name = "protective_Equipment",length = 500)
 	private String ProactiveEque;
 	
 	@Column(name = "work_permit_status",length = 5)

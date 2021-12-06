@@ -15,15 +15,15 @@ public class WorkMenModel
 	
 	@Column(name = "ehs_workPermit_id",length = 20)
 	private long workPermitID;
-	@ManyToOne(cascade = CascadeType.ALL)
+	@ManyToOne(cascade = CascadeType.DETACH)
 	@JoinColumn(name = "ehs_workPermit_id" , referencedColumnName = "ehs_workPermit_id" ,nullable=false,insertable = false,updatable = false)
 	@JsonIgnore
 	WorkPermitModel workPermitModel; 
 	
-	@Column(name = "workmen_name",length = 50)
+	@Column(name = "workmen_name",length = 200)
 	private String workmenName;
 	
-	@Column(name = "workmen_InsuranceNo",length = 50)
+	@Column(name = "workmen_InsuranceNo",length = 100)
 	private String workmenInsuranceNo;
 	
 	@Column(name = "attendance_day_1",length = 3)
