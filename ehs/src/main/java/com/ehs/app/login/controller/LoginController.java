@@ -39,14 +39,15 @@ public class LoginController extends BaseController{
 	   */
 	  
 	  @GetMapping(value = EhsConstants.IMappingConstants.LOGIN)
-		public ResponseEntity<BaseResponseBO> login(@RequestParam("emp_code") long emp_code) throws ApplicationException {
+		public ResponseEntity<BaseResponseBO> login(@RequestParam("emp_code") long emp_code,@RequestParam("emp_pass") String emp_pass) throws ApplicationException {
 	    	LoginUser loginUser = new LoginUser();	    
 			try {
 				
 				loginUser = (LoginUser) userService.loadUserByUsername(String.valueOf(emp_code));
-				if(loginUser.getPassword()==null || !loginUser.getPassword().equals(EhsConstants.ISecurityConstants.PASSWORD)) {
-					throw new UsernameNotFoundException("Invalid username or password");
-				}  
+//				boolean result = emp_pass.equals(loginUser.getPassword());
+//				if(result==false) {
+//					throw new UsernameNotFoundException("Invalid username or password");
+//				}  
 				return getResponseModel(loginUser, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
 
 			} catch (Exception e) {
