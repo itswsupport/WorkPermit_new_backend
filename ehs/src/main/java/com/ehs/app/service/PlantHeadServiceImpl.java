@@ -7,6 +7,7 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.ehs.app.baseservice.BaseService;
@@ -22,7 +23,7 @@ import com.ehs.app.repository.ContractorDetailsRepository;
 import com.ehs.app.repository.PlantHeadActionRepository;
 import com.ehs.app.repository.WorkActionRepository;
 import com.ehs.app.repository.WorkPermitRepository;
-
+@EnableAsync
 @Service
 @Transactional(rollbackFor = {ApplicationException.class, Exception.class })
 public class PlantHeadServiceImpl extends BaseService implements IPlantHeadService {
@@ -47,6 +48,9 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 	
 	@Autowired
 	AllHeadPlantRepository allHeadPlantRepository;
+	
+	@Autowired
+	MailService mailService;
 	
 	@Override
 	public Object getPlantHeadPendingList(int ehs_action,long ehs_action_autho) throws ApplicationException, Exception {
@@ -103,80 +107,58 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 			
 			if(workPermitAction.getEhsAction()==1) {
 				//Mail to user 
-		  		String from = "no-reply@rucha.co.in";
-		  		String to = contractorEmail;
-		  		String msgBody = "Dear Mr. "+contractornm+".\n"
-		  						+"Please find your Permit to work application approved to initiate your work.\r\n"
-		  						+ "Please submit a signed copy of this document to the concerned HR person,"
-		  						+ " with necessary documents.\n\n"
-		  						+ "Click here to print the copy of work permit (https://replportal.co.in:8443/ui-ehs/print_view.jsp?id="+encodedId+" ).\n\n"
-		  		                +"Yours Sincerely,\n "+plantHrName;
-		  		String msgSubject = "Your Permit to work application approved to initiate your work";
-				try {    			
-					SimpleMailMessage message = new SimpleMailMessage(); 
-					message.setFrom(from);
-					message.setTo(to);
-					message.setSubject(msgSubject);
-					message.setText(msgBody);
-				    emailSender.send(message);    			
-				}     		
-				catch (Exception e) {
-					throw new RuntimeException(e);
-			}
-		
+				
+				String to = contractorEmail;
+				String cc = null;
+				String[] emailIds = {};
+				String msgBody = "<div><p>Dear Mr. "+contractornm+",</p> "
+								+ "<p>Please find your Permit to work application approved to initiate your work."
+								+ "Please submit a signed copy of this document to the concerned HR person, with necessary documents.</p>"
+								+ "<p>Click here to print the copy of work permit (<a href='https://replportal.co.in:8443/ui-ehs/print_view.jsp?id=" + encodedId + "'>Click Here </a> ).</p>"
+								+ "<p>Yours Sincerely,<br>"+plantHrName+" ).</p>"
+								+ "</div>";
+		  		String msgSubject = "Your Permit to work application approved to initiate your work.";
+		  		mailService.sendMail(to, cc, emailIds, msgBody, msgSubject);
 		
 				//Mail to user 
-		  		String fromUser = "no-reply@rucha.co.in";
 		  		String toUser = EmpEmail;
-		  		String msgBodyUser = "Dear "+EmpName+" \n"
-		  						+"Your PTW application is approved by Plant Head. \n"
-		  						+"Work permit details are as below : \n"
-		  						+ "Nature of work : "+updateWorkPermitStatus.get().getNatureOfWork()+"\n"
-		  						+ "Start date & Time : "+updateWorkPermitStatus.get().getStartDate()+"	"+updateWorkPermitStatus.get().getStartTime()+"\n"
-		  						+ "Expected Date Of Completion : "+updateWorkPermitStatus.get().getComplectionDate()+"\n"
-		  						+ "Contractor Name : "+contractornm+"\n\n"
-		  						+ "Kindly visit ( https://www.rucha.co.in/portal ).\n\n"
-		  		                +"Yours Sincerely,\n "+plantHrName;
-		  		String msgSubjectUser = "Your PTW application is approved by Plant Head";
-				try {    			
-					SimpleMailMessage message = new SimpleMailMessage(); 
-					message.setFrom(fromUser);
-					message.setTo(toUser);
-					message.setSubject(msgSubjectUser);
-					message.setText(msgBodyUser);
-				    emailSender.send(message);    			
-				}     		
-				catch (Exception e) {
-					throw new RuntimeException(e);
-				}
+				String ccUser = null;
+				String[] emailIdsUser = {};
+				String msgBodyUser = "<div><p>Dear "+EmpName+",</p> "
+								+ "<p>Your PTW application is approved by Plant Head.</p>"
+								+ "<p>Work permit details are as below :</p>"
+								+ "<ol>"
+								+ "<li><b>Nature of work </b>: "+updateWorkPermitStatus.get().getNatureOfWork()+"</li>"
+								+ "<li><b>Start date & Time </b>: "+updateWorkPermitStatus.get().getStartDate()+"	"+updateWorkPermitStatus.get().getStartTime()+"</li>"
+								+ "<li><b>Expected Date Of Completion</b>: "+updateWorkPermitStatus.get().getComplectionDate()+"</li>"
+								+ "<li><b>Contractor Name</b>: "+contractornm+"</li>"
+								+ "</ol>"
+								+ "<p>Kindly visit ( <a href='https://www.rucha.co.in/portal'>https://www.rucha.co.in/portal</a> ).</p>"
+								+ "<p><b>Yours Sincerely</b><br>"+plantHrName+"</p></div>";
+		  		String msgSubjectUser = "Your PTW application is approved by Plant Head.";
+		  		mailService.sendMail(toUser, ccUser, emailIdsUser, msgBodyUser, msgSubjectUser);
 			}
 			else
 			{
 				
 				//Mail to user 
-		  		String fromUser = "no-reply@rucha.co.in";
-		  		String toUser = EmpEmail;
-		  		String msgBodyUser = "Dear "+EmpName+" \n"
-		  						+"Your PTW application is rejected by Plant Head. \n"
-		  						+"Work permit details are as below : \n"
-		  						+ "Nature of work : "+updateWorkPermitStatus.get().getNatureOfWork()+"\n"
-		  						+ "Start date & Time : "+updateWorkPermitStatus.get().getStartDate()+"	"+updateWorkPermitStatus.get().getStartTime()+"\n"
-		  						+ "Expected Date Of Completion : "+updateWorkPermitStatus.get().getComplectionDate()+"\n"
-		  						+ "Contractor Name : "+contractornm+"\n\n"
-		  						+ "Kindly visit ( https://www.rucha.co.in/portal ).\n\n"
-		  		                +"Yours Sincerely,\n "+plantHrName;
-		  		String msgSubjectUser = "Your PTW application is rejected by Plant Head";
-				try {    			
-					SimpleMailMessage message = new SimpleMailMessage(); 
-					message.setFrom(fromUser);
-					message.setTo(toUser);
-					message.setSubject(msgSubjectUser);
-					message.setText(msgBodyUser);
-				    emailSender.send(message);    			
-				}     		
-				catch (Exception e) {
-					throw new RuntimeException(e);
-				}
+				String toUser = EmpEmail;
+				String ccUser = null;
+				String[] emailIdsUser = {};
+				String msgBodyUser = "<div><p>Dear "+EmpName+",</p> "
+								+ "<p>Your PTW application is rejected by Plant Head.</p>"
+								+ "<p>Work permit details are as below :</p>"
+								+ "<ol>"
+								+ "<li><b>Nature of work </b>: "+updateWorkPermitStatus.get().getNatureOfWork()+"</li>"
+								+ "<li><b>Start date & Time </b>: "+updateWorkPermitStatus.get().getStartDate()+"	"+updateWorkPermitStatus.get().getStartTime()+"</li>"
+								+ "<li><b>Expected Date Of Completion</b>: "+updateWorkPermitStatus.get().getComplectionDate()+"</li>"
+								+ "<li><b>Contractor Name</b>: "+contractornm+"</li>"
+								+ "</ol>"
+								+ "<p>Kindly visit ( https://www.rucha.co.in/portal ).</p>"
+								+ "<p><b>Yours Sincerely</b><br>"+plantHrName+"</p></div>";
+		  		String msgSubjectUser = "Your PTW application is rejected by Plant Head.";
+		  		mailService.sendMail(toUser, ccUser, emailIdsUser, msgBodyUser, msgSubjectUser);
+		  		
 			}
 		
 	}

@@ -44,10 +44,10 @@ public class LoginController extends BaseController{
 			try {
 				
 				loginUser = (LoginUser) userService.loadUserByUsername(String.valueOf(emp_code));
-//				boolean result = emp_pass.equals(loginUser.getPassword());
-//				if(result==false) {
-//					throw new UsernameNotFoundException("Invalid username or password");
-//				}  
+				boolean result = emp_pass.equals(loginUser.getPassword());
+				if(result==false) {
+					throw new UsernameNotFoundException("Invalid username or password");
+				}  
 				return getResponseModel(loginUser, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
 
 			} catch (Exception e) {
