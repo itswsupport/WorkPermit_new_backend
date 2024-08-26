@@ -34,6 +34,9 @@ public interface IResponseMessage {
 	String WORKPERMIT_REQUEST_REJECT_SUCCESSFULLY = "Work Permit Request Reject Successfully.";
 	String ATTENDANCE_UPDATE_SUCCESSFULLY = "Attendance Updated SuccessFully.";
 	String LOGIN_ACCESS_UPDATED_SUCCESSFULLY = "Login Update Successfully.";
+	String WORK_PERMIT_FILE_UPLOAD_SUCCESSFULLY = "Work Permit File Upload SuccessFully";
+	String WORK_PERMIT_FILE_DELETED_SUCCESSFULLY = "Work Permit File Deleted Successfully";
+	String WORK_PERMIT_CLOSER_SUCCESSFULLY = "Work Permit Closed Successfully";
 
 
 }

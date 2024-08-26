@@ -31,6 +31,7 @@ public class UserServiceImpl implements UserService {
 	public LoginUser loadUserByUsername(String emp_code) throws UsernameNotFoundException 
 	{
 		Optional<User> user =  userRepository.findByEmployeeCode(Long.parseLong(emp_code));
+		System.out.println(Long.parseLong(emp_code)+" EMP Code User");
 		 if (user.isPresent()){
 			 LoginUser loginUser = new LoginUser();
 			 loginUser.setUsername(String.valueOf(user.get().getEmployeeCode()));

@@ -2,6 +2,8 @@ package com.ehs.app.service;
 
 import java.util.List;
 
+import org.springframework.web.multipart.MultipartFile;
+
 import com.ehs.app.exception.ApplicationException;
 import com.ehs.app.model.BasicDetailModel;
 import com.ehs.app.model.WorkMenModel;
@@ -31,6 +33,14 @@ public interface IWorkPermitService
 	WorkMenModel fetchWorkMenAttendanceById(long id)throws ApplicationException, Exception;
 
 	Object getPiaChartCount(long emp_code)throws ApplicationException, Exception;
+
+	void deleteWorkPermitFileData(long workPermitId)throws ApplicationException, Exception;
+
+	void uploadWorkPermitFile(MultipartFile attachmentFile, WorkPermitModel workPermitModel)throws ApplicationException, Exception;
+
+	void updateWorkPermitData(long workPermitId,WorkPermitModel workPermitmodel)throws ApplicationException, Exception;
+
+	void workPermitMailSend()throws ApplicationException, Exception;
 
 
 

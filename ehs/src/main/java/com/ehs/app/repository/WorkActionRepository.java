@@ -12,4 +12,6 @@ public interface WorkActionRepository extends JpaRepository<WorkPermitAction , L
 
 	Optional<WorkPermitAction> findByEhsIdAndEhsAction(@Param("ehsId")long ehsId, @Param("ehsAction")int ehsAction);
 
+	Optional<WorkPermitAction> findByEhsId(long workPermitId);
+
 }

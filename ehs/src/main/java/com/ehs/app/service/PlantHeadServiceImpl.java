@@ -76,9 +76,23 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 			updateWorkActionStatus.get().setEhsAction(workPermitAction.getEhsAction());
 			updateWorkActionStatus.get().setEhsComment(workPermitAction.getEhsComment());
 			workActionRepository.save(updateWorkActionStatus.get());
+			//user entry  for closer in action grid
+			WorkPermitAction action = new WorkPermitAction();
+			action.setEhsId(workPermitAction.getEhsId());
+			action.setEmpCode(updateWorkActionStatus.get().getEmpCode());
+			action.setEhsActionAuthoId(updateWorkActionStatus.get().getEmpCode());
+			action.setEhsAction(0);
+			action.setEhsActionDate(workPermitAction.getEhsActionDate());
+			action.setEhsActionTime(workPermitAction.getEhsActionTime());
+			workActionRepository.save(action);
 			
 			Optional<WorkPermitModel> updateWorkPermitStatus = workPermitRepository.findById(workPermitAction.getEhsId());
-			updateWorkPermitStatus.get().setWorkPermitStatus(workPermitAction.getEhsAction());
+			if(workPermitAction.getEhsAction()==2) {
+				updateWorkPermitStatus.get().setWorkPermitStatus(2);
+			}else {
+				//Pending at user login for closer
+			updateWorkPermitStatus.get().setWorkPermitStatus(4);
+			}
 			workPermitRepository.save(updateWorkPermitStatus.get());
 		
 			/**
@@ -118,7 +132,7 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 								+ "<p>Yours Sincerely,<br>"+plantHrName+" ).</p>"
 								+ "</div>";
 		  		String msgSubject = "Your Permit to work application approved to initiate your work.";
-		  		mailService.sendMail(to, cc, emailIds, msgBody, msgSubject);
+		  	//	mailService.sendMail(to, cc, emailIds, msgBody, msgSubject);
 		
 				//Mail to user 
 		  		String toUser = EmpEmail;
@@ -136,7 +150,7 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 								+ "<p>Kindly visit ( <a href='https://www.rucha.co.in/portal'>https://www.rucha.co.in/portal</a> ).</p>"
 								+ "<p><b>Yours Sincerely</b><br>"+plantHrName+"</p></div>";
 		  		String msgSubjectUser = "Your PTW application is approved by Plant Head.";
-		  		mailService.sendMail(toUser, ccUser, emailIdsUser, msgBodyUser, msgSubjectUser);
+		  	//	mailService.sendMail(toUser, ccUser, emailIdsUser, msgBodyUser, msgSubjectUser);
 			}
 			else
 			{
@@ -157,7 +171,7 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 								+ "<p>Kindly visit ( https://www.rucha.co.in/portal ).</p>"
 								+ "<p><b>Yours Sincerely</b><br>"+plantHrName+"</p></div>";
 		  		String msgSubjectUser = "Your PTW application is rejected by Plant Head.";
-		  		mailService.sendMail(toUser, ccUser, emailIdsUser, msgBodyUser, msgSubjectUser);
+		  	//	mailService.sendMail(toUser, ccUser, emailIdsUser, msgBodyUser, msgSubjectUser);
 		  		
 			}
 		

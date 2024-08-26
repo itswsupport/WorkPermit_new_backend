@@ -1,13 +1,24 @@
 package com.ehs.app.controller;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.InputStreamResource;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
+
 import com.ehs.app.basecontroller.BaseController;
 import com.ehs.app.bo.BaseResponseBO;
 import com.ehs.app.constants.EhsConstants;
@@ -252,7 +263,103 @@ public class WorkPermitController extends BaseController
 					return getResponseModel(null, IResponseCode.SERVER_ERROR, IResponseMessage.SERVER_ERROR, null);
 				}
 			}
+			//Upload other file
+			//Author:AB 2024-8-20
+			@PostMapping(value = EhsConstants.IMappingConstants.WORK_PERMIT + EhsConstants.IMappingConstants.UPLOAD + EhsConstants.IMappingConstants.FILE)
+			@ResponseBody
+			public ResponseEntity<BaseResponseBO> uploadWorkPermitFile(WorkPermitModel workPermitModel,
+					@RequestParam(value="otherfile" , required = false) MultipartFile AttachmentFile) throws ApplicationException, IOException {
+				try {
+					    workPermitservice.uploadWorkPermitFile(AttachmentFile,workPermitModel);
+						return getResponseModel(null, IResponseCode.SUCCESS, IResponseMessage.WORK_PERMIT_FILE_UPLOAD_SUCCESSFULLY,null);	   
+					}
+				catch (ApplicationException e) {
+					e.printStackTrace();
+					return getResponseModel(null, e.getCode(), e.getMessage(), null);
+				}catch(Exception e) {
+						e.printStackTrace();
+						return getResponseModel(null, IResponseCode.SERVER_ERROR, IResponseMessage.SERVER_ERROR, null);
+					}		
+			}
+			//Delete the costing quotation file
+			//Author:AB 2024-8-20
+			@GetMapping(value = EhsConstants.IMappingConstants.WORK_PERMIT + EhsConstants.IMappingConstants.FILE + EhsConstants.IMappingConstants.DELETE)
+			public ResponseEntity<BaseResponseBO> deleteWorkPermitFileData(@RequestParam("workPermitId") long workPermitId) {
+				try {
+					workPermitservice.deleteWorkPermitFileData(workPermitId);	          
+					return getResponseModel(null, IResponseCode.SUCCESS, IResponseMessage.WORK_PERMIT_FILE_DELETED_SUCCESSFULLY, null);
+						
+				} catch (ApplicationException e) {
+					e.printStackTrace();
+					return getResponseModel(null, e.getCode(), e.getMessage(), null);
+				} catch (Exception e) {
+					e.printStackTrace();
+					return getResponseModel(null, IResponseCode.SERVER_ERROR, IResponseMessage.SERVER_ERROR, null);
+				}
+			}
 			
+			/**
+			 * SALES PRICE QUOTAION  download
+			 * 2023-5-13
+			 * @return
+			 */
+			@GetMapping(value = "/ehsFileDownload/file")
+			public ResponseEntity<Object> fileDownloadForCosting(@RequestParam("file_name") String file_name,@RequestParam("file_path") String file_path) throws ApplicationException, Exception{
+				try {
+		            String filePath = file_path;
+		            File file = new File(filePath);
+		            InputStreamResource resource = new InputStreamResource(new FileInputStream(filePath));
+		            String extension=file_name.substring(file_name.lastIndexOf("."));
+		            if(extension.equals(".pdf")) {
+		            	return ResponseEntity.ok()
+		    	            	.contentLength(file.length())
+		    			        .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + file.getName() + "\"")
+		    			        .contentType(MediaType.parseMediaType("application/pdf"))
+		    			        .body(resource);
+		            }else {
+		            	return ResponseEntity.ok()
+		    	            	.contentLength(file.length())
+		    			        .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + file.getName() + "\"")
+		    			        .body(resource);
+		            }
+				}catch(Exception ex) {
+					ex.getMessage();
+				}
+				return null;
+			}	
 			
+			//update the work permit add comment and update the status
+			//Author:AB 2024-8-22
+			@PutMapping(value = EhsConstants.IMappingConstants.WORK_PERMIT + EhsConstants.IMappingConstants.UPDATE)
+			public ResponseEntity<BaseResponseBO> updateWorkPermitData(@RequestParam("workPermitId") long workPermitId,WorkPermitModel workPermitmodel) {
+				try {
+					workPermitservice.updateWorkPermitData(workPermitId,workPermitmodel);	          
+					return getResponseModel(null, IResponseCode.SUCCESS, IResponseMessage.WORK_PERMIT_CLOSER_SUCCESSFULLY, null);
+						
+				} catch (ApplicationException e) {
+					e.printStackTrace();
+					return getResponseModel(null, e.getCode(), e.getMessage(), null);
+				} catch (Exception e) {
+					e.printStackTrace();
+					return getResponseModel(null, IResponseCode.SERVER_ERROR, IResponseMessage.SERVER_ERROR, null);
+				}
+			}
 			
+			//Work permit mail send automatically 
+			//Author:AB 2024-8-26
+//			@GetMapping(value = EhsConstants.IMappingConstants.WORK_PERMIT + EhsConstants.IMappingConstants.MAIL)
+			@Scheduled(cron="00 50 15 * * *",zone="Asia/Calcutta")
+			public ResponseEntity<BaseResponseBO> workPermitMailSend() {
+				try {
+					 workPermitservice.workPermitMailSend();          
+					return getResponseModel(null, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
+				
+				} catch (ApplicationException e) {
+					e.printStackTrace();
+					return getResponseModel(null, e.getCode(), e.getMessage(), null);
+				} catch (Exception e) {
+					e.printStackTrace();
+					return getResponseModel(null, IResponseCode.SERVER_ERROR, IResponseMessage.SERVER_ERROR, null);
+				}
+			}
 }

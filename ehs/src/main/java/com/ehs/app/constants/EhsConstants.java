@@ -80,6 +80,10 @@ public interface EhsConstants {
 		String EMP = "/emp";
 		String ROLES = "/roles";
 		String LOGINACCESSBYID = "/loginAccessById";
+		String WORK_PERMIT = "/work_permit";
+		String FILE = "/file";
+		String UPLOAD = "/upload";
+		String MAIL = "/mail";
 		
 	}
 	public interface ISecurityConstants{
@@ -88,5 +92,10 @@ public interface EhsConstants {
 	public interface IRequestParamConstants{
 		 public String PAGE = "page";
 		 public String LIMIT = "limit";	
+	}
+	public interface IFileConstants{
+
+		String UPLOAD_PATH_COSTING_QUOTATION = "/upload/ehs/closerAttachment";
+		
 	}
 }
