@@ -72,9 +72,23 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 			updateWorkActionStatus.get().setEhsAction(workPermitAction.getEhsAction());
 			updateWorkActionStatus.get().setEhsComment(workPermitAction.getEhsComment());
 			workActionRepository.save(updateWorkActionStatus.get());
+			//user entry  for closer in action grid
+			WorkPermitAction action = new WorkPermitAction();
+			action.setEhsId(workPermitAction.getEhsId());
+			action.setEmpCode(updateWorkActionStatus.get().getEmpCode());
+			action.setEhsActionAuthoId(updateWorkActionStatus.get().getEmpCode());
+			action.setEhsAction(0);
+			action.setEhsActionDate(workPermitAction.getEhsActionDate());
+			action.setEhsActionTime(workPermitAction.getEhsActionTime());
+			workActionRepository.save(action);
 			
 			Optional<WorkPermitModel> updateWorkPermitStatus = workPermitRepository.findById(workPermitAction.getEhsId());
-			updateWorkPermitStatus.get().setWorkPermitStatus(workPermitAction.getEhsAction());
+			if(workPermitAction.getEhsAction()==2) {
+				updateWorkPermitStatus.get().setWorkPermitStatus(2);
+			}else {
+				//Pending at user login for closer
+			updateWorkPermitStatus.get().setWorkPermitStatus(4);
+			}
 			workPermitRepository.save(updateWorkPermitStatus.get());
 		
 			/**
@@ -118,7 +132,7 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 					message.setTo(to);
 					message.setSubject(msgSubject);
 					message.setText(msgBody);
-				    emailSender.send(message);    			
+//				    emailSender.send(message);    			
 				}     		
 				catch (Exception e) {
 					throw new RuntimeException(e);
@@ -144,7 +158,7 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 					message.setTo(toUser);
 					message.setSubject(msgSubjectUser);
 					message.setText(msgBodyUser);
-				    emailSender.send(message);    			
+//				    emailSender.send(message);    			
 				}     		
 				catch (Exception e) {
 					throw new RuntimeException(e);
@@ -172,7 +186,7 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 					message.setTo(toUser);
 					message.setSubject(msgSubjectUser);
 					message.setText(msgBodyUser);
-				    emailSender.send(message);    			
+//				    emailSender.send(message);    			
 				}     		
 				catch (Exception e) {
 					throw new RuntimeException(e);

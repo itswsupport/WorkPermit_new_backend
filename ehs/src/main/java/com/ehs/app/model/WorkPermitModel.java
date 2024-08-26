@@ -74,6 +74,12 @@ public class WorkPermitModel implements Serializable
 	@Column(name = "ehs_reg_time",length = 20)
 	private String regTime;
 	
+	@Column(name = "ehs_txt_comment")
+	private String userComment;
+	
+	@Column(name = "ehs_attachment")
+	private String ehsAttachment;
+	
 	@Column(name = "ehs_reg_by",length = 15)
 	private long regBy;
 
@@ -199,5 +205,20 @@ public class WorkPermitModel implements Serializable
 		this.workMenModelList = workMenModelList;
 	}
 
+	public String getUserComment() {
+		return userComment;
+	}
+
+	public void setUserComment(String userComment) {
+		this.userComment = userComment;
+	}
+
+	public String getEhsAttachment() {
+		return ehsAttachment;
+	}
+
+	public void setEhsAttachment(String ehsAttachment) {
+		this.ehsAttachment = ehsAttachment;
+	}
 	
 }

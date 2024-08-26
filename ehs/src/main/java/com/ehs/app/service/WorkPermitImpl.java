@@ -1,12 +1,27 @@
 package com.ehs.app.service;
+import java.io.File;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Optional;
+
+import org.apache.commons.io.FilenameUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
+
 import com.ehs.app.baseservice.BaseService;
+import com.ehs.app.constants.EhsConstants;
 import com.ehs.app.dao.EhsDao;
 import com.ehs.app.exception.ApplicationException;
 import com.ehs.app.login.model.User;
@@ -206,7 +221,7 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 				message.setTo(to);
 				message.setSubject(msgSubject);
 				message.setText(msgBody);
-			    emailSender.send(message);    			
+//			    emailSender.send(message);    			
 			}     		
 			catch (Exception e) {
 				throw new RuntimeException(e);
@@ -308,6 +323,130 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 		List<WorkPermitModel> piaChartCountList = (List<WorkPermitModel>) workRepository.findByRegBy(emp_code);
 		return piaChartCountList;
 	}
+	@Override
+	public void deleteWorkPermitFileData(long workPermitId) throws ApplicationException, Exception {
+		Optional<WorkPermitModel>workPermitExist=workRepository.findById(workPermitId);
+		Path workPermitFilePath = Paths.get(workPermitExist.get().getEhsAttachment());
+		Files.delete(workPermitFilePath);
+		workPermitExist.get().setEhsAttachment(null);
+		workRepository.save(workPermitExist.get());		
+	}
+	@Override
+	public void uploadWorkPermitFile(MultipartFile attachmentFile, WorkPermitModel workPermitModel)
+			throws ApplicationException, Exception {
+		String path= EhsConstants.IFileConstants.UPLOAD_PATH_COSTING_QUOTATION + "/"+ workPermitModel.getId() + "/";
+		Optional<WorkPermitModel> workPermitUpdate = workRepository.findById(workPermitModel.getId());
+		if(!attachmentFile.getOriginalFilename().isEmpty())
+            {
+                String fileName = attachmentFile.getOriginalFilename();
+                String extension = FilenameUtils.getExtension(fileName);
+                String baseName=FilenameUtils.getBaseName(fileName);
+                baseName = baseName.replaceAll("[^a-zA-Z0-9]", " ");
+                fileName = baseName + "." + extension;
+                workPermitUpdate.get().setEhsAttachment(path+fileName);
+                InputStream is = attachmentFile.getInputStream();
+                File file = new File(path);
+                file.setReadable(true, false);
+                file.setExecutable(true, false);
+                file.setWritable(true, false);
+                if(!file.exists()) {
+                file.mkdirs();
+                }
+                file.setReadable(true, false);
+                file.setExecutable(true, false);
+                file.setWritable(true, false);
+                Files.copy(is, Paths.get(path + fileName), StandardCopyOption.REPLACE_EXISTING);
+                is.close();
+            }
+		
+		
+	}
+	@Override
+	public void updateWorkPermitData(long workPermitId,WorkPermitModel workPermitmodel) throws ApplicationException, Exception {
+		Optional<WorkPermitModel>workPermitUpdate=workRepository.findById(workPermitId);
+		workPermitUpdate.get().setWorkPermitStatus(1);
+		workPermitUpdate.get().setUserComment(workPermitmodel.getUserComment());
+		workRepository.save(workPermitUpdate.get());
+		Optional<WorkPermitAction>workPermitActionUpdate=workActionRepository.findByEhsIdAndEhsAction(workPermitId,0);
+		workPermitActionUpdate.get().setEhsAction(1);
+		workPermitActionUpdate.get().setEhsActionDate(workPermitmodel.getRegDate());
+		workPermitActionUpdate.get().setEhsActionTime(workPermitmodel.getRegTime());
+		workPermitActionUpdate.get().setEhsComment(workPermitmodel.getUserComment());
+		workActionRepository.save(workPermitActionUpdate.get());
+	}
+	
+	@Override
+	public void workPermitMailSend() throws ApplicationException, Exception {
+		List<WorkPermitModel>workPermitModelSend=workRepository.findByWorkPermitStatus(4);
+			for(int i=0;i<workPermitModelSend.size();i++) {
+				String dateString1 = workPermitModelSend.get(i).getComplectionDate();
+				 String dateString =dateString1.trim();
+				DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+		        LocalDate specificDate = LocalDate.parse(dateString, formatter);
+				LocalDate today = LocalDate.now();
+				long daysBetween = ChronoUnit.DAYS.between(specificDate, today);
+				Optional<User> userMail = userRepository.findByEmployeeCode(workPermitModelSend.get(i).getRegBy());
+				String sendUserMail=userMail.get().getEmployeeEmail();
+				if(daysBetween>2) {
+					String from = "no-reply@rucha.co.in";
+			  		String to = "itswsupport@ruchagroup.com";
+			  		String msgBody = "Dear Sir / Ma'am,"+".\n"
+			  						+"The work permit request generated by "+sendUserMail+" and pending at your login for closer.\n"
+			  						+"Work permit details are as below : \n\n"
+			  						+ "Nature of work : "+workPermitModelSend.get(i).getNatureOfWork()+"\n"
+			  						+ "Start date & Time : "+workPermitModelSend.get(i).getStartDate()+"	"+workPermitModelSend.get(i).getStartTime()+"\n"
+			  						+ "Expected Date Of Completion : "+workPermitModelSend.get(i).getComplectionDate()+"\n"
+			  						+ "Kindly visit ( https://www.rucha.co.in/portal ).\n\n";
+			  		String msgSubject = "Pending Work Permit Request For Closer "+sendUserMail;
+					try {    			
+						SimpleMailMessage message = new SimpleMailMessage(); 
+						message.setFrom(from);
+						message.setTo(to);
+						message.setSubject(msgSubject);
+						message.setText(msgBody);
+					    emailSender.send(message);    			
+					}     		
+					catch (Exception e) {
+						throw new RuntimeException(e);
+					}
+//					System.out.println("<><<>work permit date1111111111111"+workPermitModelSend.get(i).getComplectionDate());
+				}
+//				System.out.println("<><<>work permit date"+workPermitModelSend.get(i).getComplectionDate());
+			}
+		
+	}
+//	@Override
+//	public void workPermitMailSend(WorkPermitModel workPermitModel) throws ApplicationException, Exception {
+//	    List<WorkPermitModel> workPermitModelSend = workRepository.findByWorkPermitStatus(4);
+//	    System.out.println("workPermitModelSend size: " + workPermitModelSend.size());
+//	    
+//	    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+//	    LocalDate today = LocalDate.now();
+//	    
+//	    for (WorkPermitModel permit : workPermitModelSend) {
+//	        String dateString = permit.getComplectionDate().trim();  // Trim any extra whitespace
+//	        System.out.println("Date string: " + dateString);
+//	        
+//	        try {
+//	            // Parse the date string
+//	            LocalDate specificDate = LocalDate.parse(dateString, formatter);
+//	            System.out.println("Parsed date: " + specificDate);
+//	            
+//	            // Calculate the number of days between today and the completion date
+//	            long daysBetween = ChronoUnit.DAYS.between(specificDate, today);
+//	            
+//	            // If the difference is greater than 2 days, process accordingly
+//	            if (daysBetween > 2) {
+//	                System.out.println("Work permit date (overdue): " + permit.getComplectionDate());
+//	                // Here you can implement the logic to send an email if needed
+//	            }
+//	        } catch (DateTimeParseException e) {
+//	            System.err.println("Failed to parse date string '" + dateString + "': " + e.getMessage());
+//	            // Handle the error, e.g., log it or notify the user
+//	        }
+//	    }
+//	}
+
 	
 
 }
