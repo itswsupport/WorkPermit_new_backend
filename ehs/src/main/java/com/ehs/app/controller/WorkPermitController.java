@@ -348,7 +348,7 @@ public class WorkPermitController extends BaseController
 			//Work permit mail send automatically 
 			//Author:AB 2024-8-26
 //			@GetMapping(value = EhsConstants.IMappingConstants.WORK_PERMIT + EhsConstants.IMappingConstants.MAIL)
-			@Scheduled(cron="00 50 15 * * *",zone="Asia/Calcutta")
+			@Scheduled(cron="00 00 7 * * *",zone="Asia/Calcutta")
 			public ResponseEntity<BaseResponseBO> workPermitMailSend() {
 				try {
 					 workPermitservice.workPermitMailSend();          

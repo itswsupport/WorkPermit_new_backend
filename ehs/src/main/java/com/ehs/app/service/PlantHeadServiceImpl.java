@@ -132,7 +132,7 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 								+ "<p>Yours Sincerely,<br>"+plantHrName+" ).</p>"
 								+ "</div>";
 		  		String msgSubject = "Your Permit to work application approved to initiate your work.";
-		  	//	mailService.sendMail(to, cc, emailIds, msgBody, msgSubject);
+		  		mailService.sendMail(to, cc, emailIds, msgBody, msgSubject);
 		
 				//Mail to user 
 		  		String toUser = EmpEmail;
@@ -150,7 +150,7 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 								+ "<p>Kindly visit ( <a href='https://www.rucha.co.in/portal'>https://www.rucha.co.in/portal</a> ).</p>"
 								+ "<p><b>Yours Sincerely</b><br>"+plantHrName+"</p></div>";
 		  		String msgSubjectUser = "Your PTW application is approved by Plant Head.";
-		  	//	mailService.sendMail(toUser, ccUser, emailIdsUser, msgBodyUser, msgSubjectUser);
+		  		mailService.sendMail(toUser, ccUser, emailIdsUser, msgBodyUser, msgSubjectUser);
 			}
 			else
 			{
@@ -171,7 +171,7 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 								+ "<p>Kindly visit ( https://www.rucha.co.in/portal ).</p>"
 								+ "<p><b>Yours Sincerely</b><br>"+plantHrName+"</p></div>";
 		  		String msgSubjectUser = "Your PTW application is rejected by Plant Head.";
-		  	//	mailService.sendMail(toUser, ccUser, emailIdsUser, msgBodyUser, msgSubjectUser);
+		  		mailService.sendMail(toUser, ccUser, emailIdsUser, msgBodyUser, msgSubjectUser);
 		  		
 			}
 		
