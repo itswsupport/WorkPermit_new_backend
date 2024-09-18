@@ -14,21 +14,6 @@ public interface EhsConstants {
 	
 	public interface IURLConstants{
 		
-//		public String HOME = "/home";
-//		String LOGIN_CHECK = "/ehs_login_check";
-//		String WORKPERMITFORM = "/workPermitForm";
-//		String WORKPERMITVIEW = "/workPermitView";
-//		String USERDASHBOARD2 = "/ehs_UserDashboard"; 
-//		String USERPENDINGREQTBL = "/ehs_userPendingReqTbl"; 
-//		String USERAPPROVEREQTBL = "/ehs_userApproveReqTbl";
-//		String USERREJECTEDREQTBL = "/ehs_userRejectedReqTbl";
-		//String WORKPERMITPENDINGVIEW = "/workPermitPendingView";
-		//String PLANTHEAD = "/plantHead_Dashboard";
-//		public String PLANTHEADPENDINGVIEW = "plantHeadPendingView";
-//		public String ACCESS_DENIED = "access_denied";
-//		public String WORKPERIMITUSERAPPROVEVIEW = "/workPermitUserApproveView";
-//		public String SENDCONTRACTOREMAIL = "/print_view";
-		
 		public String HOME = "/home";
 		String LOGIN_CHECK = "/ehs_login_check";
 		String WORKPERMITFORM = "/workPermitForm";

@@ -1,5 +1,6 @@
 package com.ehs.app.service;
 
+import java.util.ArrayList;
 import java.util.Base64;
 import java.util.List;
 import java.util.Optional;
@@ -116,6 +117,8 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 			AllHeadPlantMaster allHeadPlantMaster = allHeadPlantRepository.findByPlantId(updateWorkPermitStatus.get().getPlantId());
 			
 			Optional<User> fetchPlantHeadEmail = userRepository.findByEmployeeCode(allHeadPlantMaster.getPlantHeadId());
+			Optional<User> fetchPlantHrEmail = userRepository.findByEmployeeCode(allHeadPlantMaster.getPlantHrId());
+			Optional<User> fetchPlantSeftyEmail = userRepository.findByEmployeeCode(allHeadPlantMaster.getSafetyOfficerCoo());
 			String plantHrEmail=fetchPlantHeadEmail.get().getEmployeeEmail();
 			String plantHrName=fetchPlantHeadEmail.get().getEmployeeFname()+"  "+fetchPlantHeadEmail.get().getEmployeeLname();
 			
@@ -125,6 +128,7 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 				String to = contractorEmail;
 				String cc = null;
 				String[] emailIds = {};
+				
 				String msgBody = "<div><p>Dear Mr. "+contractornm+",</p> "
 								+ "<p>Please find your Permit to work application approved to initiate your work."
 								+ "Please submit a signed copy of this document to the concerned HR person, with necessary documents.</p>"
@@ -135,11 +139,16 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 		  		mailService.sendMail(to, cc, emailIds, msgBody, msgSubject);
 		
 				//Mail to user 
-		  		String toUser = EmpEmail;
+		  		ArrayList<String> emailList = new ArrayList<>();
+				emailList.add(EmpEmail);
+				emailList.add(fetchPlantHrEmail.get().getEmployeeEmail());
+				emailList.add(fetchPlantSeftyEmail.get().getEmployeeEmail());
+				
+		  		String toUser = null;
 				String ccUser = null;
-				String[] emailIdsUser = {};
-				String msgBodyUser = "<div><p>Dear "+EmpName+",</p> "
-								+ "<p>Your PTW application is approved by Plant Head.</p>"
+				String[] emailIdsUser = emailList.toArray(new String[0]);
+				String msgBodyUser = "<div><p>Dear Sir,</p> "
+								+ "<p>PTW application is approved by Plant Head.</p>"
 								+ "<p>Work permit details are as below :</p>"
 								+ "<ol>"
 								+ "<li><b>Nature of work </b>: "+updateWorkPermitStatus.get().getNatureOfWork()+"</li>"
@@ -147,9 +156,9 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 								+ "<li><b>Expected Date Of Completion</b>: "+updateWorkPermitStatus.get().getComplectionDate()+"</li>"
 								+ "<li><b>Contractor Name</b>: "+contractornm+"</li>"
 								+ "</ol>"
-								+ "<p>Kindly visit ( <a href='https://www.rucha.co.in/portal'>https://www.rucha.co.in/portal</a> ).</p>"
+								+ "<p>Kindly visit ( <a href='https://replportal.co.in:8443/portal/'>https://replportal.co.in:8443/portal/</a> ).</p>"
 								+ "<p><b>Yours Sincerely</b><br>"+plantHrName+"</p></div>";
-		  		String msgSubjectUser = "Your PTW application is approved by Plant Head.";
+		  		String msgSubjectUser = "PTW application is approved by Plant Head.";
 		  		mailService.sendMail(toUser, ccUser, emailIdsUser, msgBodyUser, msgSubjectUser);
 			}
 			else
@@ -168,7 +177,7 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 								+ "<li><b>Expected Date Of Completion</b>: "+updateWorkPermitStatus.get().getComplectionDate()+"</li>"
 								+ "<li><b>Contractor Name</b>: "+contractornm+"</li>"
 								+ "</ol>"
-								+ "<p>Kindly visit ( https://www.rucha.co.in/portal ).</p>"
+								+ "<p>Kindly visit ( <a href='https://replportal.co.in:8443/portal/'>https://replportal.co.in:8443/portal/</a> ).</p>"
 								+ "<p><b>Yours Sincerely</b><br>"+plantHrName+"</p></div>";
 		  		String msgSubjectUser = "Your PTW application is rejected by Plant Head.";
 		  		mailService.sendMail(toUser, ccUser, emailIdsUser, msgBodyUser, msgSubjectUser);

@@ -379,29 +379,31 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 		List<WorkPermitModel>workPermitModelSend=workRepository.findByWorkPermitStatus(4);
 			for(int i=0;i<workPermitModelSend.size();i++) {
 				String dateString1 = workPermitModelSend.get(i).getComplectionDate();
-				 String dateString =dateString1.trim();
-				DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-		        LocalDate specificDate = LocalDate.parse(dateString, formatter);
-				LocalDate today = LocalDate.now();
-				long daysBetween = ChronoUnit.DAYS.between(specificDate, today);
-				Optional<User> userMail = userRepository.findByEmployeeCode(workPermitModelSend.get(i).getRegBy());
-				String sendUserMail=userMail.get().getEmployeeEmail();
-				String userName = userMail.get().getEmployeeFname()+" "+userMail.get().getEmployeeLname();
-				if(daysBetween>2) {
-					String toUser = sendUserMail;
-					String ccUser = null;
-					String[] emailIdsUser = {};
-					String msgBodyUser = "<div><p>Dear Sir / Ma'am,</p> "
-							+ "<p>The Work Permit request Pending for closer at your login.</p>"
-							+ "<p>Work permit details are as below :</p>"
-							+ "<ol>"
-							+ "<li><b>Nature of work </b>: "+workPermitModelSend.get(i).getNatureOfWork()+"</li>"
-							+ "<li><b>Start date & Time </b>: "+workPermitModelSend.get(i).getStartDate()+"	"+workPermitModelSend.get(i).getStartTime()+"</li>"
-							+ "<li><b>Expected Date Of Completion</b>: "+workPermitModelSend.get(i).getComplectionDate()+"</li>"
-							+ "</ol>"
-							+ "<p>Kindly visit ( <a href='https://www.rucha.co.in/portal'>https://www.rucha.co.in/portal</a> ).</p>";
-			  		String msgSubjectUser = "Pending Work Permit Request For Closer "+userName;
-			  		mailService.sendMail(toUser, ccUser, emailIdsUser, msgBodyUser, msgSubjectUser);
+				if(!dateString1.equalsIgnoreCase("")) {
+					String dateString =dateString1.trim();
+					 DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd"); 
+					 LocalDate specificDate = LocalDate.parse(dateString, formatter);
+					LocalDate today = LocalDate.now();
+					long daysBetween = ChronoUnit.DAYS.between(specificDate, today);
+					Optional<User> userMail = userRepository.findByEmployeeCode(workPermitModelSend.get(i).getRegBy());
+					String sendUserMail=userMail.get().getEmployeeEmail();
+					String userName = userMail.get().getEmployeeFname()+" "+userMail.get().getEmployeeLname();
+					if(daysBetween >= 2) {
+						String toUser = sendUserMail;
+						String ccUser = null;
+						String[] emailIdsUser = {};
+						String msgBodyUser = "<div><p>Dear Sir / Ma'am,</p> "
+								+ "<p>The Work Permit request Pending for closer at your login.</p>"
+								+ "<p>Work permit details are as below :</p>"
+								+ "<ol>"
+								+ "<li><b>Nature of work </b>: "+workPermitModelSend.get(i).getNatureOfWork()+"</li>"
+								+ "<li><b>Start date & Time </b>: "+workPermitModelSend.get(i).getStartDate()+"	"+workPermitModelSend.get(i).getStartTime()+"</li>"
+								+ "<li><b>Expected Date Of Completion</b>: "+workPermitModelSend.get(i).getComplectionDate()+"</li>"
+								+ "</ol>"
+								+ "<p>Kindly visit ( <a href='https://www.rucha.co.in/portal'>https://www.rucha.co.in/portal</a> ).</p>";
+				  		String msgSubjectUser = "Pending Work Permit Request For Closer "+userName;
+				  		mailService.sendMail(toUser, ccUser, emailIdsUser, msgBodyUser, msgSubjectUser);
+					}
 				}
 			}
 		

@@ -10,6 +10,8 @@ public interface AllHeadPlantRepository extends JpaRepository<AllHeadPlantMaster
 
 	AllHeadPlantMaster findByPlantId(@Param("plantId")int plantId);
 
+	boolean existsBySafetyOfficerCoo(@Param("safetyOfficerCoo") int safetyOfficerCoo);
+
 
 
 }

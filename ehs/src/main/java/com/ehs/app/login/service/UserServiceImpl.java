@@ -13,6 +13,7 @@ import com.ehs.app.exception.ApplicationException;
 import com.ehs.app.login.model.*;
 import com.ehs.app.login.model.User;
 import com.ehs.app.login.repository.*;
+import com.ehs.app.repository.AllHeadPlantRepository;
 
 
 @Service
@@ -26,12 +27,14 @@ public class UserServiceImpl implements UserService {
 	
 	@Autowired 
 	LoginUser loginUser;
+	
+	@Autowired
+	private AllHeadPlantRepository allHeadPlantRepository;
 
 	@Override
 	public LoginUser loadUserByUsername(String emp_code) throws UsernameNotFoundException 
 	{
 		Optional<User> user =  userRepository.findByEmployeeCode(Long.parseLong(emp_code));
-		System.out.println(Long.parseLong(emp_code)+" EMP Code User");
 		 if (user.isPresent()){
 			 LoginUser loginUser = new LoginUser();
 			 loginUser.setUsername(String.valueOf(user.get().getEmployeeCode()));
@@ -42,18 +45,24 @@ public class UserServiceImpl implements UserService {
 			 loginUser.setDesignation(user.get().getDesignation());
 			 loginUser.setPlant(user.get().getPlant());
 			 Collection<GrantedAuthority> authorities = new java.util.HashSet<>();
-			 
 			 if(user.get().getRoleList() == null || user.get().getRoleList().isEmpty())
 			 {
-				 System.out.println("ROLE ::: "+user.get().getRoleList().size());
-				 authorities.add(new org.springframework.security.core.authority.SimpleGrantedAuthority("UNAUTHORISED"));
-				 loginUser.setAuthority(authorities);
+				 boolean seftyOfficerFlag = allHeadPlantRepository.existsBySafetyOfficerCoo(Integer.parseInt(emp_code));
+				 if(seftyOfficerFlag==true) {
+					 authorities.add(new org.springframework.security.core.authority.SimpleGrantedAuthority("Sefty Officer"));
+					 loginUser.setAuthority(authorities); 
+				 }else {
+					 authorities.add(new org.springframework.security.core.authority.SimpleGrantedAuthority("UNAUTHORISED"));
+					 loginUser.setAuthority(authorities);
+				 }
+				 
+			 }else {
+				 for(Role role : user.get().getRoleList()){
+						authorities.add(new org.springframework.security.core.authority.SimpleGrantedAuthority(role.getRole()));
+					    loginUser.setAuthority(authorities);
+					 }
 			 }
 			 
-			 for(Role role : user.get().getRoleList()){
-				authorities.add(new org.springframework.security.core.authority.SimpleGrantedAuthority(role.getRole()));
-			    loginUser.setAuthority(authorities);
-			 }
 			 
 			 
 			 return loginUser;

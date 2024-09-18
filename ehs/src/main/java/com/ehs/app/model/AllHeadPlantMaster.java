@@ -48,6 +48,9 @@ public class AllHeadPlantMaster implements Serializable{
 	@Column(name="plant_maint_head_id")
 	private int plantMaintHeadId;
 	
+	@Column(name="safety_officer_coo")
+	private int safetyOfficerCoo;
+	
 	public long getId() {
 		return id;
 	}
@@ -95,6 +98,14 @@ public class AllHeadPlantMaster implements Serializable{
 
 	public void setPlantMaintHeadId(int plantMaintHeadId) {
 		this.plantMaintHeadId = plantMaintHeadId;
+	}
+
+	public int getSafetyOfficerCoo() {
+		return safetyOfficerCoo;
+	}
+
+	public void setSafetyOfficerCoo(int safetyOfficerCoo) {
+		this.safetyOfficerCoo = safetyOfficerCoo;
 	}
 
 

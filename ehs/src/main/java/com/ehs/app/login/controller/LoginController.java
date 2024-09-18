@@ -62,7 +62,6 @@ public class LoginController extends BaseController{
 		@GetMapping(value = EhsConstants.IMappingConstants.LOGOUT)
 		public ResponseEntity<?> logout(@RequestParam("global_emp_code") long emp_code) {
 			try {
-				 System.out.println("in logout controller "+ emp_code);
 			     if(loginUser.getUsername() != null && !loginUser.getUsername().isEmpty()) {
 				 userService.checkLogout(loginUser.getUsername());
 			    

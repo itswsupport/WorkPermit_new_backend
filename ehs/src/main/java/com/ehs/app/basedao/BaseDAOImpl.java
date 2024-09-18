@@ -69,7 +69,6 @@ public class BaseDAOImpl implements IBaseDAO {
 	public Object getEntityByPropertyName(Class<?> classT, String property_name, Object property_value) {
 		try {
 			if (property_name != null && !property_name.isEmpty() && property_value != null) {
-		    System.out.println(property_name);
 			Object result = entityManager.createQuery("from " + classT.getName() + " where " + property_name + " = '"
 								+ property_value.toString() + "'", classT)
 						.setMaxResults(EhsConstants.VALUE_ONE).getSingleResult();

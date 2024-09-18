@@ -29,6 +29,10 @@ public class MailService implements IMailService {
 	@Async
 	public void sendMail(String to, String cc, String[] mailIds, String msgBody, String msgSubject)throws ApplicationException, Exception {
 //		to="gsbarhate@ruchagroup.com";
+//		System.out.println(mailIds.length);
+//		for(int i=0;i<mailIds.length;i++) {
+//			System.out.println(mailIds[i]);
+//		}
 		try {
 			Optional<EmailConfiguration> getEmailConfigurationDetails = emailConfigurationRepository.findById((long)1);
             JavaMailSenderImpl mailSender = (JavaMailSenderImpl) this.emailSender;
@@ -63,7 +67,7 @@ public class MailService implements IMailService {
             helper.setText(msgBody, true);
 
             // Send the email
-            mailSender.send(message);
+           // mailSender.send(message);
 
         } catch (Exception e) {
             throw new RuntimeException(e);
