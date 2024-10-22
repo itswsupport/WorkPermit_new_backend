@@ -29,7 +29,7 @@ public class EhsDao {
 		CriteriaQuery<WorkPermitModel> criteriaQuery = criteriaBuilder.createQuery(WorkPermitModel.class);
  		Root<WorkPermitModel> root = criteriaQuery.from(WorkPermitModel.class);
  		CriteriaQuery<WorkPermitModel> select = criteriaQuery.select(root);	
-// 		criteriaQuery.orderBy(criteriaBuilder.desc(root.get("id")));
+ 		criteriaQuery.orderBy(criteriaBuilder.desc(root.get("id")));
  	
 // 		Join<Payment, PaymentAction> joinAction = root.join("paymentActionList", JoinType.LEFT);
  		  Predicate predicateStatus = criteriaBuilder.equal(root.get("workPermitStatus"), status);

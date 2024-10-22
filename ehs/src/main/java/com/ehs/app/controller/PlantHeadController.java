@@ -1,4 +1,6 @@
 package com.ehs.app.controller;
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
@@ -24,10 +26,10 @@ public class PlantHeadController extends BaseController {
 	
 	@GetMapping(value = EhsConstants.IMappingConstants.PLANTHEADPENDING + EhsConstants.IMappingConstants.LIST)
 	public ResponseEntity<BaseResponseBO> plantHeadPending(@RequestParam("ehs_action") int ehs_action , 
-			@RequestParam("ehs_action_autho") long ehs_action_autho) {
-		Object pendingRequestList = null;	
+			@RequestParam("ehs_action_autho") long ehs_action_autho,@RequestParam("ehs_autho_level") long ehs_autho_level) {
+		List<WorkPermitAction> pendingRequestList = null;
 		try {
-			pendingRequestList = plantHeadService.getPlantHeadPendingList(ehs_action,ehs_action_autho);	          
+			pendingRequestList = plantHeadService.getPlantHeadPendingList(ehs_action,ehs_action_autho,ehs_autho_level);	          
 			return getResponseModel(pendingRequestList, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
 		
 		} catch (ApplicationException e) {
@@ -62,6 +64,31 @@ public class PlantHeadController extends BaseController {
 	 { 
 		try {
 				plantHeadService.updatePlantHeadAction(workPermitAction);
+				if(workPermitAction.getEhsAction()==1)
+				{
+					return getResponseModel(null, IResponseCode.SUCCESS, IResponseMessage.WORKPERMIT_REQUEST_APPROVE_SUCCESSFULLY,null);
+				}
+				else
+				{
+					return getResponseModel(null, IResponseCode.SUCCESS, IResponseMessage.WORKPERMIT_REQUEST_REJECT_SUCCESSFULLY,null);
+				}
+			} 
+		catch (ApplicationException e) {
+				e.printStackTrace();
+				return getResponseModel(null, e.getCode(), e.getMessage(), null);
+			 
+		}catch(Exception e) {
+			e.printStackTrace();
+			return getResponseModel(null, IResponseCode.SERVER_ERROR, IResponseMessage.SERVER_ERROR, null);
+		}		
+	}
+	
+	@PostMapping(value = EhsConstants.IMappingConstants.SEFTYOFFICERACTION)
+	public ResponseEntity<BaseResponseBO> updateSeftyOfficerAction(WorkPermitAction workPermitAction)
+	
+	 { 
+		try {
+				plantHeadService.updateSeftyOfficerAction(workPermitAction);
 				if(workPermitAction.getEhsAction()==1)
 				{
 					return getResponseModel(null, IResponseCode.SUCCESS, IResponseMessage.WORKPERMIT_REQUEST_APPROVE_SUCCESSFULLY,null);

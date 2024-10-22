@@ -33,6 +33,10 @@ public class MailService implements IMailService {
 //		for(int i=0;i<mailIds.length;i++) {
 //			System.out.println(mailIds[i]);
 //		}
+//		System.out.println(to+"  to");
+//		System.out.println(cc+"  cc");
+//		System.out.println(msgBody);
+//		System.out.println(msgSubject);
 		try {
 			Optional<EmailConfiguration> getEmailConfigurationDetails = emailConfigurationRepository.findById((long)1);
             JavaMailSenderImpl mailSender = (JavaMailSenderImpl) this.emailSender;

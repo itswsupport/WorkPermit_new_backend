@@ -363,4 +363,35 @@ public class WorkPermitController extends BaseController
 					return getResponseModel(null, IResponseCode.SERVER_ERROR, IResponseMessage.SERVER_ERROR, null);
 				}
 			}
+			
+			@PostMapping(value = EhsConstants.IMappingConstants.WORKPERMIT + EhsConstants.IMappingConstants.UPDATE)
+			public ResponseEntity<BaseResponseBO> updateWorkPermit(WorkPermitModel workPermit,
+					@RequestParam("ContactNo") String ContactNo,
+					@RequestParam("contractorName") String contractorName,
+					@RequestParam("contractorEmail") String contractorEmail,
+					@RequestParam("comment") String comment,
+					@RequestParam("array1[]") List<String> array1,
+					@RequestParam("array2[]") List<String> array2,
+					@RequestParam("array3[]") List<String> array3,
+					@RequestParam("array4[]") List<String> array4,
+					@RequestParam("array5[]") List<String> array5,
+					@RequestParam("array6[]") List<String> array6,
+					@RequestParam("array7[]") List<String> array7,
+					@RequestParam("array8[]") List<String> array8)
+			
+			 { 
+				try {
+					
+					workPermitservice.updateWorkPermit(workPermit,ContactNo,contractorName,contractorEmail,comment,array1,array2,array3,array4,array5,array6,array7,array8);
+						return getResponseModel(null, IResponseCode.SUCCESS, IResponseMessage.INSERT_ADD_SUCCESSFULLY,null);	   
+					} 
+				catch (ApplicationException e) {
+						e.printStackTrace();
+						return getResponseModel(null, e.getCode(), e.getMessage(), null);
+					 
+				}catch(Exception e) {
+					e.printStackTrace();
+					return getResponseModel(null, IResponseCode.SERVER_ERROR, IResponseMessage.SERVER_ERROR, null);
+				}		
+			}
 }

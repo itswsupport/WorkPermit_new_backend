@@ -92,14 +92,26 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 			contractorModel.setWorkPermitId(workPer.getId());
 			contractorDetailsRepository.save(contractorModel);
 		
+			WorkPermitAction actionUser = new WorkPermitAction();
+			actionUser.setEhsId(workPer.getId());
+			actionUser.setEhsLevelOf(0);	
+			actionUser.setEmpCode(workPer.getRegBy());
+			actionUser.setEhsActionAuthoId(workPer.getRegBy());
+			actionUser.setEhsAction(3);
+			actionUser.setEhsActionDate(workPer.getRegDate());
+			actionUser.setEhsActionTime(workPer.getRegTime());
+			workActionRepository.save(actionUser);	
+			
 			WorkPermitAction action = new WorkPermitAction();
 			action.setEhsId(workPer.getId());
 			action.setEmpCode(workPer.getRegBy());
+			action.setEhsLevelOf(1);			
 			action.setEhsActionAuthoId(allHeadPlantMaster.getPlantHeadId());
 			action.setEhsAction(0);
 			action.setEhsActionDate(workPer.getRegDate());
 			action.setEhsActionTime(workPer.getRegTime());
 			workActionRepository.save(action);	
+			
 		
 			if(array1.get(0)!="")
 			{
@@ -273,7 +285,7 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 	@Override
 	public Object getAdminPendingRequestList(int status) throws ApplicationException, Exception {
 		Object pendingReqList = null;
-		pendingReqList =  workRepository.findByWorkPermitStatus(status);
+		pendingReqList =  workRepository.findByWorkPermitStatusOrderByIdDesc(status);
 		if(pendingReqList != null) {
 			return pendingReqList;
 		}
@@ -282,7 +294,7 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 	@Override
 	public Object getAdminApproveRequestList(int status) throws ApplicationException, Exception {
 		Object approveReqList = null;
-		approveReqList =  workRepository.findByWorkPermitStatus(status);
+		approveReqList =  workRepository.findByWorkPermitStatusOrderByIdDesc(status);
 		if(approveReqList != null) {
 			return approveReqList;
 		}
@@ -291,7 +303,7 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 	@Override
 	public Object getAdminRejectRequestList(int status) throws ApplicationException, Exception {
 		Object rejectReqList = null;
-		rejectReqList =  workRepository.findByWorkPermitStatus(status);
+		rejectReqList =  workRepository.findByWorkPermitStatusOrderByIdDesc(status);
 		if(rejectReqList != null) {
 			return rejectReqList;
 		}
@@ -376,7 +388,7 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 	
 	@Override
 	public void workPermitMailSend() throws ApplicationException, Exception {
-		List<WorkPermitModel>workPermitModelSend=workRepository.findByWorkPermitStatus(4);
+		List<WorkPermitModel>workPermitModelSend=workRepository.findByWorkPermitStatusOrderByIdDesc(4);
 			for(int i=0;i<workPermitModelSend.size();i++) {
 				String dateString1 = workPermitModelSend.get(i).getComplectionDate();
 				if(!dateString1.equalsIgnoreCase("")) {
@@ -406,6 +418,243 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 					}
 				}
 			}
+		
+	}
+	@Override
+	public void updateWorkPermit(WorkPermitModel workPermit, String contactNo, String contractorName,
+			String contractorEmail, String comment, List<String> array1, List<String> array2, List<String> array3,
+			List<String> array4, List<String> array5, List<String> array6, List<String> array7, List<String> array8)
+			throws ApplicationException, Exception {
+			
+		AllHeadPlantMaster allHeadPlantMaster = allHeadPlantRepository.findByPlantId(workPermit.getPlantId());
+		
+		if(allHeadPlantMaster!=null) 
+		{
+			Optional<WorkPermitAction> updateWorkActionStatus = workActionRepository.findByEhsIdAndEhsAction(workPermit.getId(),2);
+			updateWorkActionStatus.get().setEhsAction(22);
+			workActionRepository.save(updateWorkActionStatus.get());
+			
+			Optional<WorkPermitAction> updateWorkActionStatus2 = workActionRepository.findByEhsIdAndEhsAction(workPermit.getId(),0);
+			updateWorkActionStatus2.get().setEhsAction(33);
+			updateWorkActionStatus2.get().setEhsActionDate(workPermit.getRegDate());
+			updateWorkActionStatus2.get().setEhsActionTime(workPermit.getRegTime());
+			updateWorkActionStatus2.get().setEhsComment(comment);
+			workActionRepository.save(updateWorkActionStatus2.get());
+			
+			Optional<WorkPermitModel> updateWorkPermitMaster = workRepository.findById(workPermit.getId());
+			updateWorkPermitMaster.get().setComplectionDate(workPermit.getComplectionDate());
+			updateWorkPermitMaster.get().setNatureOfWork(workPermit.getNatureOfWork());
+			updateWorkPermitMaster.get().setPlantId(workPermit.getPlantId());
+			updateWorkPermitMaster.get().setProactiveEque(workPermit.getProactiveEque());
+			updateWorkPermitMaster.get().setSafetyPrecaution(workPermit.getSafetyPrecaution());
+			updateWorkPermitMaster.get().setStartDate(workPermit.getStartDate());
+			updateWorkPermitMaster.get().setStartTime(workPermit.getStartTime());
+			updateWorkPermitMaster.get().setWorkPermitStatus(0);
+			workRepository.save(updateWorkPermitMaster.get());
+			
+			Optional<ContractorModel> updateContractorMaster = contractorDetailsRepository.findByWorkPermitId(workPermit.getId());
+			updateContractorMaster.get().setContactNo(contactNo);
+			updateContractorMaster.get().setContractorEmail(contractorEmail);
+			updateContractorMaster.get().setContractorName(contractorName);
+			contractorDetailsRepository.save(updateContractorMaster.get());
+		
+			WorkPermitAction action = new WorkPermitAction();
+			action.setEhsId(workPermit.getId());
+			action.setEmpCode(workPermit.getRegBy());
+			action.setEhsLevelOf(1);			
+			action.setEhsActionAuthoId(allHeadPlantMaster.getPlantHeadId());
+			action.setEhsAction(0);
+			action.setEhsActionDate(workPermit.getRegDate());
+			action.setEhsActionTime(workPermit.getRegTime());
+			workActionRepository.save(action);	
+			
+			
+			List<WorkMenModel> worMenAttdenceList = workMenRepository.findByWorkPermitIDOrderByIdAsc(workPermit.getId());
+			int i=0;
+			
+			for(i=0;i<worMenAttdenceList.size();i++) {
+				Optional<WorkMenModel> updateWorkMen = workMenRepository.findById(worMenAttdenceList.get(i).getId());
+				if(array1.get(0)!="" && i==1)
+				{
+					updateWorkMen.get().setWorkmenName(array1.get(0));
+					updateWorkMen.get().setWorkmenInsuranceNo(array1.get(1));
+					workMenRepository.save(updateWorkMen.get());
+				}
+				if(array2.get(0)!="" && i==2)
+				{
+					updateWorkMen.get().setWorkmenName(array2.get(0));
+					updateWorkMen.get().setWorkmenInsuranceNo(array2.get(1));
+					workMenRepository.save(updateWorkMen.get());
+				}
+				if(array3.get(0)!="" && i==3)
+				{
+					updateWorkMen.get().setWorkmenName(array3.get(0));
+					updateWorkMen.get().setWorkmenInsuranceNo(array3.get(1));
+					workMenRepository.save(updateWorkMen.get());
+				}
+				if(array4.get(0)!="" && i==4)
+				{
+					updateWorkMen.get().setWorkmenName(array4.get(0));
+					updateWorkMen.get().setWorkmenInsuranceNo(array4.get(1));
+					workMenRepository.save(updateWorkMen.get());
+				}
+				if(array5.get(0)!="" && i==5)
+				{
+					updateWorkMen.get().setWorkmenName(array5.get(0));
+					updateWorkMen.get().setWorkmenInsuranceNo(array5.get(1));
+					workMenRepository.save(updateWorkMen.get());
+				}
+				if(array6.get(0)!="" && i==6)
+				{
+					updateWorkMen.get().setWorkmenName(array6.get(0));
+					updateWorkMen.get().setWorkmenInsuranceNo(array6.get(1));
+					workMenRepository.save(updateWorkMen.get());
+				}
+				if(array7.get(0)!="" && i==7)
+				{
+					updateWorkMen.get().setWorkmenName(array7.get(0));
+					updateWorkMen.get().setWorkmenInsuranceNo(array7.get(1));
+					workMenRepository.save(updateWorkMen.get());
+				}
+				if(array8.get(0)!="" && i==8)
+				{
+					updateWorkMen.get().setWorkmenName(array8.get(0));
+					updateWorkMen.get().setWorkmenInsuranceNo(array8.get(1));
+					workMenRepository.save(updateWorkMen.get());
+				}
+				
+			}
+			for(i=i+1;i<9;i++) {
+				if(array1.get(0)!="" && i==1)
+				{
+					WorkMenModel workMenModel1 = new WorkMenModel();
+					workMenModel1.setWorkmenName(array1.get(0));
+					workMenModel1.setWorkmenInsuranceNo(array1.get(1));
+					workMenModel1.setWorkPermitID(workPermit.getId());
+					workMenModel1.setRegDate(workPermit.getRegDate());
+					workMenModel1.setRegTime(workPermit.getRegTime());
+					workMenRepository.save(workMenModel1);
+				}
+				if(array2.get(0)!="" && i==2)
+				{
+					WorkMenModel workMenModel2 = new WorkMenModel();
+					workMenModel2.setWorkmenName(array2.get(0));
+					workMenModel2.setWorkmenInsuranceNo(array2.get(1));
+					workMenModel2.setWorkPermitID(workPermit.getId());
+					workMenModel2.setRegDate(workPermit.getRegDate());
+					workMenModel2.setRegTime(workPermit.getRegTime());
+					workMenRepository.save(workMenModel2);
+				}
+				
+				if(array3.get(0)!="" && i==3)
+				{
+					WorkMenModel workMenModel3 = new WorkMenModel();
+					workMenModel3.setWorkmenName(array3.get(0));
+					workMenModel3.setWorkmenInsuranceNo(array3.get(1));
+					workMenModel3.setWorkPermitID(workPermit.getId());
+					workMenModel3.setRegDate(workPermit.getRegDate());
+					workMenModel3.setRegTime(workPermit.getRegTime());
+					workMenRepository.save(workMenModel3);
+				}
+				
+				if(array4.get(0)!="" && i==4)
+				{
+					WorkMenModel workMenModel4 = new WorkMenModel();
+					workMenModel4.setWorkmenName(array4.get(0));
+					workMenModel4.setWorkmenInsuranceNo(array4.get(1));
+					workMenModel4.setWorkPermitID(workPermit.getId());
+					workMenModel4.setRegDate(workPermit.getRegDate());
+					workMenModel4.setRegTime(workPermit.getRegTime());
+					workMenRepository.save(workMenModel4);
+				}
+				
+				if(array5.get(0)!="" && i==5)
+				{
+					WorkMenModel workMenModel5 = new WorkMenModel();
+					workMenModel5.setWorkmenName(array5.get(0));
+					workMenModel5.setWorkmenInsuranceNo(array5.get(1));
+					workMenModel5.setWorkPermitID(workPermit.getId());
+					workMenModel5.setRegDate(workPermit.getRegDate());
+					workMenModel5.setRegTime(workPermit.getRegTime());
+					workMenRepository.save(workMenModel5);
+				}
+				
+				if(array6.get(0)!="" && i==6)
+				{
+					WorkMenModel workMenModel6 = new WorkMenModel();
+					workMenModel6.setWorkmenName(array6.get(0));
+					workMenModel6.setWorkmenInsuranceNo(array6.get(1));
+					workMenModel6.setWorkPermitID(workPermit.getId());
+					workMenModel6.setRegDate(workPermit.getRegDate());
+					workMenModel6.setRegTime(workPermit.getRegTime());
+					workMenRepository.save(workMenModel6);
+				}
+				
+				if(array7.get(0)!="" && i==7)
+				{
+					WorkMenModel workMenModel7 = new WorkMenModel();
+					workMenModel7.setWorkmenName(array7.get(0));
+					workMenModel7.setWorkmenInsuranceNo(array7.get(1));
+					workMenModel7.setWorkPermitID(workPermit.getId());
+					workMenModel7.setRegDate(workPermit.getRegDate());
+					workMenModel7.setRegTime(workPermit.getRegTime());
+					workMenRepository.save(workMenModel7);
+				}
+				
+				if(array8.get(0)!="" && i==8)
+				{
+					WorkMenModel workMenModel8 = new WorkMenModel();
+					workMenModel8.setWorkmenName(array8.get(0));
+					workMenModel8.setWorkmenInsuranceNo(array8.get(1));
+					workMenModel8.setWorkPermitID(workPermit.getId());
+					workMenModel8.setRegDate(workPermit.getRegDate());
+					workMenModel8.setRegTime(workPermit.getRegTime());
+					workMenRepository.save(workMenModel8);
+				}
+			}
+		
+			
+			/**
+			 * Fetch Employee details
+			 */
+			Optional<User> fetchEmpDetails = userRepository.findByEmployeeCode(workPermit.getRegBy());
+			String EmpName=fetchEmpDetails.get().getEmployeeFname()+" "+fetchEmpDetails.get().getEmployeeLname();
+			
+			/**
+			 * Fetch Contractor  Details
+			 */
+			Optional<ContractorModel> fetchContractorDetails = contractorDetailsRepository.findByWorkPermitId(workPermit.getId());
+			String contractornm=fetchContractorDetails.get().getContractorName();
+			
+			/**
+			 * Fetch Plant Hr Details
+			 */
+			Optional<User> fetchPlantHeadEmail = userRepository.findByEmployeeCode(allHeadPlantMaster.getPlantHeadId());
+			String plantHrEmail=fetchPlantHeadEmail.get().getEmployeeEmail();
+			
+			//Mail to user 
+			
+			String toUser = plantHrEmail;
+			String ccUser = null;
+			String[] emailIdsUser = {};
+			String msgBodyUser = "<div><p>Dear Sir / Ma'am,</p> "
+							+ "<p>The work permit request re-submitted by "+EmpName+" and pending at your login please take neccessary action.</p>"
+							+ "<p>Work permit details are as below :</p>"
+							+ "<ol>"
+							+ "<li><b>Nature of work </b>: "+workPermit.getNatureOfWork()+"</li>"
+							+ "<li><b>Start date & Time </b>: "+workPermit.getStartDate()+"	"+workPermit.getStartTime()+"</li>"
+							+ "<li><b>Expected Date Of Completion</b>: "+workPermit.getComplectionDate()+"</li>"
+							+ "<li><b>Contractor Name</b>: "+contractornm+"</li>"
+							+ "</ol>"
+							+ "<p>Kindly visit ( <a href='https://www.rucha.co.in/portal'>https://www.rucha.co.in/portal</a> ).</p>"
+							+ "<p><b>Yours Sincerely</b><br>"+EmpName+"</p></div>";
+	  		String msgSubjectUser = "New Work Permit Request Re-submitted By "+EmpName;
+	  		mailService.sendMail(toUser, ccUser, emailIdsUser, msgBodyUser, msgSubjectUser);
+	  		
+		}
+		else {
+			throw new ApplicationException(IResponseCode.PLANT_HEAD_NOT_SET, IResponseMessage.PLANT_HEAD_NOT_SET);	
+		}
 		
 	}
 	

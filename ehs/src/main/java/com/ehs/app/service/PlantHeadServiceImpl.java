@@ -54,21 +54,131 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 	MailService mailService;
 	
 	@Override
-	public Object getPlantHeadPendingList(int ehs_action,long ehs_action_autho) throws ApplicationException, Exception {
+	public List<WorkPermitAction> getPlantHeadPendingList(int ehs_action,long ehs_action_autho, long ehs_autho_level) throws ApplicationException, Exception {
 		
-		List<WorkPermitAction> PendingList= (List<WorkPermitAction>) plantHeadActionRepository.findByEhsActionAndEhsActionAuthoId(ehs_action,ehs_action_autho);
-		return PendingList;
+		return plantHeadActionRepository.findByEhsActionAndEhsActionAuthoIdAndEhsLevelOfOrderByIdDesc(ehs_action, ehs_action_autho,(int) ehs_autho_level);
+
 	}
 
 	@Override
 	public Object fetchworkPermitHistory(long work_id) throws ApplicationException, Exception {
-		List<WorkPermitAction> workPermitHistory= (List<WorkPermitAction>) plantHeadActionRepository.findByEhsId(work_id);
+		List<WorkPermitAction> workPermitHistory= (List<WorkPermitAction>) plantHeadActionRepository.findByEhsIdOrderByIdAsc(work_id);
 		return workPermitHistory;
 	}
 
 	@Override
 	public void updatePlantHeadAction(WorkPermitAction workPermitAction) throws ApplicationException, Exception {
 		
+		Optional<WorkPermitAction> updateWorkActionStatus = workActionRepository.findByEhsIdAndEhsAction(workPermitAction.getEhsId(),0);
+		updateWorkActionStatus.get().setEhsActionDate(workPermitAction.getEhsActionDate());
+		updateWorkActionStatus.get().setEhsActionTime(workPermitAction.getEhsActionTime());
+		updateWorkActionStatus.get().setEhsAction(workPermitAction.getEhsAction());
+		updateWorkActionStatus.get().setEhsComment(workPermitAction.getEhsComment());
+		workActionRepository.save(updateWorkActionStatus.get());
+			
+			
+		Optional<WorkPermitModel> updateWorkPermitStatus = workPermitRepository.findById(workPermitAction.getEhsId());
+		if(workPermitAction.getEhsAction()==2) {
+			updateWorkPermitStatus.get().setWorkPermitStatus(2);
+		}else {
+			updateWorkPermitStatus.get().setWorkPermitStatus(0);
+		}
+		workPermitRepository.save(updateWorkPermitStatus.get());
+		
+		/**
+		 * Fetch Contractor  Details
+		 */
+		Optional<ContractorModel> fetchContractorDetails = contractorDetailsRepository.findByWorkPermitId(updateWorkPermitStatus.get().getId());
+		String contractornm=fetchContractorDetails.get().getContractorName();
+		
+			/**
+			 * Fetch Employee details
+			 */
+			Optional<User> fetchEmpDetails = userRepository.findByEmployeeCode(updateWorkPermitStatus.get().getRegBy());
+			String EmpName=fetchEmpDetails.get().getEmployeeFname()+" "+fetchEmpDetails.get().getEmployeeLname();
+			String EmpEmail=fetchEmpDetails.get().getEmployeeEmail();
+			
+			
+			
+			
+			if(workPermitAction.getEhsAction()==1) {
+				
+				AllHeadPlantMaster allHeadPlantMaster = allHeadPlantRepository.findByPlantId(updateWorkPermitStatus.get().getPlantId());
+				WorkPermitAction action = new WorkPermitAction();
+				action.setEhsId(workPermitAction.getEhsId());
+				action.setEmpCode(updateWorkActionStatus.get().getEmpCode());
+				action.setEhsActionAuthoId(allHeadPlantMaster.getSafetyOfficerCoo());
+				action.setEhsAction(0);
+				action.setEhsLevelOf(2);
+				action.setEhsActionDate(null);
+				action.setEhsActionTime(null);
+				workActionRepository.save(action);
+				
+				Optional<User> fetchPlantHeadEmail = userRepository.findByEmployeeCode(allHeadPlantMaster.getPlantHeadId());
+				Optional<User> fetchPlantSeftyEmail = userRepository.findByEmployeeCode(allHeadPlantMaster.getSafetyOfficerCoo());
+		
+				//Mail to user 
+		  		ArrayList<String> emailList = new ArrayList<>();
+				emailList.add(EmpEmail);
+				emailList.add(fetchPlantSeftyEmail.get().getEmployeeEmail());
+				
+		  		String toUser = null;
+				String ccUser = null;
+				String[] emailIdsUser = emailList.toArray(new String[0]);
+				String msgBodyUser = "<div><p>Dear Sir,</p> "
+								+ "<p>PTW application is approved by Plant Head.</p>"
+								+ "<p>Work permit details are as below :</p>"
+								+ "<ol>"
+								+ "<li><b>Nature of work </b>: "+updateWorkPermitStatus.get().getNatureOfWork()+"</li>"
+								+ "<li><b>Start date & Time </b>: "+updateWorkPermitStatus.get().getStartDate()+"	"+updateWorkPermitStatus.get().getStartTime()+"</li>"
+								+ "<li><b>Expected Date Of Completion</b>: "+updateWorkPermitStatus.get().getComplectionDate()+"</li>"
+								+ "<li><b>Contractor Name</b>: "+contractornm+"</li>"
+								+ "</ol>"
+								+ "<p>Kindly visit ( <a href='https://replportal.co.in:8443/portal/'>https://replportal.co.in:8443/portal/</a> ).</p>"
+								+ "<p><b>Yours Sincerely</b><br>"+fetchPlantHeadEmail.get().getEmployeeFname()+"  "+fetchPlantHeadEmail.get().getEmployeeLname()+"</p></div>";
+		  		String msgSubjectUser = "PTW application is approved by Plant Head.";
+		  		mailService.sendMail(toUser, ccUser, emailIdsUser, msgBodyUser, msgSubjectUser);
+			}
+			else
+			{
+				AllHeadPlantMaster allHeadPlantMaster = allHeadPlantRepository.findByPlantId(updateWorkPermitStatus.get().getPlantId());
+				Optional<User> fetchPlantHeadEmail = userRepository.findByEmployeeCode(allHeadPlantMaster.getPlantHeadId());
+				
+				WorkPermitAction action = new WorkPermitAction();
+				action.setEhsId(workPermitAction.getEhsId());
+				action.setEmpCode(updateWorkActionStatus.get().getEmpCode());
+				action.setEhsActionAuthoId(updateWorkActionStatus.get().getEmpCode());
+				action.setEhsAction(0);
+				action.setEhsLevelOf(0);
+				action.setEhsActionDate(null);
+				action.setEhsActionTime(null);
+				workActionRepository.save(action);
+				
+				
+				//Mail to user 
+				String toUser = EmpEmail;
+				String ccUser = null;
+				String[] emailIdsUser = {};
+				String msgBodyUser = "<div><p>Dear "+EmpName+",</p> "
+								+ "<p>Your PTW application is rejected by Plant Head.</p>"
+								+ "<p>Work permit details are as below :</p>"
+								+ "<ol>"
+								+ "<li><b>Nature of work </b>: "+updateWorkPermitStatus.get().getNatureOfWork()+"</li>"
+								+ "<li><b>Start date & Time </b>: "+updateWorkPermitStatus.get().getStartDate()+"	"+updateWorkPermitStatus.get().getStartTime()+"</li>"
+								+ "<li><b>Expected Date Of Completion</b>: "+updateWorkPermitStatus.get().getComplectionDate()+"</li>"
+								+ "<li><b>Contractor Name</b>: "+contractornm+"</li>"
+								+ "</ol>"
+								+ "<p>Kindly visit ( <a href='https://replportal.co.in:8443/portal/'>https://replportal.co.in:8443/portal/</a> ).</p>"
+								+ "<p><b>Yours Sincerely</b><br>"+fetchPlantHeadEmail.get().getEmployeeFname()+"  "+fetchPlantHeadEmail.get().getEmployeeLname()+"</p></div>";
+		  		String msgSubjectUser = "Your PTW application is rejected by Plant Head.";
+		  		mailService.sendMail(toUser, ccUser, emailIdsUser, msgBodyUser, msgSubjectUser);
+		  		
+			}
+		
+	}
+
+	@Override
+	public void updateSeftyOfficerAction(WorkPermitAction workPermitAction) throws ApplicationException, Exception {
 		String decodedId = Integer.toString((int) workPermitAction.getEhsId());
 		String encodedId = Base64.getEncoder().encodeToString(decodedId.getBytes());
 			Optional<WorkPermitAction> updateWorkActionStatus = workActionRepository.findByEhsIdAndEhsAction(workPermitAction.getEhsId(),0);
@@ -142,13 +252,12 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 		  		ArrayList<String> emailList = new ArrayList<>();
 				emailList.add(EmpEmail);
 				emailList.add(fetchPlantHrEmail.get().getEmployeeEmail());
-				emailList.add(fetchPlantSeftyEmail.get().getEmployeeEmail());
 				
 		  		String toUser = null;
 				String ccUser = null;
 				String[] emailIdsUser = emailList.toArray(new String[0]);
 				String msgBodyUser = "<div><p>Dear Sir,</p> "
-								+ "<p>PTW application is approved by Plant Head.</p>"
+								+ "<p>PTW application is approved by Sefty Officer.</p>"
 								+ "<p>Work permit details are as below :</p>"
 								+ "<ol>"
 								+ "<li><b>Nature of work </b>: "+updateWorkPermitStatus.get().getNatureOfWork()+"</li>"
@@ -158,7 +267,7 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 								+ "</ol>"
 								+ "<p>Kindly visit ( <a href='https://replportal.co.in:8443/portal/'>https://replportal.co.in:8443/portal/</a> ).</p>"
 								+ "<p><b>Yours Sincerely</b><br>"+plantHrName+"</p></div>";
-		  		String msgSubjectUser = "PTW application is approved by Plant Head.";
+		  		String msgSubjectUser = "PTW application is approved by Sefty Officer.";
 		  		mailService.sendMail(toUser, ccUser, emailIdsUser, msgBodyUser, msgSubjectUser);
 			}
 			else
@@ -169,7 +278,7 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 				String ccUser = null;
 				String[] emailIdsUser = {};
 				String msgBodyUser = "<div><p>Dear "+EmpName+",</p> "
-								+ "<p>Your PTW application is rejected by Plant Head.</p>"
+								+ "<p>Your PTW application is rejected by Sefty Officer.</p>"
 								+ "<p>Work permit details are as below :</p>"
 								+ "<ol>"
 								+ "<li><b>Nature of work </b>: "+updateWorkPermitStatus.get().getNatureOfWork()+"</li>"
@@ -179,11 +288,12 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 								+ "</ol>"
 								+ "<p>Kindly visit ( <a href='https://replportal.co.in:8443/portal/'>https://replportal.co.in:8443/portal/</a> ).</p>"
 								+ "<p><b>Yours Sincerely</b><br>"+plantHrName+"</p></div>";
-		  		String msgSubjectUser = "Your PTW application is rejected by Plant Head.";
+		  		String msgSubjectUser = "Your PTW application is rejected by Sefty Officer.";
 		  		mailService.sendMail(toUser, ccUser, emailIdsUser, msgBodyUser, msgSubjectUser);
 		  		
 			}
 		
 	}
+		
+	}
 
-}

@@ -42,6 +42,10 @@ public interface IWorkPermitService
 
 	void workPermitMailSend()throws ApplicationException, Exception;
 
+	void updateWorkPermit(WorkPermitModel workPermit, String contactNo, String contractorName, String contractorEmail,
+			String comment, List<String> array1, List<String> array2, List<String> array3, List<String> array4,
+			List<String> array5, List<String> array6, List<String> array7, List<String> array8)throws ApplicationException, Exception;
+
 
 
 }

@@ -11,9 +11,10 @@ public interface WorkPermitRepository extends JpaRepository<WorkPermitModel, Lon
 {
 
 
-	List<WorkPermitModel> findByWorkPermitStatus(@Param("workPermitStatus")int status);
+	List<WorkPermitModel> findByWorkPermitStatusOrderByIdDesc(@Param("workPermitStatus")int status);
 
 	List<WorkPermitModel> findByRegBy(@Param("emp_code")long emp_code);
+
 
 
 }
