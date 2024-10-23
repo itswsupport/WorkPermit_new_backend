@@ -13,10 +13,7 @@ import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
-
 import com.ehs.app.login.model.Plant;
-import com.fasterxml.jackson.annotation.JsonIgnore;
-
 import javax.persistence.OneToOne;
 
 @Entity

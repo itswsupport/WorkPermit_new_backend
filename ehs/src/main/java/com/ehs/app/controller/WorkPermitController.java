@@ -394,4 +394,19 @@ public class WorkPermitController extends BaseController
 					return getResponseModel(null, IResponseCode.SERVER_ERROR, IResponseMessage.SERVER_ERROR, null);
 				}		
 			}
+			
+			@GetMapping(value = EhsConstants.IMappingConstants.SECURITY_REQUEST + EhsConstants.IMappingConstants.LIST)
+			public ResponseEntity<BaseResponseBO> securityWorkPermitReqList(@RequestParam("plant_code") String plant_code, @RequestParam("status") int status, @RequestParam("monthName") String monthName) {
+				List<WorkPermitModel> securityRequestList = null;	
+				try {
+					securityRequestList = workPermitservice.securityWorkPermitReqList(status, plant_code);	          
+					return getResponseModel(securityRequestList, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
+				} catch (ApplicationException e) {
+					e.printStackTrace();
+					return getResponseModel(null, e.getCode(), e.getMessage(), null);
+				} catch (Exception e) {
+					e.printStackTrace();
+					return getResponseModel(null, IResponseCode.SERVER_ERROR, IResponseMessage.SERVER_ERROR, null);
+				}
+			}
 }

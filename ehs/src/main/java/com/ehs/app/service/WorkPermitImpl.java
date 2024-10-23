@@ -7,14 +7,11 @@ import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeParseException;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Optional;
-
 import org.apache.commons.io.FilenameUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.stereotype.Service;
@@ -25,6 +22,7 @@ import com.ehs.app.baseservice.BaseService;
 import com.ehs.app.constants.EhsConstants;
 import com.ehs.app.dao.EhsDao;
 import com.ehs.app.exception.ApplicationException;
+import com.ehs.app.login.model.Plant;
 import com.ehs.app.login.model.User;
 import com.ehs.app.login.repository.PlantRepository;
 import com.ehs.app.login.repository.UserRepository;
@@ -656,6 +654,12 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 			throw new ApplicationException(IResponseCode.PLANT_HEAD_NOT_SET, IResponseMessage.PLANT_HEAD_NOT_SET);	
 		}
 		
+	}
+	@Override
+	public List<WorkPermitModel> securityWorkPermitReqList(int status, String plant_code)
+			throws ApplicationException, Exception {
+		Optional<Plant> getPlantName=plantRepository.findByPlantCode(plant_code);
+		return workRepository.findByWorkPermitStatusAndPlantIdAndStartDateWithinLast60Days(status,(int)getPlantName.get().getPlantId());
 	}
 	
 }

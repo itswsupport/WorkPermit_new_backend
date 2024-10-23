@@ -70,6 +70,7 @@ public interface EhsConstants {
 		String UPLOAD = "/upload";
 		String MAIL = "/mail";
 		String SEFTYOFFICERACTION = "/sefty_officer_action";
+		String SECURITY_REQUEST = "/security_request";
 		
 	}
 	public interface ISecurityConstants{
