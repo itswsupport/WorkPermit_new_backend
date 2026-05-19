@@ -49,8 +49,8 @@ public class ContractorModel implements Serializable
 	private String regTime;
 	
 	@Column(name = "contractor_reg_by",length = 15)
-	private String regBy;  
-	
+	private String regBy;
+
 	public long getContractorId() {
 		return contractorId;
 	}
@@ -115,5 +115,5 @@ public class ContractorModel implements Serializable
 		this.workPermitId = workPermitId;
 	}
 
-	
+
 }

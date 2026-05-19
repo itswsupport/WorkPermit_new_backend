@@ -76,11 +76,11 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 	public void insertWorkDetails(WorkPermitModel workPermit, String contactNo, String contractorName, String contractorEmail,List<String> array1,List<String> array2,List<String> array3,List<String> array4,List<String> array5,List<String> array6,List<String> array7,List<String> array8) throws ApplicationException, Exception
 	{
 		AllHeadPlantMaster allHeadPlantMaster = allHeadPlantRepository.findByPlantId(workPermit.getPlantId());
-		
-		if(allHeadPlantMaster!=null) 
+
+		if(allHeadPlantMaster!=null)
 		{
 			WorkPermitModel workPer = workRepository.save(workPermit);
-		
+
 			ContractorModel contractorModel = new ContractorModel();
 			contractorModel.setContactNo(contactNo);
 			contractorModel.setContractorEmail(contractorEmail);
@@ -442,6 +442,7 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 			Optional<WorkPermitModel> updateWorkPermitMaster = workRepository.findById(workPermit.getId());
 			updateWorkPermitMaster.get().setComplectionDate(workPermit.getComplectionDate());
 			updateWorkPermitMaster.get().setNatureOfWork(workPermit.getNatureOfWork());
+			updateWorkPermitMaster.get().setPartyType(workPermit.getPartyType());
 			updateWorkPermitMaster.get().setPlantId(workPermit.getPlantId());
 			updateWorkPermitMaster.get().setProactiveEque(workPermit.getProactiveEque());
 			updateWorkPermitMaster.get().setSafetyPrecaution(workPermit.getSafetyPrecaution());

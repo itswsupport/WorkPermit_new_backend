@@ -71,7 +71,7 @@ public class MailService implements IMailService {
             helper.setText(msgBody, true);
 
             // Send the email
-           // mailSender.send(message);
+            mailSender.send(message);
 
         } catch (Exception e) {
             throw new RuntimeException(e);

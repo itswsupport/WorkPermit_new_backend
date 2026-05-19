@@ -56,10 +56,10 @@ public class WorkPermitController extends BaseController
 			@RequestParam("array6[]") List<String> array6,
 			@RequestParam("array7[]") List<String> array7,
 			@RequestParam("array8[]") List<String> array8)
-	
-	 { 
+
+	 {
 		try {
-			
+
 			workPermitservice.insertWorkDetails(workPermit,ContactNo,contractorName,contractorEmail,array1,array2,array3,array4,array5,array6,array7,array8);
 				return getResponseModel(null, IResponseCode.SUCCESS, IResponseMessage.INSERT_ADD_SUCCESSFULLY,null);	   
 			} 
@@ -378,10 +378,10 @@ public class WorkPermitController extends BaseController
 					@RequestParam("array6[]") List<String> array6,
 					@RequestParam("array7[]") List<String> array7,
 					@RequestParam("array8[]") List<String> array8)
-			
-			 { 
+
+			 {
 				try {
-					
+
 					workPermitservice.updateWorkPermit(workPermit,ContactNo,contractorName,contractorEmail,comment,array1,array2,array3,array4,array5,array6,array7,array8);
 						return getResponseModel(null, IResponseCode.SUCCESS, IResponseMessage.INSERT_ADD_SUCCESSFULLY,null);	   
 					} 
