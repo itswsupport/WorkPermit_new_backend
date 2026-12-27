@@ -14,4 +14,8 @@ public interface WorkActionRepository extends JpaRepository<WorkPermitAction , L
 
 	Optional<WorkPermitAction> findByEhsId(long workPermitId);
 
+	/** The newest step of a permit done by this employee, leaving out the given actions (pending, skipped). */
+	Optional<WorkPermitAction> findFirstByEhsIdAndEhsActionAuthoIdAndEhsActionNotInOrderByIdDesc(
+			long ehsId, long ehsActionAuthoId, java.util.Collection<Integer> ehsActions);
+
 }

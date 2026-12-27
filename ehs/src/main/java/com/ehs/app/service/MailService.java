@@ -1,5 +1,4 @@
 package com.ehs.app.service;
-
 import java.util.Optional;
 import java.util.Properties;
 import javax.mail.internet.MimeMessage;
@@ -21,7 +20,7 @@ public class MailService implements IMailService {
 
 	@Autowired
 	private JavaMailSender emailSender;
-	
+
 	@Autowired
 	EmailConfigurationRepository emailConfigurationRepository;
 
@@ -41,6 +40,7 @@ public class MailService implements IMailService {
 			Optional<EmailConfiguration> getEmailConfigurationDetails = emailConfigurationRepository.findById((long)1);
             JavaMailSenderImpl mailSender = (JavaMailSenderImpl) this.emailSender;
             // Set new mail server properties dynamically
+            System.out.println();
             mailSender.setHost(getEmailConfigurationDetails.get().getHostName());
             mailSender.setPort(getEmailConfigurationDetails.get().getPortNo());
             mailSender.setUsername(getEmailConfigurationDetails.get().getUserName());
@@ -71,12 +71,12 @@ public class MailService implements IMailService {
             helper.setText(msgBody, true);
 
             // Send the email
-            mailSender.send(message);
+           // mailSender.send(message);
 
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
-		
+
 	}
-	
+
 }

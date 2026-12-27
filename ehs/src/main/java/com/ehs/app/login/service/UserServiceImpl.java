@@ -1,11 +1,15 @@
 package com.ehs.app.login.service;
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
-
+import java.util.Set;
+import java.util.TreeSet;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.*;
 import org.springframework.stereotype.Service;
 
@@ -13,7 +17,11 @@ import com.ehs.app.exception.ApplicationException;
 import com.ehs.app.login.model.*;
 import com.ehs.app.login.model.User;
 import com.ehs.app.login.repository.*;
-import com.ehs.app.repository.AllHeadPlantRepository;
+import com.ehs.app.constants.EhsConstants.INewRoleConstants;
+import com.ehs.app.model.NewEhsRole;
+import com.ehs.app.model.NewLoginAccess;
+import com.ehs.app.repository.NewEhsRoleRepository;
+import com.ehs.app.repository.NewLoginAccessRepository;
 
 
 @Service
@@ -29,7 +37,10 @@ public class UserServiceImpl implements UserService {
 	LoginUser loginUser;
 	
 	@Autowired
-	private AllHeadPlantRepository allHeadPlantRepository;
+	private NewLoginAccessRepository newLoginAccessRepository;
+
+	@Autowired
+	private NewEhsRoleRepository newEhsRoleRepository;
 
 	@Override
 	public LoginUser loadUserByUsername(String emp_code) throws UsernameNotFoundException 
@@ -44,31 +55,78 @@ public class UserServiceImpl implements UserService {
 			 loginUser.setDepartment(user.get().getDept());
 			 loginUser.setDesignation(user.get().getDesignation());
 			 loginUser.setPlant(user.get().getPlant());
-			 Collection<GrantedAuthority> authorities = new java.util.HashSet<>();
-			 if(user.get().getRoleList() == null || user.get().getRoleList().isEmpty())
-			 {
-				 boolean seftyOfficerFlag = allHeadPlantRepository.existsBySafetyOfficerCoo(Integer.parseInt(emp_code));
-				 if(seftyOfficerFlag==true) {
-					 authorities.add(new org.springframework.security.core.authority.SimpleGrantedAuthority("Sefty Officer"));
-					 loginUser.setAuthority(authorities); 
-				 }else {
-					 authorities.add(new org.springframework.security.core.authority.SimpleGrantedAuthority("UNAUTHORISED"));
-					 loginUser.setAuthority(authorities);
+			 // Roles come from new_ehs_login_access, highest first (by new_ehs_role id).
+			 // Nobody listed there may sign in (2026-12-27): rolesOf refuses with NoLoginAccessException.
+			 List<String> roles = rolesOf(user.get().getEmployeeCode());
+			 List<Long> plantHeadOf = new ArrayList<>();
+			 Set<Long> userPlants = new TreeSet<>();
+			 for (NewLoginAccess access : newLoginAccessRepository.findByEmpCodeAndStatus(user.get().getEmployeeCode(), 1)) {
+				 if (access.roleIdList().contains(INewRoleConstants.PLANT_HEAD)) {
+					 plantHeadOf.addAll(access.plantCodeList());
 				 }
-				 
-			 }else {
-				 for(Role role : user.get().getRoleList()){
-						authorities.add(new org.springframework.security.core.authority.SimpleGrantedAuthority(role.getRole()));
-					    loginUser.setAuthority(authorities);
-					 }
+				 if (access.roleIdList().contains(INewRoleConstants.USER_ROLE)) {
+					 userPlants.addAll(access.plantCodeList());
+				 }
 			 }
-			 
-			 
-			 
+			 loginUser.setUserPlants(new ArrayList<>(userPlants));
+			 Collection<GrantedAuthority> authorities = new LinkedHashSet<>();
+			 for (String role : roles) {
+				 authorities.add(new SimpleGrantedAuthority(role));
+			 }
+			 loginUser.setAuthority(authorities);
+			 loginUser.setRoles(roles);
+			 loginUser.setPlantHeadOf(plantHeadOf);
 			 return loginUser;
 	        }else{
 	            throw new UsernameNotFoundException(String.format("User not found"));
 	        }
+	}
+
+	/**
+	 * Fixed keys for the system roles, by id. The app picks menus by these, so Role Master
+	 * can rename a role (ADMIN SETTINGS -> SETTING) without taking anyone's menus away.
+	 */
+	private static final java.util.Map<Long, String> SYSTEM_ROLE_KEYS = new java.util.HashMap<>();
+	static {
+		SYSTEM_ROLE_KEYS.put(INewRoleConstants.SUPER_ADMIN, "SUPER-ADMIN");
+		SYSTEM_ROLE_KEYS.put(INewRoleConstants.ADMIN, "ADMIN");
+		SYSTEM_ROLE_KEYS.put(INewRoleConstants.MD, "MD");
+		SYSTEM_ROLE_KEYS.put(INewRoleConstants.PLANT_HEAD, "PLANT HEAD");
+		SYSTEM_ROLE_KEYS.put(INewRoleConstants.SAFETY_OFFICER, "SAFETY OFFICER");
+		SYSTEM_ROLE_KEYS.put(INewRoleConstants.USER_ROLE, INewRoleConstants.USER);
+	}
+
+	/** Login refused because the employee has no active Login Access (or none of its roles is Active). */
+	public static class NoLoginAccessException extends UsernameNotFoundException {
+		private static final long serialVersionUID = 1L;
+
+		public NoLoginAccessException(String message) {
+			super(message);
+		}
+	}
+
+	public static final String NO_ACCESS_MESSAGE = "You do not have access to REPL WORKPERMIT.\n"
+			+ "Please raise a ticket to get access.";
+
+	/** The employee's roles from new_ehs_login_access, highest first. None = refused. */
+	private List<String> rolesOf(long empCode) {
+		Set<Long> roleIds = new TreeSet<>();
+		for (NewLoginAccess access : newLoginAccessRepository.findByEmpCodeAndStatus(empCode, 1)) {
+			roleIds.addAll(access.roleIdList());
+		}
+		List<String> roles = new ArrayList<>();
+		if (!roleIds.isEmpty()) {
+			for (NewEhsRole role : newEhsRoleRepository.findByStatusOrderByIdAsc(1)) {
+				if (roleIds.contains(role.getId())) {
+					// System roles by key; roles added in Role Master by their name.
+					roles.add(SYSTEM_ROLE_KEYS.getOrDefault(role.getId(), role.getRole()));
+				}
+			}
+		}
+		if (roles.isEmpty()) {
+			throw new NoLoginAccessException(NO_ACCESS_MESSAGE);
+		}
+		return roles;
 	}
 
 	@Override

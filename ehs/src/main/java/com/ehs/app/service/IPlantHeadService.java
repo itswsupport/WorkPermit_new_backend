@@ -2,12 +2,13 @@ package com.ehs.app.service;
 
 import java.util.List;
 
+import com.ehs.app.dto.WorkPermitActionDTO;
 import com.ehs.app.exception.ApplicationException;
 import com.ehs.app.model.WorkPermitAction;
 
 public interface IPlantHeadService {
 
-	List<WorkPermitAction> getPlantHeadPendingList(int ehs_action , long ehs_action_autho, long ehs_autho_level)throws ApplicationException, Exception;
+	List<WorkPermitActionDTO> getPlantHeadPendingList(int ehs_action , long ehs_action_autho, long ehs_autho_level)throws ApplicationException, Exception;
 
 	Object fetchworkPermitHistory(long work_id)throws ApplicationException, Exception;
 

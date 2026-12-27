@@ -65,6 +65,32 @@ public class WorkPermitAction implements Serializable {
 	@Column(name = "ehs_action_time", length=50)
 	private String ehsActionTime;
 
+	/**
+	 * Server path of the file attached next to the comment of this step (max 10 MB), or null.
+	 * Never sent to the browser; the screen gets only the file name (getAttachmentName) and
+	 * opens it through /work_permit/action_attachment?id=.
+	 */
+	@JsonIgnore
+	@Column(name = "ehs_attachment", length = 500)
+	private String ehsAttachment;
+
+	@JsonIgnore
+	public String getEhsAttachment() {
+		return ehsAttachment;
+	}
+
+	public void setEhsAttachment(String ehsAttachment) {
+		this.ehsAttachment = ehsAttachment;
+	}
+
+	/** The attached file's name for the Approval History, or null when nothing is attached. */
+	public String getAttachmentName() {
+		if (ehsAttachment == null || ehsAttachment.isEmpty()) {
+			return null;
+		}
+		return java.nio.file.Paths.get(ehsAttachment).getFileName().toString();
+	}
+
 	public long getId() {
 		return id;
 	}

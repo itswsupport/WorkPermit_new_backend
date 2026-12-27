@@ -8,8 +8,11 @@ import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
+import java.util.TreeSet;
 import org.apache.commons.io.FilenameUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.mail.javamail.JavaMailSender;
@@ -17,10 +20,10 @@ import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
-
 import com.ehs.app.baseservice.BaseService;
 import com.ehs.app.constants.EhsConstants;
 import com.ehs.app.dao.EhsDao;
+import com.ehs.app.dto.WorkPermitListDTO;
 import com.ehs.app.exception.ApplicationException;
 import com.ehs.app.login.model.Plant;
 import com.ehs.app.login.model.User;
@@ -28,13 +31,15 @@ import com.ehs.app.login.repository.PlantRepository;
 import com.ehs.app.login.repository.UserRepository;
 import com.ehs.app.message.IResponseCode;
 import com.ehs.app.message.IResponseMessage;
-import com.ehs.app.model.AllHeadPlantMaster;
 import com.ehs.app.model.BasicDetailModel;
 import com.ehs.app.model.ContractorModel;
 import com.ehs.app.model.WorkMenModel;
 import com.ehs.app.model.WorkPermitAction;
 import com.ehs.app.model.WorkPermitModel;
-import com.ehs.app.repository.AllHeadPlantRepository;
+import com.ehs.app.constants.EhsConstants.IAccessStatus;
+import com.ehs.app.constants.EhsConstants.INewRoleConstants;
+import com.ehs.app.model.NewLoginAccess;
+import com.ehs.app.repository.NewLoginAccessRepository;
 import com.ehs.app.repository.BasicDetailsRepository;
 import com.ehs.app.repository.ContractorDetailsRepository;
 import com.ehs.app.repository.WorkActionRepository;
@@ -56,7 +61,7 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 	@Autowired
 	WorkActionRepository workActionRepository;
 	@Autowired
-	AllHeadPlantRepository allHeadPlantRepository;
+	PlantApproverService plantApproverService;
 	@Autowired
 	WorkMenRepository workMenRepository;
 	
@@ -68,19 +73,65 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 	
 	@Autowired
 	UserRepository userRepository;
+
+	@Autowired
+	NewLoginAccessRepository newLoginAccessRepository;
 	
 	@Autowired
     private JavaMailSender emailSender;
 
+    private boolean hasWorkerData(List<String> workerRow) {
+        return workerRow != null && !workerRow.isEmpty() && workerRow.get(0) != null && !workerRow.get(0).trim().isEmpty();
+    }
+
+    private String getWorkerName(List<String> workerRow) {
+        return hasWorkerData(workerRow) ? workerRow.get(0).trim() : "";
+    }
+
+    private String getWorkerInsuranceNo(List<String> workerRow) {
+        if (workerRow == null || workerRow.size() < 2 || workerRow.get(1) == null) {
+            return "";
+        }
+        return workerRow.get(1).trim();
+    }
+
+    private void saveWorkman(List<String> workerRow, long workPermitId, WorkPermitModel workPermit) {
+        if (!hasWorkerData(workerRow)) {
+            return;
+        }
+        WorkMenModel workMenModel = new WorkMenModel();
+        workMenModel.setWorkmenName(getWorkerName(workerRow));
+        workMenModel.setWorkmenInsuranceNo(getWorkerInsuranceNo(workerRow));
+        workMenModel.setWorkPermitID(workPermitId);
+        workMenModel.setRegDate(workPermit.getRegDate());
+        workMenModel.setRegTime(workPermit.getRegTime());
+        workMenRepository.save(workMenModel);
+    }
+
+    private void updateWorkman(WorkMenModel workMenModel, List<String> workerRow) {
+        if (!hasWorkerData(workerRow)) {
+            return;
+        }
+        workMenModel.setWorkmenName(getWorkerName(workerRow));
+        workMenModel.setWorkmenInsuranceNo(getWorkerInsuranceNo(workerRow));
+        workMenRepository.save(workMenModel);
+    }
+
 	@Override
 	public void insertWorkDetails(WorkPermitModel workPermit, String contactNo, String contractorName, String contractorEmail,List<String> array1,List<String> array2,List<String> array3,List<String> array4,List<String> array5,List<String> array6,List<String> array7,List<String> array8) throws ApplicationException, Exception
 	{
-		AllHeadPlantMaster allHeadPlantMaster = allHeadPlantRepository.findByPlantId(workPermit.getPlantId());
+		// Only for a plant where the requester has the USER role in Login Access.
+		plantApproverService.requireUserPlant(workPermit.getPlantId(), workPermit.getRegBy());
+		// Dynamic flow (PlantApproverService): the first level with an approver for this plant —
+		// Approver-1, or Approver-2 when Approver-1 is not set. Neither set = refused, nothing saved.
+		PlantApproverService.Route route = plantApproverService.requireRoute(workPermit.getPlantId(), workPermit.getRegBy());
+		// The first approver (Approver-1, or Approver-2 when Approver-1 is skipped). The mail code
+		// below is unchanged and still reads this variable by its old name.
+		Integer plantHeadId = route.approver;
 
-		if(allHeadPlantMaster!=null)
 		{
 			WorkPermitModel workPer = workRepository.save(workPermit);
-
+		
 			ContractorModel contractorModel = new ContractorModel();
 			contractorModel.setContactNo(contactNo);
 			contractorModel.setContractorEmail(contractorEmail);
@@ -98,105 +149,20 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 			actionUser.setEhsAction(3);
 			actionUser.setEhsActionDate(workPer.getRegDate());
 			actionUser.setEhsActionTime(workPer.getRegTime());
-			workActionRepository.save(actionUser);	
-			
-			WorkPermitAction action = new WorkPermitAction();
-			action.setEhsId(workPer.getId());
-			action.setEmpCode(workPer.getRegBy());
-			action.setEhsLevelOf(1);			
-			action.setEhsActionAuthoId(allHeadPlantMaster.getPlantHeadId());
-			action.setEhsAction(0);
-			action.setEhsActionDate(workPer.getRegDate());
-			action.setEhsActionTime(workPer.getRegTime());
-			workActionRepository.save(action);	
-			
-		
-			if(array1.get(0)!="")
-			{
-				WorkMenModel workMenModel1 = new WorkMenModel();
-				workMenModel1.setWorkmenName(array1.get(0));
-				workMenModel1.setWorkmenInsuranceNo(array1.get(1));
-				workMenModel1.setWorkPermitID(workPer.getId());
-				workMenModel1.setRegDate(workPermit.getRegDate());
-				workMenModel1.setRegTime(workPermit.getRegTime());
-				workMenRepository.save(workMenModel1);
-			}
-			if(array2.get(0)!="")
-			{
-				WorkMenModel workMenModel2 = new WorkMenModel();
-				workMenModel2.setWorkmenName(array2.get(0));
-				workMenModel2.setWorkmenInsuranceNo(array2.get(1));
-				workMenModel2.setWorkPermitID(workPer.getId());
-				workMenModel2.setRegDate(workPermit.getRegDate());
-				workMenModel2.setRegTime(workPermit.getRegTime());
-				workMenRepository.save(workMenModel2);
-			}
-			
-			if(array3.get(0)!="")
-			{
-				WorkMenModel workMenModel3 = new WorkMenModel();
-				workMenModel3.setWorkmenName(array3.get(0));
-				workMenModel3.setWorkmenInsuranceNo(array3.get(1));
-				workMenModel3.setWorkPermitID(workPer.getId());
-				workMenModel3.setRegDate(workPermit.getRegDate());
-				workMenModel3.setRegTime(workPermit.getRegTime());
-				workMenRepository.save(workMenModel3);
-			}
-			
-			if(array4.get(0)!="")
-			{
-				WorkMenModel workMenModel4 = new WorkMenModel();
-				workMenModel4.setWorkmenName(array4.get(0));
-				workMenModel4.setWorkmenInsuranceNo(array4.get(1));
-				workMenModel4.setWorkPermitID(workPer.getId());
-				workMenModel4.setRegDate(workPermit.getRegDate());
-				workMenModel4.setRegTime(workPermit.getRegTime());
-				workMenRepository.save(workMenModel4);
-			}
-			
-			if(array5.get(0)!="")
-			{
-				WorkMenModel workMenModel5 = new WorkMenModel();
-				workMenModel5.setWorkmenName(array5.get(0));
-				workMenModel5.setWorkmenInsuranceNo(array5.get(1));
-				workMenModel5.setWorkPermitID(workPer.getId());
-				workMenModel5.setRegDate(workPermit.getRegDate());
-				workMenModel5.setRegTime(workPermit.getRegTime());
-				workMenRepository.save(workMenModel5);
-			}
-			
-			if(array6.get(0)!="")
-			{
-				WorkMenModel workMenModel6 = new WorkMenModel();
-				workMenModel6.setWorkmenName(array6.get(0));
-				workMenModel6.setWorkmenInsuranceNo(array6.get(1));
-				workMenModel6.setWorkPermitID(workPer.getId());
-				workMenModel6.setRegDate(workPermit.getRegDate());
-				workMenModel6.setRegTime(workPermit.getRegTime());
-				workMenRepository.save(workMenModel6);
-			}
-			
-			if(array7.get(0)!="")
-			{
-				WorkMenModel workMenModel7 = new WorkMenModel();
-				workMenModel7.setWorkmenName(array7.get(0));
-				workMenModel7.setWorkmenInsuranceNo(array7.get(1));
-				workMenModel7.setWorkPermitID(workPer.getId());
-				workMenModel7.setRegDate(workPermit.getRegDate());
-				workMenModel7.setRegTime(workPermit.getRegTime());
-				workMenRepository.save(workMenModel7);
-			}
-			
-			if(array8.get(0)!="")
-			{
-				WorkMenModel workMenModel8 = new WorkMenModel();
-				workMenModel8.setWorkmenName(array8.get(0));
-				workMenModel8.setWorkmenInsuranceNo(array8.get(1));
-				workMenModel8.setWorkPermitID(workPer.getId());
-				workMenModel8.setRegDate(workPermit.getRegDate());
-				workMenModel8.setRegTime(workPermit.getRegTime());
-				workMenRepository.save(workMenModel8);
-			}
+			workActionRepository.save(actionUser);
+
+			// "Approver-X Skipped" rows, then the pending row for the first approver.
+			plantApproverService.writeRoute(workPer.getId(), workPer.getRegBy(), route, workPer.getRegDate(), workPer.getRegTime());
+
+
+            saveWorkman(array1, workPer.getId(), workPermit);
+            saveWorkman(array2, workPer.getId(), workPermit);
+            saveWorkman(array3, workPer.getId(), workPermit);
+            saveWorkman(array4, workPer.getId(), workPermit);
+            saveWorkman(array5, workPer.getId(), workPermit);
+            saveWorkman(array6, workPer.getId(), workPermit);
+            saveWorkman(array7, workPer.getId(), workPermit);
+            saveWorkman(array8, workPer.getId(), workPermit);
 			
 			/**
 			 * Fetch Employee details
@@ -207,17 +173,17 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 			/**
 			 * Fetch Contractor  Details
 			 */
-			Optional<ContractorModel> fetchContractorDetails = contractorDetailsRepository.findByWorkPermitId(workPermit.getId());
+			Optional<ContractorModel> fetchContractorDetails = contractorDetailsRepository.findTopByWorkPermitIdOrderByContractorIdDesc(workPer.getId());
 			String contractornm=fetchContractorDetails.get().getContractorName();
-			
+
 			/**
 			 * Fetch Plant Hr Details
 			 */
-			Optional<User> fetchPlantHeadEmail = userRepository.findByEmployeeCode(allHeadPlantMaster.getPlantHeadId());
-			String plantHrEmail=fetchPlantHeadEmail.get().getEmployeeEmail();
-			
-			//Mail to user 
-			
+			Optional<User> fetchPlantHeadEmail = userRepository.findByEmployeeCode(plantHeadId);
+			String plantHrEmail=fetchPlantHeadEmail.map(User::getEmployeeEmail).orElse(null);
+
+			//Mail to user
+
 			String toUser = plantHrEmail;
 			String ccUser = null;
 			String[] emailIdsUser = {};
@@ -234,12 +200,9 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 							+ "<p><b>Yours Sincerely</b><br>"+EmpName+"</p></div>";
 	  		String msgSubjectUser = "New Work Permit Request Generated By "+EmpName;
 	  		mailService.sendMail(toUser, ccUser, emailIdsUser, msgBodyUser, msgSubjectUser);
-	  		
+
 		}
-		else {
-			throw new ApplicationException(IResponseCode.PLANT_HEAD_NOT_SET, IResponseMessage.PLANT_HEAD_NOT_SET);	
-		}
-		
+
 	}
 	/**
 	 * fetch all plant list
@@ -249,11 +212,28 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 	public Object getPlantList() throws ApplicationException, Exception {
 		// TODO Auto-generated method stub
 		Object plantList = null;
-		plantList = plantRepository.findAll();
+		plantList = plantRepository.findAllWithHeads();
 		if(plantList != null) {
 			return plantList;
 		}
 		return null;
+	}
+
+	/** The plants an employee may raise work permits for (USER role in Login Access), by plant code. */
+	@Override
+	public List<Plant> getUserPlantList(long empCode) throws ApplicationException, Exception {
+		Set<Long> allowed = plantApproverService.userPlantCodes(empCode);
+		List<Plant> plants = new ArrayList<>();
+		for (Plant plant : plantRepository.findAllWithHeads()) {
+			try {
+				if (plant.getPlantCode() != null && allowed.contains(Long.parseLong(plant.getPlantCode().trim()))) {
+					plants.add(plant);
+				}
+			} catch (NumberFormatException e) {
+				// A plant whose code is not a number cannot be in Login Access.
+			}
+		}
+		return plants;
 	}
 	/**
 	 * fetch basic details
@@ -263,7 +243,7 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 		// TODO Auto-generated method stub
 		
 		Optional<BasicDetailModel> basicDetailList = basicDetailsRepository.findByBasicdetailsts(1);
-		return basicDetailList.get();
+		return basicDetailList.orElse(null);
 	}
 	@Override
 	public WorkPermitModel fetchworkDetails(long work_id) throws ApplicationException, Exception {
@@ -283,16 +263,40 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 	@Override
 	public Object getAdminPendingRequestList(int status) throws ApplicationException, Exception {
 		Object pendingReqList = null;
-		pendingReqList =  workRepository.findByWorkPermitStatusOrderByIdDesc(status);
+		pendingReqList =  ehsDao.getPermitsByStatus(status);
 		if(pendingReqList != null) {
 			return pendingReqList;
 		}
 		return null;
 	}
+	/**
+	 * Viewer dashboard, from the employee's active new_ehs_login_access row(s):
+	 *   ADMIN SETTINGS (role 1) -> every plant's permits;
+	 *   VIEWER (role 2)         -> only the permits of the plants in that row (1001,1003,...);
+	 *   neither                 -> nothing.
+	 * Many viewers may share a plant: each just sees that plant's permits.
+	 */
+	@Override
+	public Object getViewerPermitList(int status, long empCode) throws ApplicationException, Exception {
+		Set<String> plantCodes = new TreeSet<>();
+		for (NewLoginAccess access : newLoginAccessRepository.findByEmpCodeAndStatus(empCode, IAccessStatus.ACTIVE)) {
+			List<Long> roles = access.roleIdList();
+			if (roles.contains(INewRoleConstants.SUPER_ADMIN)) {
+				return ehsDao.getPermitsByStatus(status);
+			}
+			if (roles.contains(INewRoleConstants.ADMIN)) {
+				for (Long code : access.plantCodeList()) {
+					plantCodes.add(String.valueOf(code));
+				}
+			}
+		}
+		return ehsDao.getPermitsByStatusAndPlantCodes(status, new ArrayList<>(plantCodes));
+	}
+
 	@Override
 	public Object getAdminApproveRequestList(int status) throws ApplicationException, Exception {
 		Object approveReqList = null;
-		approveReqList =  workRepository.findByWorkPermitStatusOrderByIdDesc(status);
+		approveReqList =  ehsDao.getPermitsByStatus(status);
 		if(approveReqList != null) {
 			return approveReqList;
 		}
@@ -301,7 +305,7 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 	@Override
 	public Object getAdminRejectRequestList(int status) throws ApplicationException, Exception {
 		Object rejectReqList = null;
-		rejectReqList =  workRepository.findByWorkPermitStatusOrderByIdDesc(status);
+		rejectReqList =  ehsDao.getPermitsByStatus(status);
 		if(rejectReqList != null) {
 			return rejectReqList;
 		}
@@ -424,11 +428,16 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 			List<String> array4, List<String> array5, List<String> array6, List<String> array7, List<String> array8)
 			throws ApplicationException, Exception {
 			
-		AllHeadPlantMaster allHeadPlantMaster = allHeadPlantRepository.findByPlantId(workPermit.getPlantId());
-		
-		if(allHeadPlantMaster!=null) 
+		// Still only for a plant where the requester has the USER role.
+		plantApproverService.requireUserPlant(workPermit.getPlantId(), workPermit.getRegBy());
+		// Same routing as a new request: it starts again from the first level that has an approver
+		// (Approver-1, else Approver-2). Neither set = refused before anything changes.
+		PlantApproverService.Route route = plantApproverService.requireRoute(workPermit.getPlantId(), workPermit.getRegBy());
+		// The first approver; the mail code below is unchanged and reads it by its old name.
+		Integer plantHeadId = route.approver;
+
 		{
-			Optional<WorkPermitAction> updateWorkActionStatus = workActionRepository.findByEhsIdAndEhsAction(workPermit.getId(),2);
+			Optional<WorkPermitAction> updateWorkActionStatus =workActionRepository.findByEhsIdAndEhsAction(workPermit.getId(),2);
 			updateWorkActionStatus.get().setEhsAction(22);
 			workActionRepository.save(updateWorkActionStatus.get());
 			
@@ -442,7 +451,6 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 			Optional<WorkPermitModel> updateWorkPermitMaster = workRepository.findById(workPermit.getId());
 			updateWorkPermitMaster.get().setComplectionDate(workPermit.getComplectionDate());
 			updateWorkPermitMaster.get().setNatureOfWork(workPermit.getNatureOfWork());
-			updateWorkPermitMaster.get().setPartyType(workPermit.getPartyType());
 			updateWorkPermitMaster.get().setPlantId(workPermit.getPlantId());
 			updateWorkPermitMaster.get().setProactiveEque(workPermit.getProactiveEque());
 			updateWorkPermitMaster.get().setSafetyPrecaution(workPermit.getSafetyPrecaution());
@@ -451,165 +459,94 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 			updateWorkPermitMaster.get().setWorkPermitStatus(0);
 			workRepository.save(updateWorkPermitMaster.get());
 			
-			Optional<ContractorModel> updateContractorMaster = contractorDetailsRepository.findByWorkPermitId(workPermit.getId());
+			Optional<ContractorModel> updateContractorMaster = contractorDetailsRepository.findTopByWorkPermitIdOrderByContractorIdDesc(workPermit.getId());
 			updateContractorMaster.get().setContactNo(contactNo);
 			updateContractorMaster.get().setContractorEmail(contractorEmail);
 			updateContractorMaster.get().setContractorName(contractorName);
 			contractorDetailsRepository.save(updateContractorMaster.get());
 		
-			WorkPermitAction action = new WorkPermitAction();
-			action.setEhsId(workPermit.getId());
-			action.setEmpCode(workPermit.getRegBy());
-			action.setEhsLevelOf(1);			
-			action.setEhsActionAuthoId(allHeadPlantMaster.getPlantHeadId());
-			action.setEhsAction(0);
-			action.setEhsActionDate(workPermit.getRegDate());
-			action.setEhsActionTime(workPermit.getRegTime());
-			workActionRepository.save(action);	
-			
-			
+			// "Approver-X Skipped" rows, then the pending row for the first approver.
+			plantApproverService.writeRoute(workPermit.getId(), workPermit.getRegBy(), route, workPermit.getRegDate(), workPermit.getRegTime());
+
+
 			List<WorkMenModel> worMenAttdenceList = workMenRepository.findByWorkPermitIDOrderByIdAsc(workPermit.getId());
 			int i=0;
 			
 			for(i=0;i<worMenAttdenceList.size();i++) {
 				Optional<WorkMenModel> updateWorkMen = workMenRepository.findById(worMenAttdenceList.get(i).getId());
-				if(array1.get(0)!="" && i==1)
-				{
-					updateWorkMen.get().setWorkmenName(array1.get(0));
-					updateWorkMen.get().setWorkmenInsuranceNo(array1.get(1));
-					workMenRepository.save(updateWorkMen.get());
-				}
-				if(array2.get(0)!="" && i==2)
-				{
-					updateWorkMen.get().setWorkmenName(array2.get(0));
-					updateWorkMen.get().setWorkmenInsuranceNo(array2.get(1));
-					workMenRepository.save(updateWorkMen.get());
-				}
-				if(array3.get(0)!="" && i==3)
-				{
-					updateWorkMen.get().setWorkmenName(array3.get(0));
-					updateWorkMen.get().setWorkmenInsuranceNo(array3.get(1));
-					workMenRepository.save(updateWorkMen.get());
-				}
-				if(array4.get(0)!="" && i==4)
-				{
-					updateWorkMen.get().setWorkmenName(array4.get(0));
-					updateWorkMen.get().setWorkmenInsuranceNo(array4.get(1));
-					workMenRepository.save(updateWorkMen.get());
-				}
-				if(array5.get(0)!="" && i==5)
-				{
-					updateWorkMen.get().setWorkmenName(array5.get(0));
-					updateWorkMen.get().setWorkmenInsuranceNo(array5.get(1));
-					workMenRepository.save(updateWorkMen.get());
-				}
-				if(array6.get(0)!="" && i==6)
-				{
-					updateWorkMen.get().setWorkmenName(array6.get(0));
-					updateWorkMen.get().setWorkmenInsuranceNo(array6.get(1));
-					workMenRepository.save(updateWorkMen.get());
-				}
-				if(array7.get(0)!="" && i==7)
-				{
-					updateWorkMen.get().setWorkmenName(array7.get(0));
-					updateWorkMen.get().setWorkmenInsuranceNo(array7.get(1));
-					workMenRepository.save(updateWorkMen.get());
-				}
-				if(array8.get(0)!="" && i==8)
-				{
-					updateWorkMen.get().setWorkmenName(array8.get(0));
-					updateWorkMen.get().setWorkmenInsuranceNo(array8.get(1));
-					workMenRepository.save(updateWorkMen.get());
-				}
+                if(i==0)
+                {
+                    updateWorkman(updateWorkMen.get(), array1);
+                }
+                if(i==1)
+                {
+                    updateWorkman(updateWorkMen.get(), array2);
+                }
+                if(i==2)
+                {
+                    updateWorkman(updateWorkMen.get(), array3);
+                }
+                if(i==3)
+                {
+                    updateWorkman(updateWorkMen.get(), array4);
+                }
+                if(i==4)
+                {
+                    updateWorkman(updateWorkMen.get(), array5);
+                }
+                if(i==5)
+                {
+                    updateWorkman(updateWorkMen.get(), array6);
+                }
+                if(i==6)
+                {
+                    updateWorkman(updateWorkMen.get(), array7);
+                }
+                if(i==7)
+                {
+                    updateWorkman(updateWorkMen.get(), array8);
+                }
 				
 			}
-			for(i=i+1;i<9;i++) {
-				if(array1.get(0)!="" && i==1)
-				{
-					WorkMenModel workMenModel1 = new WorkMenModel();
-					workMenModel1.setWorkmenName(array1.get(0));
-					workMenModel1.setWorkmenInsuranceNo(array1.get(1));
-					workMenModel1.setWorkPermitID(workPermit.getId());
-					workMenModel1.setRegDate(workPermit.getRegDate());
-					workMenModel1.setRegTime(workPermit.getRegTime());
-					workMenRepository.save(workMenModel1);
-				}
-				if(array2.get(0)!="" && i==2)
-				{
-					WorkMenModel workMenModel2 = new WorkMenModel();
-					workMenModel2.setWorkmenName(array2.get(0));
-					workMenModel2.setWorkmenInsuranceNo(array2.get(1));
-					workMenModel2.setWorkPermitID(workPermit.getId());
-					workMenModel2.setRegDate(workPermit.getRegDate());
-					workMenModel2.setRegTime(workPermit.getRegTime());
-					workMenRepository.save(workMenModel2);
-				}
-				
-				if(array3.get(0)!="" && i==3)
-				{
-					WorkMenModel workMenModel3 = new WorkMenModel();
-					workMenModel3.setWorkmenName(array3.get(0));
-					workMenModel3.setWorkmenInsuranceNo(array3.get(1));
-					workMenModel3.setWorkPermitID(workPermit.getId());
-					workMenModel3.setRegDate(workPermit.getRegDate());
-					workMenModel3.setRegTime(workPermit.getRegTime());
-					workMenRepository.save(workMenModel3);
-				}
-				
-				if(array4.get(0)!="" && i==4)
-				{
-					WorkMenModel workMenModel4 = new WorkMenModel();
-					workMenModel4.setWorkmenName(array4.get(0));
-					workMenModel4.setWorkmenInsuranceNo(array4.get(1));
-					workMenModel4.setWorkPermitID(workPermit.getId());
-					workMenModel4.setRegDate(workPermit.getRegDate());
-					workMenModel4.setRegTime(workPermit.getRegTime());
-					workMenRepository.save(workMenModel4);
-				}
-				
-				if(array5.get(0)!="" && i==5)
-				{
-					WorkMenModel workMenModel5 = new WorkMenModel();
-					workMenModel5.setWorkmenName(array5.get(0));
-					workMenModel5.setWorkmenInsuranceNo(array5.get(1));
-					workMenModel5.setWorkPermitID(workPermit.getId());
-					workMenModel5.setRegDate(workPermit.getRegDate());
-					workMenModel5.setRegTime(workPermit.getRegTime());
-					workMenRepository.save(workMenModel5);
-				}
-				
-				if(array6.get(0)!="" && i==6)
-				{
-					WorkMenModel workMenModel6 = new WorkMenModel();
-					workMenModel6.setWorkmenName(array6.get(0));
-					workMenModel6.setWorkmenInsuranceNo(array6.get(1));
-					workMenModel6.setWorkPermitID(workPermit.getId());
-					workMenModel6.setRegDate(workPermit.getRegDate());
-					workMenModel6.setRegTime(workPermit.getRegTime());
-					workMenRepository.save(workMenModel6);
-				}
-				
-				if(array7.get(0)!="" && i==7)
-				{
-					WorkMenModel workMenModel7 = new WorkMenModel();
-					workMenModel7.setWorkmenName(array7.get(0));
-					workMenModel7.setWorkmenInsuranceNo(array7.get(1));
-					workMenModel7.setWorkPermitID(workPermit.getId());
-					workMenModel7.setRegDate(workPermit.getRegDate());
-					workMenModel7.setRegTime(workPermit.getRegTime());
-					workMenRepository.save(workMenModel7);
-				}
-				
-				if(array8.get(0)!="" && i==8)
-				{
-					WorkMenModel workMenModel8 = new WorkMenModel();
-					workMenModel8.setWorkmenName(array8.get(0));
-					workMenModel8.setWorkmenInsuranceNo(array8.get(1));
-					workMenModel8.setWorkPermitID(workPermit.getId());
-					workMenModel8.setRegDate(workPermit.getRegDate());
-					workMenModel8.setRegTime(workPermit.getRegTime());
-					workMenRepository.save(workMenModel8);
-				}
+			for(i=i;i<8;i++) {
+                if(i==0 && hasWorkerData(array1))
+                {
+                    saveWorkman(array1, workPermit.getId(), workPermit);
+                }
+                if(i==1 && hasWorkerData(array2))
+                {
+                    saveWorkman(array2, workPermit.getId(), workPermit);
+                }
+                
+                if(i==2 && hasWorkerData(array3))
+                {
+                    saveWorkman(array3, workPermit.getId(), workPermit);
+                }
+                
+                if(i==3 && hasWorkerData(array4))
+                {
+                    saveWorkman(array4, workPermit.getId(), workPermit);
+                }
+                
+                if(i==4 && hasWorkerData(array5))
+                {
+                    saveWorkman(array5, workPermit.getId(), workPermit);
+                }
+                
+                if(i==5 && hasWorkerData(array6))
+                {
+                    saveWorkman(array6, workPermit.getId(), workPermit);
+                }
+                
+                if(i==6 && hasWorkerData(array7))
+                {
+                    saveWorkman(array7, workPermit.getId(), workPermit);
+                }
+                
+                if(i==7 && hasWorkerData(array8))
+                {
+                    saveWorkman(array8, workPermit.getId(), workPermit);
+                }
 			}
 		
 			
@@ -622,16 +559,16 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 			/**
 			 * Fetch Contractor  Details
 			 */
-			Optional<ContractorModel> fetchContractorDetails = contractorDetailsRepository.findByWorkPermitId(workPermit.getId());
+			Optional<ContractorModel> fetchContractorDetails = contractorDetailsRepository.findTopByWorkPermitIdOrderByContractorIdDesc(workPermit.getId());
 			String contractornm=fetchContractorDetails.get().getContractorName();
 			
 			/**
 			 * Fetch Plant Hr Details
 			 */
-			Optional<User> fetchPlantHeadEmail = userRepository.findByEmployeeCode(allHeadPlantMaster.getPlantHeadId());
-			String plantHrEmail=fetchPlantHeadEmail.get().getEmployeeEmail();
-			
-			//Mail to user 
+			Optional<User> fetchPlantHeadEmail = userRepository.findByEmployeeCode(plantHeadId);
+			String plantHrEmail=fetchPlantHeadEmail.map(User::getEmployeeEmail).orElse(null);
+
+			//Mail to user
 			
 			String toUser = plantHrEmail;
 			String ccUser = null;
@@ -649,18 +586,19 @@ public class WorkPermitImpl extends BaseService implements IWorkPermitService
 							+ "<p><b>Yours Sincerely</b><br>"+EmpName+"</p></div>";
 	  		String msgSubjectUser = "New Work Permit Request Re-submitted By "+EmpName;
 	  		mailService.sendMail(toUser, ccUser, emailIdsUser, msgBodyUser, msgSubjectUser);
-	  		
+
 		}
-		else {
-			throw new ApplicationException(IResponseCode.PLANT_HEAD_NOT_SET, IResponseMessage.PLANT_HEAD_NOT_SET);	
-		}
-		
+
 	}
 	@Override
-	public List<WorkPermitModel> securityWorkPermitReqList(int status, String plant_code)
+	public List<WorkPermitListDTO> securityWorkPermitReqList(int status, String plant_code)
 			throws ApplicationException, Exception {
 		Optional<Plant> getPlantName=plantRepository.findByPlantCode(plant_code);
-		return workRepository.findByWorkPermitStatusAndPlantIdAndStartDateWithinLast60Days(status,(int)getPlantName.get().getPlantId());
+		List<Long> ids = new ArrayList<>();
+		for (Number id : workRepository.findIdsByWorkPermitStatusAndPlantIdAndRecentStartDate(status,(int)getPlantName.get().getPlantId())) {
+			ids.add(id.longValue());
+		}
+		return ehsDao.getPermitsByIds(ids);
 	}
 	
 }

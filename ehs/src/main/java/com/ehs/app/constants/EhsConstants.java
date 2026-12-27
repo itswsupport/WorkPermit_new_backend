@@ -11,7 +11,9 @@ public interface EhsConstants {
 	
 	public int APPROVED = 1;
 	public int REJECTED = 2;
-	
+	/** ehs_action of an "Approver-X Skipped" history row (no approver for that level). */
+	public int ACTION_SKIPPED = 5;
+
 	public interface IURLConstants{
 		
 		public String HOME = "/home";
@@ -64,6 +66,10 @@ public interface EhsConstants {
 		String WORKPERMITACCESS = "/workPermitAccess";
 		String EMP = "/emp";
 		String ROLES = "/roles";
+		String COMPANY = "/company";
+		String PLANT_MASTER = "/plant_master";
+		String NEW_ROLE = "/new_role";
+		String NEW_LOGIN_ACCESS = "/new_login_access";
 		String LOGINACCESSBYID = "/loginAccessById";
 		String WORK_PERMIT = "/work_permit";
 		String FILE = "/file";
@@ -72,6 +78,29 @@ public interface EhsConstants {
 		String SEFTYOFFICERACTION = "/sefty_officer_action";
 		String SECURITY_REQUEST = "/security_request";
 		
+	}
+	/** The fixed ids of new_ehs_role (see db/new_ehs_login_access.sql). */
+	public interface INewRoleConstants{
+		long SUPER_ADMIN = 1;
+		long ADMIN = 2;
+		long MD = 3;
+		long PLANT_HEAD = 4;
+		long SAFETY_OFFICER = 5;
+		/**
+		 * USER (2026-12-27; was SECURITY): may raise work permits, only for the plants of the
+		 * Login Access row(s) that give this role.
+		 */
+		long USER_ROLE = 6;
+		/** Old name of id 6, kept so nothing that still reads it breaks. */
+		long SECURITY = USER_ROLE;
+		/** The key login sends for role 6. */
+		String USER = "USER";
+	}
+	/** new_ehs_login_access.status. A deleted row is kept (-1) but no longer used or listed. */
+	public interface IAccessStatus{
+		int ACTIVE = 1;
+		int INACTIVE = 0;
+		int DELETED = -1;
 	}
 	public interface ISecurityConstants{
 		Object PASSWORD = "Test@1234";

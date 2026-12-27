@@ -22,6 +22,7 @@ import org.springframework.web.multipart.MultipartFile;
 import com.ehs.app.basecontroller.BaseController;
 import com.ehs.app.bo.BaseResponseBO;
 import com.ehs.app.constants.EhsConstants;
+import com.ehs.app.dto.WorkPermitListDTO;
 import com.ehs.app.exception.ApplicationException;
 import com.ehs.app.message.IResponseCode;
 import com.ehs.app.message.IResponseMessage;
@@ -36,6 +37,12 @@ public class WorkPermitController extends BaseController
 {
 	@Autowired
 	IWorkPermitService  workPermitservice;
+
+	@Autowired
+	com.ehs.app.service.PlantApproverService plantApproverService;
+
+	@Autowired
+	com.ehs.app.service.ActionAttachmentService actionAttachmentService;
 	
 	
 	/**
@@ -56,15 +63,15 @@ public class WorkPermitController extends BaseController
 			@RequestParam("array6[]") List<String> array6,
 			@RequestParam("array7[]") List<String> array7,
 			@RequestParam("array8[]") List<String> array8)
-
-	 {
+	
+	 { 
 		try {
-
+			
 			workPermitservice.insertWorkDetails(workPermit,ContactNo,contractorName,contractorEmail,array1,array2,array3,array4,array5,array6,array7,array8);
 				return getResponseModel(null, IResponseCode.SUCCESS, IResponseMessage.INSERT_ADD_SUCCESSFULLY,null);	   
 			} 
 		catch (ApplicationException e) {
-				e.printStackTrace();
+				logRefusal(e);
 				return getResponseModel(null, e.getCode(), e.getMessage(), null);
 			 
 		}catch(Exception e) {
@@ -85,7 +92,7 @@ public class WorkPermitController extends BaseController
 					return getResponseModel(basicDetailList, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
 				
 				} catch (ApplicationException e) {
-					e.printStackTrace();
+					logRefusal(e);
 					return getResponseModel(null, e.getCode(), e.getMessage(), null);
 				} catch (Exception e) {
 					e.printStackTrace();
@@ -95,15 +102,30 @@ public class WorkPermitController extends BaseController
 			
 			//fetch the list of plant
 			@GetMapping(value = EhsConstants.IMappingConstants.PLANT + EhsConstants.IMappingConstants.LIST)
-			public ResponseEntity<BaseResponseBO> plantList() {
-				Object plantList = null;	
+			// Optional emp_code (permit form): only the plants where that employee has the USER role.
+			// Without it, every plant as before.
+			public ResponseEntity<BaseResponseBO> plantList(@RequestParam(value = "emp_code", required = false) Long empCode) {
+				Object plantList = null;
 				try {
-					plantList = workPermitservice.getPlantList();	          
+					plantList = empCode == null ? workPermitservice.getPlantList() : workPermitservice.getUserPlantList(empCode);
 					return getResponseModel(plantList, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
-				
+
 				} catch (ApplicationException e) {
-					e.printStackTrace();
+					logRefusal(e);
 					return getResponseModel(null, e.getCode(), e.getMessage(), null);
+				} catch (Exception e) {
+					e.printStackTrace();
+					return getResponseModel(null, IResponseCode.SERVER_ERROR, IResponseMessage.SERVER_ERROR, null);
+				}
+			}
+
+			// Warnings for the request form when a plant is picked: plantId (db_ems.plant_mst).
+			// response = [] when the plant head and safety officer are both assigned, otherwise e.g.
+			// ["Plant Head is not assigned for plant 1001 (...). Please raise a ticket for the same."]
+			@GetMapping(value = EhsConstants.IMappingConstants.PLANT + "/approver_check")
+			public ResponseEntity<BaseResponseBO> plantApproverCheck(@RequestParam("plantId") long plantId) {
+				try {
+					return getResponseModel(plantApproverService.missingApprovers(plantId), IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
 				} catch (Exception e) {
 					e.printStackTrace();
 					return getResponseModel(null, IResponseCode.SERVER_ERROR, IResponseMessage.SERVER_ERROR, null);
@@ -120,7 +142,7 @@ public class WorkPermitController extends BaseController
 					return getResponseModel(fetchWorkDetailList, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
 				
 				} catch (ApplicationException e) {
-					e.printStackTrace();
+					logRefusal(e);
 					return getResponseModel(null, e.getCode(), e.getMessage(), null);
 				} catch (Exception e) {
 					e.printStackTrace();
@@ -143,7 +165,7 @@ public class WorkPermitController extends BaseController
 					return getResponseModel(pendingRequestList, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
 				
 				} catch (ApplicationException e) {
-					e.printStackTrace();
+					logRefusal(e);
 					return getResponseModel(null, e.getCode(), e.getMessage(), null);
 				} catch (Exception e) {
 					e.printStackTrace();
@@ -157,20 +179,27 @@ public class WorkPermitController extends BaseController
 			 */
 			
 			@GetMapping(value = EhsConstants.IMappingConstants.Admin_PENDING_REQUEST + EhsConstants.IMappingConstants.LIST)
-			public ResponseEntity<BaseResponseBO> pendingList(@RequestParam("status") int status) {
-				Object pendingAdminRequestList = null;	
+			// emp_code given (Viewer dashboard): ADMIN SETTINGS sees every plant, VIEWER only their plants.
+			// Without emp_code: every plant, as before.
+			public ResponseEntity<BaseResponseBO> pendingList(@RequestParam("status") int status,
+					@RequestParam(value = "emp_code", required = false) Long empCode) {
+				Object pendingAdminRequestList = null;
 				try {
-					pendingAdminRequestList = workPermitservice.getAdminPendingRequestList(status);	          
+					pendingAdminRequestList = empCode == null
+							? workPermitservice.getAdminPendingRequestList(status)
+							: workPermitservice.getViewerPermitList(status, empCode);
 					return getResponseModel(pendingAdminRequestList, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
 				
 				} catch (ApplicationException e) {
-					e.printStackTrace();
+					logRefusal(e);
 					return getResponseModel(null, e.getCode(), e.getMessage(), null);
 				} catch (Exception e) {
 					e.printStackTrace();
 					return getResponseModel(null, IResponseCode.SERVER_ERROR, IResponseMessage.SERVER_ERROR, null);
 				}
 			}
+
+
 			/**Vaishali Magar
 			 * Fetch Admin Approve List
 			 * @param status
@@ -185,7 +214,7 @@ public class WorkPermitController extends BaseController
 					return getResponseModel(approveAdminRequestList, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
 				
 				} catch (ApplicationException e) {
-					e.printStackTrace();
+					logRefusal(e);
 					return getResponseModel(null, e.getCode(), e.getMessage(), null);
 				} catch (Exception e) {
 					e.printStackTrace();
@@ -206,7 +235,7 @@ public class WorkPermitController extends BaseController
 					return getResponseModel(rejectAdminRequestList, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
 				
 				} catch (ApplicationException e) {
-					e.printStackTrace();
+					logRefusal(e);
 					return getResponseModel(null, e.getCode(), e.getMessage(), null);
 				} catch (Exception e) {
 					e.printStackTrace();
@@ -223,7 +252,7 @@ public class WorkPermitController extends BaseController
 						return getResponseModel(null, IResponseCode.SUCCESS, IResponseMessage.ATTENDANCE_UPDATE_SUCCESSFULLY,null);	   
 					} 
 				catch (ApplicationException e) {
-						e.printStackTrace();
+						logRefusal(e);
 						return getResponseModel(null, e.getCode(), e.getMessage(), null);
 					 
 				}catch(Exception e) {
@@ -240,7 +269,7 @@ public class WorkPermitController extends BaseController
 					return getResponseModel(workMenModel, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
 				
 				} catch (ApplicationException e) {
-					e.printStackTrace();
+					logRefusal(e);
 					return getResponseModel(null, e.getCode(), e.getMessage(), null);
 				} catch (Exception e) {
 					e.printStackTrace();
@@ -256,7 +285,7 @@ public class WorkPermitController extends BaseController
 					return getResponseModel(piaChartCount, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
 				
 				} catch (ApplicationException e) {
-					e.printStackTrace();
+					logRefusal(e);
 					return getResponseModel(null, e.getCode(), e.getMessage(), null);
 				} catch (Exception e) {
 					e.printStackTrace();
@@ -274,7 +303,7 @@ public class WorkPermitController extends BaseController
 						return getResponseModel(null, IResponseCode.SUCCESS, IResponseMessage.WORK_PERMIT_FILE_UPLOAD_SUCCESSFULLY,null);	   
 					}
 				catch (ApplicationException e) {
-					e.printStackTrace();
+					logRefusal(e);
 					return getResponseModel(null, e.getCode(), e.getMessage(), null);
 				}catch(Exception e) {
 						e.printStackTrace();
@@ -290,7 +319,7 @@ public class WorkPermitController extends BaseController
 					return getResponseModel(null, IResponseCode.SUCCESS, IResponseMessage.WORK_PERMIT_FILE_DELETED_SUCCESSFULLY, null);
 						
 				} catch (ApplicationException e) {
-					e.printStackTrace();
+					logRefusal(e);
 					return getResponseModel(null, e.getCode(), e.getMessage(), null);
 				} catch (Exception e) {
 					e.printStackTrace();
@@ -328,6 +357,50 @@ public class WorkPermitController extends BaseController
 				return null;
 			}	
 			
+			/**
+			 * Attachment next to the comment (max 10 MB), sent right after Approve / Reject,
+			 * Re-Submit or Close was saved: work_id, emp_code (who acted), file.
+			 */
+			@PostMapping(value = EhsConstants.IMappingConstants.WORK_PERMIT + "/action_attachment")
+			public ResponseEntity<BaseResponseBO> uploadActionAttachment(@RequestParam("work_id") long workId,
+					@RequestParam("emp_code") long empCode, @RequestParam("file") MultipartFile file) {
+				try {
+					actionAttachmentService.attach(workId, empCode, file);
+					return getResponseModel(null, IResponseCode.SUCCESS, "Attachment uploaded successfully.", null);
+				} catch (ApplicationException e) {
+					logRefusal(e);
+					return getResponseModel(null, e.getCode(), e.getMessage(), null);
+				} catch (Exception e) {
+					e.printStackTrace();
+					return getResponseModel(null, IResponseCode.SERVER_ERROR, IResponseMessage.SERVER_ERROR, null);
+				}
+			}
+
+			/**
+			 * Opens the attachment of a history row by its id: in the browser (View) or, with
+			 * download=true, as a file to save. 404 when there is none.
+			 */
+			@GetMapping(value = EhsConstants.IMappingConstants.WORK_PERMIT + "/action_attachment")
+			public ResponseEntity<Object> openActionAttachment(@RequestParam("id") long actionId,
+					@RequestParam(value = "download", required = false, defaultValue = "false") boolean download) {
+				try {
+					java.nio.file.Path path = actionAttachmentService.fileOf(actionId);
+					String type = java.nio.file.Files.probeContentType(path);
+					String name = path.getFileName().toString().replace("\"", "");
+					return ResponseEntity.ok()
+							.contentLength(java.nio.file.Files.size(path))
+							.contentType(MediaType.parseMediaType(type == null ? "application/octet-stream" : type))
+							.header(HttpHeaders.CONTENT_DISPOSITION, (download ? "attachment" : "inline") + "; filename=\"" + name + "\"")
+							.body(new InputStreamResource(java.nio.file.Files.newInputStream(path)));
+				} catch (ApplicationException e) {
+					logRefusal(e);
+					return ResponseEntity.status(404).contentType(MediaType.TEXT_PLAIN).body(e.getMessage());
+				} catch (Exception e) {
+					e.printStackTrace();
+					return ResponseEntity.status(500).contentType(MediaType.TEXT_PLAIN).body("Could not open the attachment.");
+				}
+			}
+
 			//update the work permit add comment and update the status
 			//Author:AB 2024-8-22
 			@PutMapping(value = EhsConstants.IMappingConstants.WORK_PERMIT + EhsConstants.IMappingConstants.UPDATE)
@@ -337,7 +410,7 @@ public class WorkPermitController extends BaseController
 					return getResponseModel(null, IResponseCode.SUCCESS, IResponseMessage.WORK_PERMIT_CLOSER_SUCCESSFULLY, null);
 						
 				} catch (ApplicationException e) {
-					e.printStackTrace();
+					logRefusal(e);
 					return getResponseModel(null, e.getCode(), e.getMessage(), null);
 				} catch (Exception e) {
 					e.printStackTrace();
@@ -356,7 +429,7 @@ public class WorkPermitController extends BaseController
 					return getResponseModel(null, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
 				
 				} catch (ApplicationException e) {
-					e.printStackTrace();
+					logRefusal(e);
 					return getResponseModel(null, e.getCode(), e.getMessage(), null);
 				} catch (Exception e) {
 					e.printStackTrace();
@@ -378,15 +451,15 @@ public class WorkPermitController extends BaseController
 					@RequestParam("array6[]") List<String> array6,
 					@RequestParam("array7[]") List<String> array7,
 					@RequestParam("array8[]") List<String> array8)
-
-			 {
+			
+			 { 
 				try {
-
+					
 					workPermitservice.updateWorkPermit(workPermit,ContactNo,contractorName,contractorEmail,comment,array1,array2,array3,array4,array5,array6,array7,array8);
 						return getResponseModel(null, IResponseCode.SUCCESS, IResponseMessage.INSERT_ADD_SUCCESSFULLY,null);	   
 					} 
 				catch (ApplicationException e) {
-						e.printStackTrace();
+						logRefusal(e);
 						return getResponseModel(null, e.getCode(), e.getMessage(), null);
 					 
 				}catch(Exception e) {
@@ -397,12 +470,12 @@ public class WorkPermitController extends BaseController
 			
 			@GetMapping(value = EhsConstants.IMappingConstants.SECURITY_REQUEST + EhsConstants.IMappingConstants.LIST)
 			public ResponseEntity<BaseResponseBO> securityWorkPermitReqList(@RequestParam("plant_code") String plant_code, @RequestParam("status") int status, @RequestParam("monthName") String monthName) {
-				List<WorkPermitModel> securityRequestList = null;	
+				List<WorkPermitListDTO> securityRequestList = null;	
 				try {
 					securityRequestList = workPermitservice.securityWorkPermitReqList(status, plant_code);	          
 					return getResponseModel(securityRequestList, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
 				} catch (ApplicationException e) {
-					e.printStackTrace();
+					logRefusal(e);
 					return getResponseModel(null, e.getCode(), e.getMessage(), null);
 				} catch (Exception e) {
 					e.printStackTrace();

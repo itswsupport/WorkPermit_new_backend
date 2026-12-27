@@ -1,6 +1,7 @@
 package com.ehs.app.login.model;
 
 import java.util.Collection;
+import java.util.List;
 
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -37,9 +38,40 @@ public final class LoginUser implements UserDetails {
 	private boolean isReportingAuthority;	 
 	private int authorityStatus;
 	private Collection<? extends GrantedAuthority> authority;
+	/** Role keys from new_ehs_login_access, highest first (never empty: no role = no login). */
+	private List<String> roles;
+	/** Plant codes this employee is PLANT HEAD of. */
+	private List<Long> plantHeadOf;
 
 	public LoginUser() {
 
+	}
+
+	public List<String> getRoles() {
+		return roles;
+	}
+
+	public void setRoles(List<String> roles) {
+		this.roles = roles;
+	}
+
+	public List<Long> getPlantHeadOf() {
+		return plantHeadOf;
+	}
+
+	public void setPlantHeadOf(List<Long> plantHeadOf) {
+		this.plantHeadOf = plantHeadOf;
+	}
+
+	/** Plant codes this employee may raise work permits for (USER role, id 6). */
+	private List<Long> userPlants;
+
+	public List<Long> getUserPlants() {
+		return userPlants;
+	}
+
+	public void setUserPlants(List<Long> userPlants) {
+		this.userPlants = userPlants;
 	}
 
 	public int getAuthorityStatus() {

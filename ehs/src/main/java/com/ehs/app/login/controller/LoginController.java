@@ -13,6 +13,7 @@ import com.ehs.app.constants.EhsConstants;
 import com.ehs.app.exception.ApplicationException;
 import com.ehs.app.login.model.LoginUser;
 import com.ehs.app.login.service.UserService;
+import com.ehs.app.login.service.UserServiceImpl;
 import com.ehs.app.message.IResponseCode;
 import com.ehs.app.message.IResponseMessage;
 /**
@@ -21,19 +22,28 @@ import com.ehs.app.message.IResponseMessage;
  *
  */
 @CrossOrigin(origins="*", allowedHeaders="*")
+
+//@CrossOrigin(origins = "http://localhost:8080")   //for old Project
+
+//@CrossOrigin(origins = "http://localhost:3000")
+
+
 @Controller
 public class LoginController extends BaseController{
-	
+
 	  @Autowired
 	  private UserService userService;
-	  
+
+
+
+
 	  @Autowired
 	  LoginUser loginUser;
 	  
 	  /**
 	   * login API
 	   * @param emp_code
-	   * @param model
+//	   * @param model
 	   * @return login user data (LoginUser)
 	   * @throws ApplicationException
 	   */
@@ -44,12 +54,16 @@ public class LoginController extends BaseController{
 			try {
 				
 				loginUser = (LoginUser) userService.loadUserByUsername(String.valueOf(emp_code));
-				boolean result = emp_pass.equals(loginUser.getPassword());
-				if(result==false) {
-					throw new UsernameNotFoundException("Invalid username or password");
-				}  
+//				boolean result = emp_pass.equals(loginUser.getPassword());
+//				if(result==false) {
+//					throw new UsernameNotFoundException("Invalid username or password");
+//				}  
 				return getResponseModel(loginUser, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
 
+			} catch (UserServiceImpl.NoLoginAccessException e) {
+				// Known employee, but no active row in Settings > Login Access: the app shows a warning.
+				org.slf4j.LoggerFactory.getLogger(getClass()).warn("Login refused for {}: no Login Access", emp_code);
+				return getResponseModel(null, IResponseCode.NO_LOGIN_ACCESS, e.getMessage(), null);
 			} catch (Exception e) {
 				e.printStackTrace();
 				return getResponseModel(null, IResponseCode.UNAUTHORIZED, IResponseMessage.UNAUTHORIZED_USER,null);

@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.ehs.app.basecontroller.BaseController;
 import com.ehs.app.bo.BaseResponseBO;
 import com.ehs.app.constants.EhsConstants;
+import com.ehs.app.dto.WorkPermitActionDTO;
 import com.ehs.app.exception.ApplicationException;
 import com.ehs.app.message.IResponseCode;
 import com.ehs.app.message.IResponseMessage;
@@ -27,13 +28,13 @@ public class PlantHeadController extends BaseController {
 	@GetMapping(value = EhsConstants.IMappingConstants.PLANTHEADPENDING + EhsConstants.IMappingConstants.LIST)
 	public ResponseEntity<BaseResponseBO> plantHeadPending(@RequestParam("ehs_action") int ehs_action , 
 			@RequestParam("ehs_action_autho") long ehs_action_autho,@RequestParam("ehs_autho_level") long ehs_autho_level) {
-		List<WorkPermitAction> pendingRequestList = null;
+		List<WorkPermitActionDTO> pendingRequestList = null;
 		try {
 			pendingRequestList = plantHeadService.getPlantHeadPendingList(ehs_action,ehs_action_autho,ehs_autho_level);	          
 			return getResponseModel(pendingRequestList, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
 		
 		} catch (ApplicationException e) {
-			e.printStackTrace();
+			logRefusal(e);
 			return getResponseModel(null, e.getCode(), e.getMessage(), null);
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -50,7 +51,7 @@ public class PlantHeadController extends BaseController {
 			return getResponseModel(workPermitHistory, IResponseCode.SUCCESS, IResponseMessage.SUCCESS, null);
 		
 		} catch (ApplicationException e) {
-			e.printStackTrace();
+			logRefusal(e);
 			return getResponseModel(null, e.getCode(), e.getMessage(), null);
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -74,7 +75,7 @@ public class PlantHeadController extends BaseController {
 				}
 			} 
 		catch (ApplicationException e) {
-				e.printStackTrace();
+				logRefusal(e);
 				return getResponseModel(null, e.getCode(), e.getMessage(), null);
 			 
 		}catch(Exception e) {
@@ -99,7 +100,7 @@ public class PlantHeadController extends BaseController {
 				}
 			} 
 		catch (ApplicationException e) {
-				e.printStackTrace();
+				logRefusal(e);
 				return getResponseModel(null, e.getCode(), e.getMessage(), null);
 			 
 		}catch(Exception e) {

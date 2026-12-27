@@ -12,16 +12,18 @@ import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.ehs.app.baseservice.BaseService;
+import com.ehs.app.dao.EhsDao;
+import com.ehs.app.dto.WorkPermitActionDTO;
 import com.ehs.app.exception.ApplicationException;
 import com.ehs.app.login.model.User;
 import com.ehs.app.login.repository.UserRepository;
+import com.ehs.app.message.IResponseMessage;
 import com.ehs.app.model.AllHeadPlantMaster;
 import com.ehs.app.model.ContractorModel;
 import com.ehs.app.model.WorkPermitAction;
 import com.ehs.app.model.WorkPermitModel;
 import com.ehs.app.repository.AllHeadPlantRepository;
 import com.ehs.app.repository.ContractorDetailsRepository;
-import com.ehs.app.repository.PlantHeadActionRepository;
 import com.ehs.app.repository.WorkActionRepository;
 import com.ehs.app.repository.WorkPermitRepository;
 @EnableAsync
@@ -30,7 +32,7 @@ import com.ehs.app.repository.WorkPermitRepository;
 public class PlantHeadServiceImpl extends BaseService implements IPlantHeadService {
 
 	@Autowired
-	PlantHeadActionRepository plantHeadActionRepository;
+	EhsDao ehsDao;
 	
 	@Autowired
 	WorkPermitRepository workPermitRepository;
@@ -52,24 +54,43 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 	
 	@Autowired
 	MailService mailService;
+
+	@Autowired
+	PlantApproverService plantApproverService;
 	
 	@Override
-	public List<WorkPermitAction> getPlantHeadPendingList(int ehs_action,long ehs_action_autho, long ehs_autho_level) throws ApplicationException, Exception {
+	public List<WorkPermitActionDTO> getPlantHeadPendingList(int ehs_action,long ehs_action_autho, long ehs_autho_level) throws ApplicationException, Exception {
 		
-		return plantHeadActionRepository.findByEhsActionAndEhsActionAuthoIdAndEhsLevelOfOrderByIdDesc(ehs_action, ehs_action_autho,(int) ehs_autho_level);
+		return ehsDao.getApprovals(ehs_action, ehs_action_autho,(int) ehs_autho_level);
 
 	}
 
 	@Override
 	public Object fetchworkPermitHistory(long work_id) throws ApplicationException, Exception {
-		List<WorkPermitAction> workPermitHistory= (List<WorkPermitAction>) plantHeadActionRepository.findByEhsIdOrderByIdAsc(work_id);
-		return workPermitHistory;
+		return ehsDao.getHistory(work_id);
 	}
 
 	@Override
 	public void updatePlantHeadAction(WorkPermitAction workPermitAction) throws ApplicationException, Exception {
-		
+
+		// Approver-1 (Plant Head). Dynamic flow (PlantApproverService): on approve, the next level is
+		// looked up NOW in Login Access, so an Approver-2 added while the request was in progress is used.
+		PlantApproverService.Route route = null;
+		if (workPermitAction.getEhsAction() == 1) {
+			WorkPermitModel permit = workPermitRepository.findById(workPermitAction.getEhsId()).get();
+			route = plantApproverService.route(permit.getPlantId(), permit.getRegBy(), PlantApproverService.LEVEL_1);
+			if (!route.hasNext()) {
+				// No Approver-2 for this plant: Approver-1 gives the final approval. "Approver-2 Skipped"
+				// row first, then the existing final-approval code (closure step, status 4), unchanged.
+				plantApproverService.writeRoute(permit.getId(), permit.getRegBy(), route,
+						workPermitAction.getEhsActionDate(), workPermitAction.getEhsActionTime());
+				updateSeftyOfficerAction(workPermitAction);
+				return;
+			}
+		}
+
 		Optional<WorkPermitAction> updateWorkActionStatus = workActionRepository.findByEhsIdAndEhsAction(workPermitAction.getEhsId(),0);
+		System.out.println("Date from frontend===="+workPermitAction.getEhsActionDate());
 		updateWorkActionStatus.get().setEhsActionDate(workPermitAction.getEhsActionDate());
 		updateWorkActionStatus.get().setEhsActionTime(workPermitAction.getEhsActionTime());
 		updateWorkActionStatus.get().setEhsAction(workPermitAction.getEhsAction());
@@ -88,7 +109,7 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 		/**
 		 * Fetch Contractor  Details
 		 */
-		Optional<ContractorModel> fetchContractorDetails = contractorDetailsRepository.findByWorkPermitId(updateWorkPermitStatus.get().getId());
+		Optional<ContractorModel> fetchContractorDetails = contractorDetailsRepository.findTopByWorkPermitIdOrderByContractorIdDesc(updateWorkPermitStatus.get().getId());
 		String contractornm=fetchContractorDetails.get().getContractorName();
 		
 			/**
@@ -103,24 +124,18 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 			
 			if(workPermitAction.getEhsAction()==1) {
 				
-				AllHeadPlantMaster allHeadPlantMaster = allHeadPlantRepository.findByPlantId(updateWorkPermitStatus.get().getPlantId());
-				WorkPermitAction action = new WorkPermitAction();
-				action.setEhsId(workPermitAction.getEhsId());
-				action.setEmpCode(updateWorkActionStatus.get().getEmpCode());
-				action.setEhsActionAuthoId(allHeadPlantMaster.getSafetyOfficerCoo());
-				action.setEhsAction(0);
-				action.setEhsLevelOf(2);
-				action.setEhsActionDate(null);
-				action.setEhsActionTime(null);
-				workActionRepository.save(action);
+				// Approver-2 (Safety Officer) of this plant, found above: the request is now pending with them.
+				Integer safetyOfficerId = route.approver;
+				plantApproverService.writeRoute(workPermitAction.getEhsId(), updateWorkPermitStatus.get().getRegBy(), route, null, null);
 				
-				Optional<User> fetchPlantHeadEmail = userRepository.findByEmployeeCode(allHeadPlantMaster.getPlantHeadId());
-				Optional<User> fetchPlantSeftyEmail = userRepository.findByEmployeeCode(allHeadPlantMaster.getSafetyOfficerCoo());
-		
-				//Mail to user 
+				// The plant head is whoever this request was pending at.
+				Optional<User> fetchPlantHeadEmail = userRepository.findByEmployeeCode(updateWorkActionStatus.get().getEhsActionAuthoId());
+				Optional<User> fetchPlantSeftyEmail = userRepository.findByEmployeeCode(safetyOfficerId);
+
+				//Mail to user
 		  		ArrayList<String> emailList = new ArrayList<>();
 				emailList.add(EmpEmail);
-				emailList.add(fetchPlantSeftyEmail.get().getEmployeeEmail());
+				fetchPlantSeftyEmail.ifPresent(u -> emailList.add(u.getEmployeeEmail()));
 				
 		  		String toUser = null;
 				String ccUser = null;
@@ -141,9 +156,9 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 			}
 			else
 			{
-				AllHeadPlantMaster allHeadPlantMaster = allHeadPlantRepository.findByPlantId(updateWorkPermitStatus.get().getPlantId());
-				Optional<User> fetchPlantHeadEmail = userRepository.findByEmployeeCode(allHeadPlantMaster.getPlantHeadId());
-				
+				// The plant head is whoever this request was pending at.
+				Optional<User> fetchPlantHeadEmail = userRepository.findByEmployeeCode(updateWorkActionStatus.get().getEhsActionAuthoId());
+
 				WorkPermitAction action = new WorkPermitAction();
 				action.setEhsId(workPermitAction.getEhsId());
 				action.setEmpCode(updateWorkActionStatus.get().getEmpCode());
@@ -216,7 +231,7 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 			/**
 			 * Fetch Contractor  Details
 			 */
-			Optional<ContractorModel> fetchContractorDetails = contractorDetailsRepository.findByWorkPermitId(updateWorkPermitStatus.get().getId());
+			Optional<ContractorModel> fetchContractorDetails = contractorDetailsRepository.findTopByWorkPermitIdOrderByContractorIdDesc(updateWorkPermitStatus.get().getId());
 			String contractornm=fetchContractorDetails.get().getContractorName();
 			String contractorEmail=fetchContractorDetails.get().getContractorEmail();
 			
@@ -224,13 +239,17 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 			 * Fetch Plant Hr Details
 			 */
 			
+			// Plant head from new_ehs_login_access (falls back to the safety officer who acted, for
+			// the mail signature). Plant HR still comes from allhead_plant_master: mail copy only.
+			Integer plantHeadId = plantApproverService.findPlantHead(updateWorkPermitStatus.get().getPlantId());
 			AllHeadPlantMaster allHeadPlantMaster = allHeadPlantRepository.findByPlantId(updateWorkPermitStatus.get().getPlantId());
-			
-			Optional<User> fetchPlantHeadEmail = userRepository.findByEmployeeCode(allHeadPlantMaster.getPlantHeadId());
-			Optional<User> fetchPlantHrEmail = userRepository.findByEmployeeCode(allHeadPlantMaster.getPlantHrId());
-			Optional<User> fetchPlantSeftyEmail = userRepository.findByEmployeeCode(allHeadPlantMaster.getSafetyOfficerCoo());
-			String plantHrEmail=fetchPlantHeadEmail.get().getEmployeeEmail();
-			String plantHrName=fetchPlantHeadEmail.get().getEmployeeFname()+"  "+fetchPlantHeadEmail.get().getEmployeeLname();
+
+			Optional<User> fetchPlantHeadEmail = userRepository.findByEmployeeCode(
+					plantHeadId != null ? plantHeadId : updateWorkActionStatus.get().getEhsActionAuthoId());
+			Optional<User> fetchPlantHrEmail = allHeadPlantMaster != null
+					? userRepository.findByEmployeeCode(allHeadPlantMaster.getPlantHrId())
+					: Optional.empty();
+			String plantHrName=fetchPlantHeadEmail.map(u -> u.getEmployeeFname()+"  "+u.getEmployeeLname()).orElse("");
 			
 			if(workPermitAction.getEhsAction()==1) {
 				//Mail to user 
@@ -251,7 +270,7 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 				//Mail to user 
 		  		ArrayList<String> emailList = new ArrayList<>();
 				emailList.add(EmpEmail);
-				emailList.add(fetchPlantHrEmail.get().getEmployeeEmail());
+				fetchPlantHrEmail.ifPresent(u -> emailList.add(u.getEmployeeEmail()));
 				
 		  		String toUser = null;
 				String ccUser = null;
@@ -296,4 +315,3 @@ public class PlantHeadServiceImpl extends BaseService implements IPlantHeadServi
 	}
 		
 	}
-

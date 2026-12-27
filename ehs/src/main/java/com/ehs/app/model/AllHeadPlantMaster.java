@@ -24,6 +24,7 @@ public class AllHeadPlantMaster implements Serializable{
 	/**
 	 * 
 	 */
+
 	private static final long serialVersionUID = 1L;
 
 	@Id
@@ -108,6 +109,4 @@ public class AllHeadPlantMaster implements Serializable{
 		this.safetyOfficerCoo = safetyOfficerCoo;
 	}
 
-
-	
 }

@@ -28,6 +28,15 @@ public interface IResponseCode {
 	int EXCEED_BUDGET_LIMIT_CODE = 1013;
 	int SET_REPORTING_LEVEL_CORRECTLY = 1014;
 	int PLANT_HEAD_NOT_SET = 1015;
+	int SAFETY_OFFICER_NOT_SET = 1016;
+	/** Login Access: the plant already has an active PLANT HEAD / SAFETY OFFICER. */
+	int APPROVER_ALREADY_ASSIGNED = 1017;
+	/** Neither Approver-1 nor Approver-2 is assigned for the plant: the request cannot be sent. */
+	int NO_APPROVER_SET = 1018;
+	/** Login refused: the employee has no active row in new_ehs_login_access. */
+	int NO_LOGIN_ACCESS = 1019;
+	/** Raise / re-submit refused: the employee has no USER role for the permit's plant. */
+	int PLANT_NOT_ALLOWED = 1020;
 
 	
 

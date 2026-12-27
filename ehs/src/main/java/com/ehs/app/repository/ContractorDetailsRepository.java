@@ -9,7 +9,7 @@ import com.ehs.app.model.ContractorModel;
 public interface ContractorDetailsRepository extends JpaRepository<ContractorModel, Long> 
 {
 
-	Optional<ContractorModel> findByWorkPermitId(@Param("id")long id);
+	Optional<ContractorModel> findTopByWorkPermitIdOrderByContractorIdDesc(@Param("id")long id);
 
 
 }

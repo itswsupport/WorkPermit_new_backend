@@ -34,14 +34,11 @@ public class WorkPermitModel implements Serializable
 	@OneToMany(mappedBy = "workPermitModel")
 	Collection<WorkMenModel> workMenModelList;  
 	
-	@OneToOne(mappedBy = "workPermitModel")
-	ContractorModel contractorModel;  
+	@OneToMany(mappedBy = "workPermitModel")
+	Collection<ContractorModel> contractorModelList;  
 	
 	@Column(name = "ehs_nature_of_work",length = 500)
 	private String natureOfWork;
-
-	@Column(name = "party_type",length = 50)
-	private String partyType;
 	
 	@Column(name = "plant_id",length = 10)
 	private int plantId;
@@ -90,8 +87,6 @@ public class WorkPermitModel implements Serializable
 	public void setId(long id) {
 		this.id = id;
 	}
-
-	
 
 	public String getNatureOfWork() {
 		return natureOfWork;
@@ -189,12 +184,12 @@ public class WorkPermitModel implements Serializable
 		this.plantId = plantId;
 	}
 
-	public ContractorModel getContractorModel() {
-		return contractorModel;
+	public Collection<ContractorModel> getContractorModelList() {
+		return contractorModelList;
 	}
 
-	public void setContractorModel(ContractorModel contractorModel) {
-		this.contractorModel = contractorModel;
+	public void setContractorModelList(Collection<ContractorModel> contractorModelList) {
+		this.contractorModelList = contractorModelList;
 	}
 
 	public Collection<WorkMenModel> getWorkMenModel() {
@@ -220,13 +215,5 @@ public class WorkPermitModel implements Serializable
 	public void setEhsAttachment(String ehsAttachment) {
 		this.ehsAttachment = ehsAttachment;
 	}
-
-	public String getPartyType() {
-		return partyType;
-	}
-
-	public void setPartyType(String partyType) {
-		this.partyType = partyType;
-	}
-
+	
 }

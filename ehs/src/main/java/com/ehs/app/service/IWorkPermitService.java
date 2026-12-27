@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.web.multipart.MultipartFile;
 
+import com.ehs.app.dto.WorkPermitListDTO;
 import com.ehs.app.exception.ApplicationException;
 import com.ehs.app.model.BasicDetailModel;
 import com.ehs.app.model.WorkMenModel;
@@ -16,6 +17,9 @@ public interface IWorkPermitService
 
 	Object getPlantList()throws ApplicationException, Exception;
 
+	/** Plants the employee may raise work permits for (USER role in Login Access). */
+	java.util.List<com.ehs.app.login.model.Plant> getUserPlantList(long empCode) throws ApplicationException, Exception;
+
 	BasicDetailModel getBasicDetails()throws ApplicationException, Exception;
 
 	WorkPermitModel fetchworkDetails(long work_id)throws ApplicationException, Exception;
@@ -23,6 +27,9 @@ public interface IWorkPermitService
 	Object getUserPendingRequestList(int status, long emp_code)throws ApplicationException, Exception;
 
 	Object getAdminPendingRequestList(int status)throws ApplicationException, Exception;
+
+	/** The Viewer dashboard list for one employee: all plants for ADMIN SETTINGS, only their own plants for VIEWER. */
+	Object getViewerPermitList(int status, long empCode) throws ApplicationException, Exception;
 
 	Object getAdminApproveRequestList(int status)throws ApplicationException, Exception;
 
@@ -46,8 +53,6 @@ public interface IWorkPermitService
 			String comment, List<String> array1, List<String> array2, List<String> array3, List<String> array4,
 			List<String> array5, List<String> array6, List<String> array7, List<String> array8)throws ApplicationException, Exception;
 
-	List<WorkPermitModel> securityWorkPermitReqList(int status, String plant_code)throws ApplicationException, Exception;
-
-
+	List<WorkPermitListDTO> securityWorkPermitReqList(int status, String plant_code)throws ApplicationException, Exception;
 
 }
